@@ -1378,3 +1378,41 @@
 @media (max-width: 720px) {
   .cms-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ==================== v3: CUSTOM HERO BG, ANIMATIONS & LOGO-ONLY MODE ==================== */
+.hero-custom-bg {
+  position: absolute;
+  inset: -4%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.hero-custom-bg.active { display: block; }
+.hero-custom-bg img,
+.hero-custom-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--hero-bg-opacity, 0.55);
+  transition: opacity 0.3s ease;
+}
+.hero-custom-bg-dim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.18), rgba(0,0,0,0.72));
+  pointer-events: none;
+}
+.hero-anim-zoom img, .hero-anim-zoom video { animation: heroZoomSlow 18s ease-in-out infinite alternate; }
+.hero-anim-pan img, .hero-anim-pan video { animation: heroPanSlow 20s ease-in-out infinite alternate; }
+.hero-anim-ken img, .hero-anim-ken video { animation: heroKenBurns 22s ease-in-out infinite alternate; }
+.hero-anim-pulse img, .hero-anim-pulse video { animation: heroPulseGlow 6s ease-in-out infinite alternate; }
+@keyframes heroZoomSlow { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes heroPanSlow { from { transform: scale(1.08) translateX(-3%); } to { transform: scale(1.08) translateX(3%); } }
+@keyframes heroKenBurns { from { transform: scale(1.02) translate(-2%, -1.5%); } to { transform: scale(1.15) translate(2%, 1.5%); } }
+@keyframes heroPulseGlow { from { filter: brightness(0.92); transform: scale(1.02); } to { filter: brightness(1.16); transform: scale(1.05); } }
+
+/* Logo-only mode (hide text next to logo) */
+.logo.logo-only .logo-text { display: none !important; }
+.logo-img { height: var(--logo-h, 38px); max-width: 220px; width: auto; object-fit: contain; }

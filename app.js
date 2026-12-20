@@ -1014,6 +1014,12 @@ const IMAGES = {
       brandSub: 'Kişi Kosmetikası',
       badgeText: 'BT',
       logoDataUrl: '',
+      hideLogoText: false,
+      logoHeight: 38,
+      heroBgDataUrl: '',
+      heroBgType: 'image',
+      heroBgAnim: 'zoom',
+      heroBgOpacity: 0.55,
       brandImgDataUrl: '',
       heroTitleRu: "Мужская косметика <span class=\"serif\">Boy's Toys</span>",
       heroSubRu: 'Шесть линеек профессионального ухода в Баку. Выберите портал или прокрутите вниз.',
@@ -1127,6 +1133,34 @@ const IMAGES = {
       document.getElementById('brandSubText').textContent = siteCfg.brandSub;
       document.getElementById('logoBadgeText').textContent = siteCfg.badgeText;
       const logoEl = document.querySelector('.logo');
+      r.setProperty('--logo-h', (siteCfg.logoHeight || 38) + 'px');
+      logoEl.classList.toggle('logo-only', !!siteCfg.hideLogoText);
+
+      // Custom hero background image / GIF / video + animation preset
+      const hWrap = document.getElementById('heroCustomBg');
+      const hImg = document.getElementById('heroCustomImg');
+      const hVid = document.getElementById('heroCustomVideo');
+      if (hWrap && hImg && hVid) {
+        hWrap.className = 'hero-custom-bg';
+        r.setProperty('--hero-bg-opacity', siteCfg.heroBgOpacity ?? 0.55);
+        if (siteCfg.heroBgDataUrl) {
+          hWrap.classList.add('active');
+          if (siteCfg.heroBgAnim && siteCfg.heroBgAnim !== 'none') hWrap.classList.add('hero-anim-' + siteCfg.heroBgAnim);
+          if (siteCfg.heroBgType === 'video') {
+            hImg.style.display = 'none';
+            hVid.style.display = 'block';
+            if (hVid.src !== siteCfg.heroBgDataUrl) hVid.src = siteCfg.heroBgDataUrl;
+          } else {
+            hVid.style.display = 'none';
+            hImg.style.display = 'block';
+            hImg.src = siteCfg.heroBgDataUrl;
+          }
+        } else {
+          hImg.style.display = 'none';
+          hVid.style.display = 'none';
+        }
+      }
+
       if (siteCfg.logoDataUrl) {
         document.getElementById('customLogoImg').src = siteCfg.logoDataUrl;
         logoEl.classList.add('has-custom-logo');
@@ -1177,6 +1211,12 @@ const IMAGES = {
     // Populate CMS fields when opening Admin
     function populateCmsForms() {
       document.getElementById('cfgBrandName').value = siteCfg.brandName;
+      document.getElementById('cfgHideLogoText').checked = !!siteCfg.hideLogoText;
+      document.getElementById('cfgLogoHeight').value = siteCfg.logoHeight || 38;
+      document.getElementById('cfgLogoHeightVal').textContent = (siteCfg.logoHeight || 38) + 'px';
+      document.getElementById('cfgHeroBgAnim').value = siteCfg.heroBgAnim || 'zoom';
+      document.getElementById('cfgHeroBgOpacity').value = siteCfg.heroBgOpacity ?? 0.55;
+      document.getElementById('cfgHeroBgOpacityVal').textContent = Math.round((siteCfg.heroBgOpacity ?? 0.55) * 100) + '%';
       document.getElementById('cfgBrandSub').value = siteCfg.brandSub;
       document.getElementById('cfgBadgeText').value = siteCfg.badgeText;
       document.getElementById('cfgHeroTitleRu').value = siteCfg.heroTitleRu;
@@ -1392,3 +1432,52 @@ const IMAGES = {
 
     // Apply saved CMS config on boot
     applySiteCfg();
+
+
+    // v3 controls: logo-only mode, logo height, clear logo, hero bg upload & animation
+    liveBind('cfgHideLogoText', 'hideLogoText', false, true);
+    liveBind('cfgHeroBgAnim', 'heroBgAnim');
+    document.getElementById('cfgLogoHeight').addEventListener('input', e => {
+      siteCfg.logoHeight = Number(e.target.value);
+      document.getElementById('cfgLogoHeightVal').textContent = e.target.value + 'px';
+      applySiteCfg();
+    });
+    document.getElementById('cfgHeroBgOpacity').addEventListener('input', e => {
+      siteCfg.heroBgOpacity = Number(e.target.value);
+      document.getElementById('cfgHeroBgOpacityVal').textContent = Math.round(Number(e.target.value) * 100) + '%';
+      applySiteCfg();
+    });
+    document.getElementById('cfgLogoClearBtn').addEventListener('click', () => {
+      siteCfg.logoDataUrl = '';
+      applySiteCfg(); saveSiteCfg(); showToast('Логотип удалён');
+    });
+    document.getElementById('cfgHeroBgClearBtn').addEventListener('click', () => {
+      siteCfg.heroBgDataUrl = '';
+      applySiteCfg(); saveSiteCfg(); showToast('Фон главного экрана удалён');
+    });
+    document.getElementById('cfgHeroBgFile').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (f.type.startsWith('video/')) {
+        if (f.size > 4 * 1024 * 1024) { showToast('Видео лучше до 4 МБ для сохранения в браузере'); return; }
+        const r = new FileReader();
+        r.onload = ev => {
+          siteCfg.heroBgType = 'video';
+          siteCfg.heroBgDataUrl = ev.target.result;
+          applySiteCfg(); saveSiteCfg(); showToast('Видео-фон добавлен!');
+        };
+        r.readAsDataURL(f);
+      } else if (f.type === 'image/gif') {
+        const r = new FileReader();
+        r.onload = ev => {
+          siteCfg.heroBgType = 'image';
+          siteCfg.heroBgDataUrl = ev.target.result;
+          applySiteCfg(); saveSiteCfg(); showToast('GIF-анимация добавлена на главный экран!');
+        };
+        r.readAsDataURL(f);
+      } else {
+        siteCfg.heroBgType = 'image';
+        siteCfg.heroBgDataUrl = await compressFileToDataUrl(f);
+        applySiteCfg(); saveSiteCfg(); showToast('Фото добавлено на главный экран!');
+      }
+      e.target.value = '';
+    });
