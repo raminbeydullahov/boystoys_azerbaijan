@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoysToys — Kişi Kosmetikası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <button type="button" class="floating-cart" id="floatingCartBtn">
+    <span data-i18n="cart">Заявка</span>
+    <b id="floatingCartCount">0</b>
+  </button>
+
+  <!-- SECTION 1: STICKY PORTALS + FLYTHROUGH + SCREENING STAGE -->
+  <section id="courses">
+    <div class="watch-point" id="scenes"></div>
+    <div class="cinema" id="cinema">
+
+      <header class="world-top">
+        <a href="#courses" class="logo">
+          <span class="logo-badge">BT</span>
+          <span class="logo-text">
+            <strong>BoysToys</strong>
+            <span>Kişi Kosmetikası</span>
+          </span>
+        </a>
+        <nav>
+          <a href="#scenes" data-i18n="navLines">Линейки</a>
+          <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+          <a href="#brand" data-i18n="navBrand">О бренде</a>
+          <a href="#faq" data-i18n="navFaq">Вопросы</a>
+        </nav>
+        <div class="header-right">
+          <div class="pill-ctrl lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-opt" data-lang="az">AZ</button>
+            <button type="button" class="lang-opt active" data-lang="ru">RU</button>
+          </div>
+          <button type="button" class="pill-ctrl admin-open-btn" id="openAdminBtn" data-i18n="adminBtn">Админ</button>
+          <button type="button" class="cart-trigger" id="headerCartBtn">
+            <span data-i18n="cart">Заявка</span>
+            <b id="headerCartCount">0</b>
+          </button>
+        </div>
+      </header>
+
+      <div class="world">
+        <div class="invitation">
+          <h1 id="heroTitle">Мужская косметика <span class="serif">Boy's Toys</span></h1>
+          <p id="heroSub">Шесть линеек профессионального ухода в Баку. Выберите портал или прокрутите вниз.</p>
+        </div>
+
+        <button type="button" class="door p0" data-scene-idx="0">
+          <div class="gate-text">
+            <small>01</small>
+            <strong>Saç düzümü</strong>
+            <span data-cat-count="Saç düzümü">12</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond0"></div><div class="visitor"></div></div>
+        </button>
+
+        <button type="button" class="door p1" data-scene-idx="1">
+          <div class="gate-text">
+            <small>02</small>
+            <strong>Saç baxımı</strong>
+            <span data-cat-count="Saç baxımı">4</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond1"></div><div class="visitor"></div></div>
+        </button>
+
+        <button type="button" class="door p2" data-scene-idx="2">
+          <div class="gate-text">
+            <small>03</small>
+            <strong>Saqqal baxımı</strong>
+            <span data-cat-count="Saqqal baxımı">5</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond2"></div><div class="visitor"></div></div>
+        </button>
+
+        <button type="button" class="door p3" data-scene-idx="3">
+          <div class="gate-text">
+            <small>04</small>
+            <strong>Təraşdan əvvəl və sonra</strong>
+            <span data-cat-count="Təraşdan əvvəl və sonra">3</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond3"></div><div class="visitor"></div></div>
+        </button>
+
+        <button type="button" class="door p4" data-scene-idx="4">
+          <div class="gate-text">
+            <small>05</small>
+            <strong>Bədən baxımı</strong>
+            <span data-cat-count="Bədən baxımı">2</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond4"></div><div class="visitor"></div></div>
+        </button>
+
+        <button type="button" class="door p5" data-scene-idx="5">
+          <div class="gate-text">
+            <small>06</small>
+            <strong>Hədiyyə dəsti</strong>
+            <span data-cat-count="Hədiyyə dəsti">1</span>
+          </div>
+          <div class="light"><div class="beyond" id="beyond5"></div><div class="visitor"></div></div>
+        </button>
+
+        <a href="#scenes" class="to-work" id="scrollToScenesBtn" data-i18n="watchScenes">Смотреть линейки ↓</a>
+      </div>
+
+      <!-- Screening stage -->
+      <div class="screening" id="screening">
+        <div class="stage-visual">
+          <div class="stage-backdrop"></div>
+          <div class="camera-frame lens-0" id="cameraFrame">
+            <img id="stageImage" alt="" />
+          </div>
+          <div class="beam"></div>
+          <div class="motes" id="motes"></div>
+          <div class="stage-vignette"></div>
+        </div>
+
+        <div class="ride-body" id="rideBody">
+          <div class="film-kicker" id="filmKicker">01 · SAÇ DÜZÜMÜ</div>
+          <h2 id="filmTitle">Saç <span class="serif">düzümü</span></h2>
+          <p class="film-caption" id="filmCaption"></p>
+          <div class="film-actions">
+            <button type="button" class="film-btn" id="openSceneCatalogBtn" data-i18n="openLine">Открыть линейку →</button>
+            <span class="film-cost" id="filmMeta"></span>
+          </div>
+
+          <div class="film-controls">
+            <div class="film-phases">
+              <button type="button" class="phase-btn" data-phase="0" aria-pressed="true"><span data-i18n="phase0">Линейка</span><i id="phaseBar0"></i></button>
+              <button type="button" class="phase-btn" data-phase="1" aria-pressed="false"><span data-i18n="phase1">Формулы</span><i id="phaseBar1"></i></button>
+              <button type="button" class="phase-btn" data-phase="2" aria-pressed="false"><span data-i18n="phase2">Формат</span><i id="phaseBar2"></i></button>
+            </div>
+            <div class="film-nav-row">
+              <button type="button" class="film-circle" id="pauseSceneBtn" aria-label="Pause">||</button>
+              <button type="button" class="film-circle" id="prevSceneBtn" aria-label="Prev">←</button>
+              <span class="film-counter" id="sceneCounter">01 / 06</span>
+              <button type="button" class="film-circle" id="nextSceneBtn" aria-label="Next">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: EXHIBITION & CATALOG -->
+  <section class="exhibition" id="catalog">
+    <div class="exh-toggle">
+      <button type="button" class="active" id="modeCircleBtn" data-i18n="viewCircle">По кругу</button>
+      <button type="button" id="modeRowBtn" data-i18n="viewRow">Лента</button>
+      <button type="button" id="modeGridBtn">Каталог (27)</button>
+    </div>
+
+    <div class="exh-stage mode-circle" id="exhStage">
+      <div class="exh-center">
+        <small data-i18n="colLabel">Коллекция</small>
+        <h2 id="exhTitle">Шесть <span class="serif">линеек</span></h2>
+        <p id="exhDesc">Нажмите на карточку, чтобы открыть состав, аромат и галерею, или переключитесь на полный каталог.</p>
+        <button type="button" id="jumpGridFromCenter">Открыть все 27 позиций →</button>
+      </div>
+      <div id="printsContainer"></div>
+    </div>
+
+    <div class="row-controls" id="rowControls">
+      <button type="button" id="rowPrevBtn" aria-label="Prev">←</button>
+      <div class="row-caption" id="rowCaption"></div>
+      <button type="button" id="rowNextBtn" aria-label="Next">→</button>
+    </div>
+
+    <div class="grid-panel" id="gridPanel">
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="filterPills"></div>
+        <input type="search" class="catalog-search" id="catalogSearch" placeholder="Поиск по названию..." />
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BRAND HISTORY -->
+  <section class="wrap section mentor-v2 reveal" id="brand">
+    <div class="mentor-photo">
+      <img id="brandImg" alt="BoysToys Kişi Kosmetikası" />
+    </div>
+    <div class="mentor-copy">
+      <div class="kicker" data-i18n="brandKicker">О бренде · Boy's Toys</div>
+      <h2 class="section-title" id="brandHeading">Создано <span class="serif">химиками</span> для уверенности</h2>
+      <p id="brandLead">Компания «Boy's Toys» основана двумя друзьями-химиками в 2018 году — при этом история бренда началась за четыре года до этого.</p>
+      <div class="brand-timeline">
+        <div class="brand-step">
+          <strong>2014</strong>
+          <span id="tl2014">Открыта своя лаборатория для разработки рецептур косметики для крупных российских и международных брендов.</span>
+        </div>
+        <div class="brand-step">
+          <strong>2015</strong>
+          <span id="tl2015">Активная разработка и производство мужской профессиональной косметики, запуск собственного небольшого производства.</span>
+        </div>
+        <div class="brand-step">
+          <strong>2018</strong>
+          <span id="tl2018">Накопив средства и технологический опыт от крупных английских компаний, друзья расширили производство и запустили бренд «Boy's Toys» уровня зарубежных лидеров рынка по разумной цене.</span>
+        </div>
+      </div>
+      <div class="brand-quote" id="brandQuote">«Если мужчина выглядит хорошо — он чувствует себя увереннее и становится успешнее в жизни. Круто понимать, что ты помогаешь людям. Мы любим своё дело и любим свой бренд.»</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REVIEWS -->
+  <section class="wrap section reveal" id="reviews">
+    <div class="reviews-head">
+      <div>
+        <div class="kicker" data-i18n="revKicker">Отзывы</div>
+        <h2 class="section-title" id="revHeading">Выбор <span class="serif">клиентов</span></h2>
+      </div>
+      <div class="review-arrows">
+        <button type="button" id="revPrevBtn" aria-label="Prev">←</button>
+        <button type="button" id="revNextBtn" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="review-rail" id="reviewRail"></div>
+  </section>
+
+  <!-- SECTION 5: FAQ -->
+  <section class="faq-wrap reveal" id="faq">
+    <div class="kicker" data-i18n="faqKicker">Вопросы</div>
+    <h2 class="section-title" id="faqHeading">Частые <span class="serif">вопросы</span></h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <!-- SECTION 6: CTA -->
+  <section class="cta reveal" id="cta">
+    <h2 id="ctaHeading">Соберите свой <span class="serif">ритуал ухода</span></h2>
+    <div class="cta-actions">
+      <button type="button" class="btn" id="ctaCatalogBtn" data-i18n="ctaCatalog">Открыть каталог ↗</button>
+      <a class="text-link" href="https://wa.me/994706656560" target="_blank" rel="noopener noreferrer">WhatsApp: +994 70-665-65-60 ↗</a>
+      <a class="text-link" href="https://www.instagram.com/boys.toys_azerbaijan?bqrl=OGpoano5ZW5nZTBy&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram @boys.toys_azerbaijan ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 BoysToys · Kişi Kosmetikası · Baku</div>
+    <div class="foot-links">
+      <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+      <a href="#brand" data-i18n="navBrand">О бренде</a>
+      <a href="tel:+994706656560">+994 70-665-65-60</a>
+      <a href="https://www.instagram.com/boys.toys_azerbaijan?bqrl=OGpoano5ZW5nZTBy&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <button type="button" id="footerAdminBtn" data-i18n="manageCatalog">Управление каталогом</button>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn">×</button>
+      <div class="modal-media">
+        <div class="modal-main-img"><img id="modalImg" alt="" /></div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-eyebrow" id="modalEyebrow"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-spec" id="modalAromaWrap"><strong data-i18n="specAroma">Аромат</strong><span id="modalAroma"></span></div>
+        <div class="modal-spec" id="modalShelfWrap"><strong data-i18n="specShelf">Срок годности</strong><span id="modalShelf"></span></div>
+        <div class="modal-spec" id="modalIngWrap"><strong data-i18n="specIng">Ключевые компоненты</strong><span id="modalIng"></span></div>
+        <div class="modal-buy">
+          <div class="qty-box">
+            <button type="button" id="modalQtyMinus">−</button>
+            <span id="modalQtyVal">1</span>
+            <button type="button" id="modalQtyPlus">+</button>
+          </div>
+          <button type="button" class="modal-add-btn" id="modalAddBtn" data-i18n="addToCart">Добавить в заявку</button>
+          <a class="modal-wa-btn" id="modalWaBtn" href="https://wa.me/994706656560" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 data-i18n="cartTitle">Ваша заявка</h3>
+        <button type="button" class="film-circle" id="closeCartBtn">×</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total"><span data-i18n="cartTotal">Итого</span><span id="cartTotal">—</span></div>
+        <form id="orderForm">
+          <input type="text" class="drawer-input" id="orderName" placeholder="Ваше имя" required style="margin-bottom:10px;" />
+          <input type="text" class="drawer-input" id="orderContact" placeholder="Телефон или @instagram" required style="margin-bottom:12px;" />
+          <button type="submit" class="modal-add-btn" style="width:100%;" data-i18n="sendOrder">Отправить в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="admin-card">
+      <button type="button" class="modal-close" id="closeAdminBtn">×</button>
+      <div id="adminLoginView" class="admin-login">
+        <div class="kicker">BoysToys Admin</div>
+        <h3 id="adminLoginTitle">Вход в управление каталогом</h3>
+        <p style="font-size:12px;color:var(--muted);" id="adminLoginHint">Введите PIN-код (по умолчанию: <b>2018</b>). Его можно изменить после входа.</p>
+        <input type="password" class="drawer-input" id="adminPinInput" placeholder="PIN" />
+        <button type="button" class="admin-btn primary" id="adminUnlockBtn" style="padding:12px;">Войти</button>
+        <div class="admin-note" id="adminCloudNote">Локальный режим сохраняет изменения в браузере. Для переноса на другой компьютер или общий аккаунт используйте кнопки <b>Экспорт JSON / Импорт JSON</b>.</div>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <div class="admin-top">
+          <div>
+            <div class="kicker" style="margin-bottom:4px;">BoysToys Admin</div>
+            <h3 id="adminPanelTitle">Управление товарами</h3>
+          </div>
+          <div class="admin-actions-bar">
+            <button type="button" class="admin-btn primary" id="adminNewBtn">+ Добавить товар</button>
+            <button type="button" class="admin-btn" id="adminExportBtn">Экспорт JSON</button>
+            <button type="button" class="admin-btn" id="adminImportTrigger">Импорт JSON</button>
+            <input type="file" id="adminImportFile" accept=".json" style="display:none;" />
+            <button type="button" class="admin-btn" id="adminResetBtn">Сбросить</button>
+          </div>
+        </div>
+
+        <div class="admin-note" style="margin:12px 0;">
+          Чтобы редактировать каталог с нескольких устройств под общим аккаунтом, скачивайте файл через <b>Экспорт JSON</b> и загружайте через <b>Импорт JSON</b> (либо позже подключите облачную базу вроде Firebase/Supabase). Вы также можете менять PIN ниже:
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" class="drawer-input" id="adminNewPin" placeholder="Новый PIN" style="width:140px;padding:7px 10px;" />
+            <button type="button" class="admin-btn" id="adminSavePinBtn">Сохранить PIN</button>
+          </div>
+        </div>
+
+        <form class="admin-form" id="adminProductForm" style="display:none;margin-bottom:18px;">
+          <input type="hidden" id="apId" />
+          <div class="admin-field">
+            <label>Название</label>
+            <input type="text" id="apTitle" required />
+          </div>
+          <div class="admin-field">
+            <label>Категория</label>
+            <select id="apCat">
+              <option value="Saç düzümü">Saç düzümü</option>
+              <option value="Saç baxımı">Saç baxımı</option>
+              <option value="Saqqal baxımı">Saqqal baxımı</option>
+              <option value="Təraşdan əvvəl və sonra">Təraşdan əvvəl və sonra</option>
+              <option value="Bədən baxımı">Bədən baxımı</option>
+              <option value="Hədiyyə dəsti">Hədiyyə dəsti</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Объём / вес</label>
+            <input type="text" id="apVolume" placeholder="100 мл" />
+          </div>
+          <div class="admin-field">
+            <label>Цена (₼, пусто = по запросу)</label>
+            <input type="number" id="apPrice" min="0" step="0.5" placeholder="25" />
+          </div>
+          <div class="admin-field">
+            <label>Аромат</label>
+            <input type="text" id="apAroma" />
+          </div>
+          <div class="admin-field">
+            <label>Срок годности</label>
+            <input type="text" id="apShelf" placeholder="24 месяца" />
+          </div>
+          <div class="admin-field full">
+            <label>Ключевые компоненты</label>
+            <input type="text" id="apIng" />
+          </div>
+          <div class="admin-field full">
+            <label>Описание</label>
+            <textarea id="apDesc"></textarea>
+          </div>
+          <div class="admin-field full">
+            <label>Фотографии товара (можно выбрать несколько)</label>
+            <input type="file" id="apPhotos" accept="image/*" multiple />
+            <div class="admin-thumbs" id="apPhotoPreview"></div>
+          </div>
+          <div class="full" style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" class="admin-btn" id="apCancelBtn">Отмена</button>
+            <button type="submit" class="admin-btn primary">Сохранить товар</button>
+          </div>
+        </form>
+
+        <div class="admin-list" id="adminProductList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page delete confirmation modal -->
+  <div class="modal-backdrop" id="confirmDelModal" style="z-index:95;">
+    <div class="admin-card" style="width:min(400px,100%);text-align:center;">
+      <h3 style="font-size:18px;">Удалить товар?</h3>
+      <p id="confirmDelText" style="font-size:13px;color:var(--muted);"></p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" class="admin-btn" id="confirmDelCancel">Отмена</button>
+        <button type="button" class="admin-btn danger" id="confirmDelOk">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
