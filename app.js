@@ -902,7 +902,7 @@ const IMAGES = {
 
     // Export / Import JSON for shared team editing
     document.getElementById('adminExportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ products, siteCfg }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = 'boystoys_catalog.json';
@@ -918,8 +918,7 @@ const IMAGES = {
       r.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (!Array.isArray(parsed)) throw new Error('bad');
-          products = parsed;
+          if (Array.isArray(parsed)) { products = parsed; } else if (parsed && Array.isArray(parsed.products)) { products = parsed.products; if (parsed.siteCfg) { siteCfg = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SITE_CFG)), parsed.siteCfg); saveSiteCfg(); applySiteCfg(); } } else throw new Error('bad');
           saveProducts();
           renderAdminList();
           updateCounts();
@@ -937,7 +936,8 @@ const IMAGES = {
 
     document.getElementById('adminResetBtn').addEventListener('click', () => {
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      saveProducts();
+      siteCfg = JSON.parse(JSON.stringify(DEFAULT_SITE_CFG));
+      saveProducts(); saveSiteCfg(); applySiteCfg(); populateCmsForms();
       renderAdminList();
       updateCounts();
       renderPrints();
@@ -1005,3 +1005,390 @@ const IMAGES = {
     startSceneLoop();
     renderPrints();
     renderCart();
+
+
+    // ==================== FULL VISUAL CMS CONTROLLER ====================
+    const SITE_CFG_KEY = 'boystoys_site_cfg_v2';
+    const DEFAULT_SITE_CFG = {
+      brandName: 'BoysToys',
+      brandSub: 'Kişi Kosmetikası',
+      badgeText: 'BT',
+      logoDataUrl: '',
+      brandImgDataUrl: '',
+      heroTitleRu: "Мужская косметика <span class=\"serif\">Boy's Toys</span>",
+      heroSubRu: 'Шесть линеек профессионального ухода в Баку. Выберите портал или прокрутите вниз.',
+      heroTitleAz: "Kişi kosmetikası <span class=\"serif\">Boy's Toys</span>",
+      heroSubAz: 'Bakıda peşəkar qulluq üçün altı seriya. Portal seçin və ya aşağı sürüşdürün.',
+      figureStyle: 'person',
+      doorSize: 26,
+      fxFly: true,
+      fxBreath: true,
+      fxBeam: true,
+      fxMotes: true,
+      fxMoteCount: 42,
+      fxPhaseSec: 4.5,
+      colBg: '#030303',
+      colStone: '#e8e7e4',
+      colAccent: '#c92b2b',
+      colPortal: '#fffefa',
+      colText: '#f5f5f5',
+      brandHeadRu: 'Создано <span class="serif">химиками</span> для уверенности',
+      brandLeadRu: "Компания «Boy's Toys» основана двумя друзьями-химиками в 2018 году — при этом история бренда началась за четыре года до этого.",
+      tl2014: 'Открыта своя лаборатория для разработки рецептур косметики для крупных российских и международных брендов.',
+      tl2015: 'Активная разработка и производство мужской профессиональной косметики, запуск собственного небольшого производства.',
+      tl2018: "Накопив средства и технологический опыт от крупных английских компаний, друзья расширили производство и запустили бренд «Boy's Toys» уровня зарубежных лидеров рынка по разумной цене.",
+      brandQuote: '«Если мужчина выглядит хорошо — он чувствует себя увереннее и становится успешнее в жизни. Круто понимать, что ты помогаешь людям. Мы любим своё дело и любим свой бренд.»',
+      ctaTitleRu: 'Соберите свой <span class="serif">ритуал ухода</span>',
+      waPhone: '994706656560',
+      phoneDisplay: '+994 70-665-65-60',
+      instagram: 'https://www.instagram.com/boys.toys_azerbaijan?bqrl=OGpoano5ZW5nZTBy&utm_source=qr',
+      footerText: '© 2026 BoysToys · Kişi Kosmetikası · Baku',
+      portals: CATEGORIES.map((c, i) => ({ label: c, img: SCENES[i].img })),
+      scenes: JSON.parse(JSON.stringify(SCENES)),
+      reviews: JSON.parse(JSON.stringify(REVIEWS)),
+      faqs: JSON.parse(JSON.stringify(FAQS))
+    };
+
+    function loadSiteCfg() {
+      try {
+        const raw = localStorage.getItem(SITE_CFG_KEY);
+        if (raw) return Object.assign(JSON.parse(JSON.stringify(DEFAULT_SITE_CFG)), JSON.parse(raw));
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_CFG));
+    }
+    let siteCfg = loadSiteCfg();
+
+    function saveSiteCfg() {
+      try { localStorage.setItem(SITE_CFG_KEY, JSON.stringify(siteCfg)); } catch {
+        showToast('Не хватило памяти браузера (слишком большие фото)');
+      }
+    }
+
+    function rebuildMotes(count) {
+      const mw = document.getElementById('motes');
+      if (!mw) return;
+      mw.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const m = document.createElement('span');
+        m.className = 'mote';
+        m.style.left = Math.random() * 100 + '%';
+        m.style.top = Math.random() * 100 + '%';
+        m.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + 's';
+        m.style.animationDelay = (-Math.random() * 8).toFixed(2) + 's';
+        mw.appendChild(m);
+      }
+    }
+
+    function renderReviewsAndFaqs() {
+      document.getElementById('reviewRail').innerHTML = siteCfg.reviews.map(r => `
+        <div class="review-card">
+          <p>«${r.text}»</p>
+          <div class="review-author"><strong>${r.name}</strong><span>${r.role}</span></div>
+        </div>
+      `).join('');
+      const fl = document.getElementById('faqList');
+      fl.innerHTML = siteCfg.faqs.map(f => `
+        <div class="faq-item">
+          <button type="button" class="faq-q"><span>${f.q}</span><span class="faq-plus">+</span></button>
+          <div class="faq-a"><p>${f.a}</p></div>
+        </div>
+      `).join('');
+      fl.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const ans = item.querySelector('.faq-a');
+          const isOpen = item.classList.toggle('open');
+          ans.style.maxHeight = isOpen ? ans.scrollHeight + 'px' : '0px';
+        });
+      });
+    }
+
+    function applySiteCfg() {
+      const r = document.documentElement.style;
+      r.setProperty('--bg', siteCfg.colBg);
+      r.setProperty('--stone', siteCfg.colStone);
+      r.setProperty('--accent', siteCfg.colAccent);
+      r.setProperty('--portal-color', siteCfg.colPortal);
+      r.setProperty('--text', siteCfg.colText);
+      r.setProperty('--door-size', `min(${siteCfg.doorSize}svh, 17vw)`);
+
+      const b = document.body.classList;
+      b.remove('no-figures', 'fig-circle', 'fig-arch', 'fig-diamond', 'no-breath', 'no-beam', 'no-motes');
+      if (siteCfg.figureStyle === 'none') b.add('no-figures');
+      else if (siteCfg.figureStyle !== 'person') b.add('fig-' + siteCfg.figureStyle);
+      if (!siteCfg.fxBreath) b.add('no-breath');
+      if (!siteCfg.fxBeam) b.add('no-beam');
+      if (!siteCfg.fxMotes) b.add('no-motes');
+
+      rebuildMotes(siteCfg.fxMotes ? Number(siteCfg.fxMoteCount) : 0);
+
+      // Brand header + logo
+      document.getElementById('brandNameText').textContent = siteCfg.brandName;
+      document.getElementById('brandSubText').textContent = siteCfg.brandSub;
+      document.getElementById('logoBadgeText').textContent = siteCfg.badgeText;
+      const logoEl = document.querySelector('.logo');
+      if (siteCfg.logoDataUrl) {
+        document.getElementById('customLogoImg').src = siteCfg.logoDataUrl;
+        logoEl.classList.add('has-custom-logo');
+      } else {
+        logoEl.classList.remove('has-custom-logo');
+      }
+      if (siteCfg.brandImgDataUrl) {
+        document.getElementById('brandImg').src = siteCfg.brandImgDataUrl;
+      }
+
+      // Hero text (active lang)
+      I18N.ru.heroTitle = siteCfg.heroTitleRu;
+      I18N.ru.heroSub = siteCfg.heroSubRu;
+      I18N.az.heroTitle = siteCfg.heroTitleAz;
+      I18N.az.heroSub = siteCfg.heroSubAz;
+      I18N.ru.brandHeading = siteCfg.brandHeadRu;
+      I18N.ru.brandLead = siteCfg.brandLeadRu;
+      I18N.ru.tl2014 = siteCfg.tl2014;
+      I18N.ru.tl2015 = siteCfg.tl2015;
+      I18N.ru.tl2018 = siteCfg.tl2018;
+      I18N.ru.brandQuote = siteCfg.brandQuote;
+      I18N.ru.ctaHeading = siteCfg.ctaTitleRu;
+
+      // Portals labels & hover images
+      siteCfg.portals.forEach((pt, i) => {
+        const door = document.querySelector(`.door.p${i}`);
+        if (door) {
+          const st = door.querySelector('.gate-text strong');
+          if (st) st.textContent = pt.label;
+        }
+        const bey = document.getElementById('beyond' + i);
+        if (bey) bey.style.backgroundImage = `url(${resolveImg(pt.img)})`;
+      });
+
+      // Scenes array sync
+      for (let i = 0; i < Math.min(SCENES.length, siteCfg.scenes.length); i++) {
+        SCENES[i] = siteCfg.scenes[i];
+      }
+
+      // Footer & links
+      document.getElementById('footerCopyText').textContent = siteCfg.footerText;
+
+      applyLanguage();
+      renderScene();
+      renderReviewsAndFaqs();
+    }
+
+    // Populate CMS fields when opening Admin
+    function populateCmsForms() {
+      document.getElementById('cfgBrandName').value = siteCfg.brandName;
+      document.getElementById('cfgBrandSub').value = siteCfg.brandSub;
+      document.getElementById('cfgBadgeText').value = siteCfg.badgeText;
+      document.getElementById('cfgHeroTitleRu').value = siteCfg.heroTitleRu;
+      document.getElementById('cfgHeroSubRu').value = siteCfg.heroSubRu;
+      document.getElementById('cfgHeroTitleAz').value = siteCfg.heroTitleAz;
+      document.getElementById('cfgHeroSubAz').value = siteCfg.heroSubAz;
+      document.getElementById('cfgFigureStyle').value = siteCfg.figureStyle;
+      document.getElementById('cfgDoorSize').value = siteCfg.doorSize;
+      document.getElementById('cfgDoorSizeVal').textContent = siteCfg.doorSize + 'vh';
+
+      document.getElementById('fxFly').checked = !!siteCfg.fxFly;
+      document.getElementById('fxBreath').checked = !!siteCfg.fxBreath;
+      document.getElementById('fxBeam').checked = !!siteCfg.fxBeam;
+      document.getElementById('fxMotes').checked = !!siteCfg.fxMotes;
+      document.getElementById('fxMoteCount').value = siteCfg.fxMoteCount;
+      document.getElementById('fxMoteCountVal').textContent = siteCfg.fxMoteCount;
+      document.getElementById('fxPhaseSec').value = siteCfg.fxPhaseSec;
+      document.getElementById('fxPhaseSecVal').textContent = siteCfg.fxPhaseSec + 's';
+
+      document.getElementById('colBg').value = siteCfg.colBg;
+      document.getElementById('colStone').value = siteCfg.colStone;
+      document.getElementById('colAccent').value = siteCfg.colAccent;
+      document.getElementById('colPortal').value = siteCfg.colPortal;
+      document.getElementById('colText').value = siteCfg.colText;
+
+      document.getElementById('cfgBrandHeadRu').value = siteCfg.brandHeadRu;
+      document.getElementById('cfgBrandLeadRu').value = siteCfg.brandLeadRu;
+      document.getElementById('cfgTl2014').value = siteCfg.tl2014;
+      document.getElementById('cfgTl2015').value = siteCfg.tl2015;
+      document.getElementById('cfgTl2018').value = siteCfg.tl2018;
+      document.getElementById('cfgBrandQuote').value = siteCfg.brandQuote;
+
+      document.getElementById('cfgWaPhone').value = siteCfg.waPhone;
+      document.getElementById('cfgPhoneDisplay').value = siteCfg.phoneDisplay;
+      document.getElementById('cfgInstagram').value = siteCfg.instagram;
+      document.getElementById('cfgFooterText').value = siteCfg.footerText;
+      document.getElementById('cfgCtaTitleRu').value = siteCfg.ctaTitleRu;
+
+      // Portals editor
+      const pe = document.getElementById('cmsPortalsEditor');
+      pe.innerHTML = siteCfg.portals.map((pt, i) => `
+        <div class="cms-grid" style="align-items:end;padding-bottom:8px;border-bottom:1px solid var(--line);">
+          <div class="admin-field"><label>Портал 0${i + 1} — название</label><input type="text" data-pt-lbl="${i}" value="${pt.label.replace(/"/g, '&quot;')}" /></div>
+          <div class="admin-field"><label>Фото портала 0${i + 1}</label><input type="file" accept="image/*" data-pt-img="${i}" /></div>
+        </div>
+      `).join('');
+      pe.querySelectorAll('[data-pt-lbl]').forEach(el => el.addEventListener('input', () => {
+        siteCfg.portals[Number(el.dataset.ptLbl)].label = el.value;
+        applySiteCfg();
+      }));
+      pe.querySelectorAll('[data-pt-img]').forEach(el => el.addEventListener('change', async () => {
+        const f = el.files && el.files[0]; if (!f) return;
+        const url = await compressFileToDataUrl(f);
+        const i = Number(el.dataset.ptImg);
+        siteCfg.portals[i].img = url;
+        siteCfg.scenes[i].img = url;
+        applySiteCfg(); saveSiteCfg(); showToast('Фото портала обновлено');
+      }));
+
+      // Scenes editor
+      const se = document.getElementById('cmsScenesEditor');
+      se.innerHTML = siteCfg.scenes.map((sc, i) => `
+        <div style="padding:10px;border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:12px;">Сцена 0${i + 1}: ${sc.cat}</strong>
+            <select data-sc-theme="${i}" style="background:#141414;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;">
+              <option value="dark" ${sc.theme === 'dark' ? 'selected' : ''}>Тёмная тема</option>
+              <option value="light" ${sc.theme === 'light' ? 'selected' : ''}>Светлая тема</option>
+            </select>
+          </div>
+          <input type="text" class="drawer-input" data-sc-p0="${i}" value="${(sc.phases[0] || '').replace(/"/g, '&quot;')}" placeholder="Текст 1 (Линейка)" />
+          <input type="text" class="drawer-input" data-sc-p1="${i}" value="${(sc.phases[1] || '').replace(/"/g, '&quot;')}" placeholder="Текст 2 (Формулы)" />
+          <input type="text" class="drawer-input" data-sc-p2="${i}" value="${(sc.phases[2] || '').replace(/"/g, '&quot;')}" placeholder="Текст 3 (Формат)" />
+        </div>
+      `).join('');
+      se.querySelectorAll('[data-sc-theme]').forEach(el => el.addEventListener('change', () => { siteCfg.scenes[Number(el.dataset.scTheme)].theme = el.value; applySiteCfg(); }));
+      [0, 1, 2].forEach(pi => se.querySelectorAll(`[data-sc-p${pi}]`).forEach(el => el.addEventListener('input', () => {
+        siteCfg.scenes[Number(el.getAttribute(`data-sc-p${pi}`))].phases[pi] = el.value;
+      })));
+
+      // Reviews editor
+      renderCmsReviews();
+      renderCmsFaqs();
+    }
+
+    function renderCmsReviews() {
+      const re = document.getElementById('cmsReviewsEditor');
+      re.innerHTML = siteCfg.reviews.map((rv, i) => `
+        <div style="display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;">
+          <textarea class="drawer-input" data-rv-t="${i}" style="min-height:56px;">${rv.text}</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" class="drawer-input" data-rv-n="${i}" value="${rv.name}" placeholder="Имя" style="flex:1;" />
+            <input type="text" class="drawer-input" data-rv-r="${i}" value="${rv.role}" placeholder="Город / роль" style="flex:1;" />
+            <button type="button" class="admin-btn danger" data-rv-del="${i}">×</button>
+          </div>
+        </div>
+      `).join('');
+      re.querySelectorAll('[data-rv-t]').forEach(el => el.addEventListener('input', () => { siteCfg.reviews[Number(el.dataset.rvT)].text = el.value; }));
+      re.querySelectorAll('[data-rv-n]').forEach(el => el.addEventListener('input', () => { siteCfg.reviews[Number(el.dataset.rvN)].name = el.value; }));
+      re.querySelectorAll('[data-rv-r]').forEach(el => el.addEventListener('input', () => { siteCfg.reviews[Number(el.dataset.rvR)].role = el.value; }));
+      re.querySelectorAll('[data-rv-del]').forEach(el => el.addEventListener('click', () => {
+        siteCfg.reviews.splice(Number(el.dataset.rvDel), 1); renderCmsReviews(); renderReviewsAndFaqs();
+      }));
+    }
+
+    function renderCmsFaqs() {
+      const fe = document.getElementById('cmsFaqEditor');
+      fe.innerHTML = siteCfg.faqs.map((fq, i) => `
+        <div style="display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;">
+          <div style="display:flex;gap:8px;">
+            <input type="text" class="drawer-input" data-fq-q="${i}" value="${fq.q.replace(/"/g, '&quot;')}" placeholder="Вопрос" style="flex:1;" />
+            <button type="button" class="admin-btn danger" data-fq-del="${i}">×</button>
+          </div>
+          <textarea class="drawer-input" data-fq-a="${i}" style="min-height:56px;">${fq.a}</textarea>
+        </div>
+      `).join('');
+      fe.querySelectorAll('[data-fq-q]').forEach(el => el.addEventListener('input', () => { siteCfg.faqs[Number(el.dataset.fqQ)].q = el.value; }));
+      fe.querySelectorAll('[data-fq-a]').forEach(el => el.addEventListener('input', () => { siteCfg.faqs[Number(el.dataset.fqA)].a = el.value; }));
+      fe.querySelectorAll('[data-fq-del]').forEach(el => el.addEventListener('click', () => {
+        siteCfg.faqs.splice(Number(el.dataset.fqDel), 1); renderCmsFaqs(); renderReviewsAndFaqs();
+      }));
+    }
+
+    document.getElementById('cmsAddReviewBtn').addEventListener('click', () => {
+      siteCfg.reviews.push({ text: 'Отличный продукт!', name: 'Клиент', role: 'Баку' });
+      renderCmsReviews(); renderReviewsAndFaqs();
+    });
+    document.getElementById('cmsAddFaqBtn').addEventListener('click', () => {
+      siteCfg.faqs.push({ q: 'Новый вопрос', a: 'Ответ на вопрос.' });
+      renderCmsFaqs(); renderReviewsAndFaqs();
+    });
+
+    // CMS tabs switching
+    document.querySelectorAll('.cms-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cms-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.cms-pane').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('pane-' + tab.dataset.cmsTab).classList.add('active');
+      });
+    });
+
+    // Live inputs & uploads
+    const liveBind = (id, key, isNum, isBool) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        siteCfg[key] = isBool ? el.checked : (isNum ? Number(el.value) : el.value);
+        if (id === 'cfgDoorSize') document.getElementById('cfgDoorSizeVal').textContent = el.value + 'vh';
+        if (id === 'fxMoteCount') document.getElementById('fxMoteCountVal').textContent = el.value;
+        if (id === 'fxPhaseSec') document.getElementById('fxPhaseSecVal').textContent = el.value + 's';
+        applySiteCfg();
+      });
+    };
+    liveBind('cfgBrandName', 'brandName');
+    liveBind('cfgBrandSub', 'brandSub');
+    liveBind('cfgBadgeText', 'badgeText');
+    liveBind('cfgHeroTitleRu', 'heroTitleRu');
+    liveBind('cfgHeroSubRu', 'heroSubRu');
+    liveBind('cfgHeroTitleAz', 'heroTitleAz');
+    liveBind('cfgHeroSubAz', 'heroSubAz');
+    liveBind('cfgFigureStyle', 'figureStyle');
+    liveBind('cfgDoorSize', 'doorSize', true);
+    liveBind('fxFly', 'fxFly', false, true);
+    liveBind('fxBreath', 'fxBreath', false, true);
+    liveBind('fxBeam', 'fxBeam', false, true);
+    liveBind('fxMotes', 'fxMotes', false, true);
+    liveBind('fxMoteCount', 'fxMoteCount', true);
+    liveBind('fxPhaseSec', 'fxPhaseSec', true);
+    liveBind('colBg', 'colBg');
+    liveBind('colStone', 'colStone');
+    liveBind('colAccent', 'colAccent');
+    liveBind('colPortal', 'colPortal');
+    liveBind('colText', 'colText');
+    liveBind('cfgBrandHeadRu', 'brandHeadRu');
+    liveBind('cfgBrandLeadRu', 'brandLeadRu');
+    liveBind('cfgTl2014', 'tl2014');
+    liveBind('cfgTl2015', 'tl2015');
+    liveBind('cfgTl2018', 'tl2018');
+    liveBind('cfgBrandQuote', 'brandQuote');
+    liveBind('cfgWaPhone', 'waPhone');
+    liveBind('cfgPhoneDisplay', 'phoneDisplay');
+    liveBind('cfgInstagram', 'instagram');
+    liveBind('cfgFooterText', 'footerText');
+    liveBind('cfgCtaTitleRu', 'ctaTitleRu');
+
+    document.getElementById('cfgLogoFile').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      siteCfg.logoDataUrl = await compressFileToDataUrl(f);
+      applySiteCfg(); saveSiteCfg(); showToast('Логотип обновлён');
+    });
+    document.getElementById('cfgBrandImgFile').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      siteCfg.brandImgDataUrl = await compressFileToDataUrl(f);
+      applySiteCfg(); saveSiteCfg(); showToast('Фото бренда обновлено');
+    });
+
+    document.getElementById('cmsSaveAllBtn').addEventListener('click', () => {
+      saveSiteCfg();
+      saveProducts();
+      applySiteCfg();
+      showToast('Все настройки сайта сохранены!');
+    });
+
+    // Populate CMS forms right when Admin unlocks
+    const _origOpenAdmin = openAdmin;
+    openAdmin = function() {
+      _origOpenAdmin();
+      if (adminUnlocked) populateCmsForms();
+    };
+    document.getElementById('openAdminBtn').onclick = openAdmin;
+    document.getElementById('footerAdminBtn').onclick = openAdmin;
+
+    // Apply saved CMS config on boot
+    applySiteCfg();

@@ -8,7 +8,9 @@
       --sans: 'Manrope', Arial, sans-serif;
       --serif: 'Cormorant Garamond', 'Times New Roman', serif;
       --vh: 100svh;
-      --door-size: min(29svh, 19vw);
+      --door-size: min(26svh, 17vw);
+      --door-glow: rgba(255, 235, 181, 0.28);
+      --portal-color: #fffefa;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -226,7 +228,7 @@
 
     .invitation {
       position: absolute;
-      top: clamp(94px, 14svh, 152px);
+      top: clamp(82px, 11.5svh, 128px);
       left: 50%;
       transform: translateX(-50%);
       width: min(92vw, 960px);
@@ -236,7 +238,7 @@
       pointer-events: none;
     }
     .invitation h1 {
-      font-size: clamp(34px, 5.6vw, 76px);
+      font-size: clamp(28px, 4.5vw, 62px);
       font-weight: 400;
       line-height: 0.98;
       letter-spacing: -0.03em;
@@ -244,15 +246,15 @@
     }
     .invitation h1 .serif { font-size: 1.07em; }
     .invitation p {
-      margin-top: 12px;
-      font-size: clamp(12px, 1.15vw, 15px);
+      margin-top: 10px;
+      font-size: clamp(12px, 1.05vw, 14px);
       color: rgb(185, 182, 177);
     }
 
     /* 6 symmetrical glowing doorway portals */
     .door {
       position: absolute;
-      bottom: 24%;
+      bottom: 18%;
       width: 15%;
       transform: translateX(-50%);
       display: flex;
@@ -301,7 +303,7 @@
       position: relative;
       height: calc(var(--door-size) * 0.68);
       aspect-ratio: 0.415 / 1;
-      background: rgb(255, 254, 250);
+      background: var(--portal-color, rgb(255, 254, 250));
       box-shadow:
         rgb(255, 255, 255) 0 0 4px,
         rgba(255, 243, 214, 0.22) 0 0 22px,
@@ -328,7 +330,7 @@
       position: absolute;
       inset: -17% -100%;
       mix-blend-mode: screen;
-      background: radial-gradient(rgba(255, 235, 181, 0.28), transparent 70%);
+      background: radial-gradient(var(--door-glow, rgba(255, 235, 181, 0.28)), transparent 70%);
       animation: 5s ease-in-out infinite alternate breath;
       pointer-events: none;
     }
@@ -1297,3 +1299,82 @@
       .header-right .pill-ctrl.admin-open-btn { padding: 8px 10px; }
       .logo-text span { display: none; }
     }
+
+
+/* CMS Tabs & Builder additions */
+.cms-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  margin: 8px 0 16px;
+}
+.cms-tab {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(245,245,245,0.68);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cms-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.cms-tab.active { background: #fff; color: #050505; }
+.cms-pane { display: none; }
+.cms-pane.active { display: block; }
+.cms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cms-grid .full { grid-column: 1 / -1; }
+.cms-box {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.025);
+  margin-bottom: 12px;
+}
+.cms-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 10px;
+}
+.cms-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.02);
+  font-size: 13px;
+}
+.cms-toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #fff; cursor: pointer; }
+.cms-range-row { display: flex; align-items: center; gap: 10px; }
+.cms-range-row input[type="range"] { flex: 1; accent-color: #fff; }
+.cms-range-row span { min-width: 44px; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cms-color { width: 48px; height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: #111; cursor: pointer; }
+
+/* Figure shape variants for hero portals */
+.no-figures .visitor { display: none !important; }
+.no-breath .light::after { animation: none !important; opacity: 0.25; }
+.no-beam .beam { display: none !important; }
+.no-motes .motes { display: none !important; }
+.fig-circle .visitor { clip-path: circle(36% at 50% 42%); height: 42%; width: 52%; }
+.fig-arch .visitor { border-radius: 999px 999px 0 0; clip-path: none; height: 48%; width: 46%; }
+.fig-diamond .visitor { clip-path: polygon(50% 0%, 95% 50%, 50% 100%, 5% 50%); height: 40%; width: 56%; }
+
+/* Optional uploaded custom logo image */
+.logo-img { height: 34px; width: auto; max-width: 84px; border-radius: 6px; object-fit: contain; display: none; }
+.has-custom-logo .logo-img { display: block; }
+.has-custom-logo .logo-badge { display: none; }
+
+@media (max-width: 720px) {
+  .cms-grid { grid-template-columns: 1fr; }
+}

@@ -23,10 +23,11 @@
 
       <header class="world-top">
         <a href="#courses" class="logo">
-          <span class="logo-badge">BT</span>
+          <img class="logo-img" id="customLogoImg" alt="Logo" />
+          <span class="logo-badge" id="logoBadgeText">BT</span>
           <span class="logo-text">
-            <strong>BoysToys</strong>
-            <span>Kişi Kosmetikası</span>
+            <strong id="brandNameText">BoysToys</strong>
+            <span id="brandSubText">Kişi Kosmetikası</span>
           </span>
         </a>
         <nav>
@@ -244,7 +245,7 @@
   </section>
 
   <footer>
-    <div>© 2026 BoysToys · Kişi Kosmetikası · Baku</div>
+    <div id="footerCopyText">© 2026 BoysToys · Kişi Kosmetikası · Baku</div>
     <div class="foot-links">
       <a href="#catalog" data-i18n="navCatalog">Каталог</a>
       <a href="#brand" data-i18n="navBrand">О бренде</a>
@@ -318,79 +319,205 @@
       <div id="adminPanelView" style="display:none;">
         <div class="admin-top">
           <div>
-            <div class="kicker" style="margin-bottom:4px;">BoysToys Admin</div>
-            <h3 id="adminPanelTitle">Управление товарами</h3>
+            <div class="kicker" style="margin-bottom:4px;">BoysToys Visual CMS</div>
+            <h3 id="adminPanelTitle">Редактор всего сайта</h3>
           </div>
           <div class="admin-actions-bar">
-            <button type="button" class="admin-btn primary" id="adminNewBtn">+ Добавить товар</button>
+            <button type="button" class="admin-btn primary" id="cmsSaveAllBtn">Сохранить всё</button>
             <button type="button" class="admin-btn" id="adminExportBtn">Экспорт JSON</button>
             <button type="button" class="admin-btn" id="adminImportTrigger">Импорт JSON</button>
             <input type="file" id="adminImportFile" accept=".json" style="display:none;" />
-            <button type="button" class="admin-btn" id="adminResetBtn">Сбросить</button>
+            <button type="button" class="admin-btn danger" id="adminResetBtn">Сбросить всё</button>
           </div>
         </div>
 
-        <div class="admin-note" style="margin:12px 0;">
-          Чтобы редактировать каталог с нескольких устройств под общим аккаунтом, скачивайте файл через <b>Экспорт JSON</b> и загружайте через <b>Импорт JSON</b> (либо позже подключите облачную базу вроде Firebase/Supabase). Вы также можете менять PIN ниже:
-          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;">
-            <input type="text" class="drawer-input" id="adminNewPin" placeholder="Новый PIN" style="width:140px;padding:7px 10px;" />
-            <button type="button" class="admin-btn" id="adminSavePinBtn">Сохранить PIN</button>
+        <div class="cms-tabs" role="tablist">
+          <button type="button" class="cms-tab active" data-cms-tab="products">Товары</button>
+          <button type="button" class="cms-tab" data-cms-tab="hero">Главный экран &amp; Порталы</button>
+          <button type="button" class="cms-tab" data-cms-tab="fx">Анимации &amp; Цвета</button>
+          <button type="button" class="cms-tab" data-cms-tab="content">Сцены, О бренде, Отзывы, FAQ</button>
+          <button type="button" class="cms-tab" data-cms-tab="settings">Контакты &amp; PIN</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS -->
+        <div class="cms-pane active" id="pane-products">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:12px;color:var(--muted);">Добавляйте, изменяйте, удаляйте товары и загружайте реальные фото.</span>
+            <button type="button" class="admin-btn primary" id="adminNewBtn">+ Добавить товар</button>
+          </div>
+
+          <form class="admin-form" id="adminProductForm" style="display:none;margin-bottom:18px;">
+            <input type="hidden" id="apId" />
+            <div class="admin-field"><label>Название</label><input type="text" id="apTitle" required /></div>
+            <div class="admin-field">
+              <label>Категория</label>
+              <select id="apCat">
+                <option value="Saç düzümü">Saç düzümü</option>
+                <option value="Saç baxımı">Saç baxımı</option>
+                <option value="Saqqal baxımı">Saqqal baxımı</option>
+                <option value="Təraşdan əvvəl və sonra">Təraşdan əvvəl və sonra</option>
+                <option value="Bədən baxımı">Bədən baxımı</option>
+                <option value="Hədiyyə dəsti">Hədiyyə dəsti</option>
+              </select>
+            </div>
+            <div class="admin-field"><label>Объём / вес</label><input type="text" id="apVolume" placeholder="100 мл" /></div>
+            <div class="admin-field"><label>Цена (₼, пусто = по запросу)</label><input type="number" id="apPrice" min="0" step="0.5" placeholder="25" /></div>
+            <div class="admin-field"><label>Аромат</label><input type="text" id="apAroma" /></div>
+            <div class="admin-field"><label>Срок годности</label><input type="text" id="apShelf" placeholder="24 месяца" /></div>
+            <div class="admin-field full"><label>Ключевые компоненты</label><input type="text" id="apIng" /></div>
+            <div class="admin-field full"><label>Описание</label><textarea id="apDesc"></textarea></div>
+            <div class="admin-field full">
+              <label>Фотографии товара (можно выбрать несколько)</label>
+              <input type="file" id="apPhotos" accept="image/*" multiple />
+              <div class="admin-thumbs" id="apPhotoPreview"></div>
+            </div>
+            <div class="full" style="display:flex;gap:10px;justify-content:flex-end;">
+              <button type="button" class="admin-btn" id="apCancelBtn">Отмена</button>
+              <button type="submit" class="admin-btn primary">Сохранить товар</button>
+            </div>
+          </form>
+
+          <div class="admin-list" id="adminProductList"></div>
+        </div>
+
+        <!-- TAB 2: HERO & PORTALS -->
+        <div class="cms-pane" id="pane-hero">
+          <div class="cms-box">
+            <h4>Шапка и главный экран</h4>
+            <div class="cms-grid">
+              <div class="admin-field"><label>Название бренда</label><input type="text" id="cfgBrandName" /></div>
+              <div class="admin-field"><label>Подпись под брендом</label><input type="text" id="cfgBrandSub" /></div>
+              <div class="admin-field"><label>Короткий бейдж логотипа</label><input type="text" id="cfgBadgeText" maxlength="4" /></div>
+              <div class="admin-field"><label>Загрузить свой логотип (картинка)</label><input type="file" id="cfgLogoFile" accept="image/*" /></div>
+              <div class="admin-field full"><label>Заголовок H1 (RU)</label><input type="text" id="cfgHeroTitleRu" /></div>
+              <div class="admin-field full"><label>Подзаголовок (RU)</label><input type="text" id="cfgHeroSubRu" /></div>
+              <div class="admin-field full"><label>Заголовок H1 (AZ)</label><input type="text" id="cfgHeroTitleAz" /></div>
+              <div class="admin-field full"><label>Подзаголовок (AZ)</label><input type="text" id="cfgHeroSubAz" /></div>
+            </div>
+          </div>
+
+          <div class="cms-box">
+            <h4>Фигура в порталах и размер дверей</h4>
+            <div class="cms-grid">
+              <div class="admin-field">
+                <label>Тип фигуры внутри портала</label>
+                <select id="cfgFigureStyle">
+                  <option value="person">Силуэт человека</option>
+                  <option value="circle">Сфера / круг</option>
+                  <option value="arch">Арка</option>
+                  <option value="diamond">Ромб</option>
+                  <option value="none">Без фигуры</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label>Высота дверей (vh)</label>
+                <div class="cms-range-row">
+                  <input type="range" id="cfgDoorSize" min="18" max="34" step="1" />
+                  <span id="cfgDoorSizeVal">26vh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-box">
+            <h4>6 порталов (названия и фото при наведении)</h4>
+            <div id="cmsPortalsEditor" style="display:grid;gap:10px;"></div>
           </div>
         </div>
 
-        <form class="admin-form" id="adminProductForm" style="display:none;margin-bottom:18px;">
-          <input type="hidden" id="apId" />
-          <div class="admin-field">
-            <label>Название</label>
-            <input type="text" id="apTitle" required />
+        <!-- TAB 3: ANIMATIONS & COLORS -->
+        <div class="cms-pane" id="pane-fx">
+          <div class="cms-box">
+            <h4>Анимации и эффекты</h4>
+            <div style="display:grid;gap:8px;">
+              <label class="cms-toggle-row"><span>Зум-пролёт через порталы при прокрутке</span><input type="checkbox" id="fxFly" /></label>
+              <label class="cms-toggle-row"><span>Дыхание свечения вокруг порталов</span><input type="checkbox" id="fxBreath" /></label>
+              <label class="cms-toggle-row"><span>Световой луч (beam) на сценах</span><input type="checkbox" id="fxBeam" /></label>
+              <label class="cms-toggle-row"><span>Пылинки / частицы в воздухе</span><input type="checkbox" id="fxMotes" /></label>
+              <div class="cms-toggle-row">
+                <span>Количество частиц</span>
+                <div class="cms-range-row" style="width:200px;"><input type="range" id="fxMoteCount" min="0" max="80" step="2" /><span id="fxMoteCountVal">42</span></div>
+              </div>
+              <div class="cms-toggle-row">
+                <span>Скорость смены сцен (сек)</span>
+                <div class="cms-range-row" style="width:200px;"><input type="range" id="fxPhaseSec" min="2" max="12" step="0.5" /><span id="fxPhaseSecVal">4.5s</span></div>
+              </div>
+            </div>
           </div>
-          <div class="admin-field">
-            <label>Категория</label>
-            <select id="apCat">
-              <option value="Saç düzümü">Saç düzümü</option>
-              <option value="Saç baxımı">Saç baxımı</option>
-              <option value="Saqqal baxımı">Saqqal baxımı</option>
-              <option value="Təraşdan əvvəl və sonra">Təraşdan əvvəl və sonra</option>
-              <option value="Bədən baxımı">Bədən baxımı</option>
-              <option value="Hədiyyə dəsti">Hədiyyə dəsti</option>
-            </select>
-          </div>
-          <div class="admin-field">
-            <label>Объём / вес</label>
-            <input type="text" id="apVolume" placeholder="100 мл" />
-          </div>
-          <div class="admin-field">
-            <label>Цена (₼, пусто = по запросу)</label>
-            <input type="number" id="apPrice" min="0" step="0.5" placeholder="25" />
-          </div>
-          <div class="admin-field">
-            <label>Аромат</label>
-            <input type="text" id="apAroma" />
-          </div>
-          <div class="admin-field">
-            <label>Срок годности</label>
-            <input type="text" id="apShelf" placeholder="24 месяца" />
-          </div>
-          <div class="admin-field full">
-            <label>Ключевые компоненты</label>
-            <input type="text" id="apIng" />
-          </div>
-          <div class="admin-field full">
-            <label>Описание</label>
-            <textarea id="apDesc"></textarea>
-          </div>
-          <div class="admin-field full">
-            <label>Фотографии товара (можно выбрать несколько)</label>
-            <input type="file" id="apPhotos" accept="image/*" multiple />
-            <div class="admin-thumbs" id="apPhotoPreview"></div>
-          </div>
-          <div class="full" style="display:flex;gap:10px;justify-content:flex-end;">
-            <button type="button" class="admin-btn" id="apCancelBtn">Отмена</button>
-            <button type="submit" class="admin-btn primary">Сохранить товар</button>
-          </div>
-        </form>
 
-        <div class="admin-list" id="adminProductList"></div>
+          <div class="cms-box">
+            <h4>Цветовая палитра сайта</h4>
+            <div class="cms-grid">
+              <div class="cms-toggle-row"><span>Основной фон (тёмный)</span><input type="color" class="cms-color" id="colBg" /></div>
+              <div class="cms-toggle-row"><span>Фон каталога (каменный)</span><input type="color" class="cms-color" id="colStone" /></div>
+              <div class="cms-toggle-row"><span>Цвет акцента (бейдж BT)</span><input type="color" class="cms-color" id="colAccent" /></div>
+              <div class="cms-toggle-row"><span>Цвет двери портала</span><input type="color" class="cms-color" id="colPortal" /></div>
+              <div class="cms-toggle-row"><span>Основной текст</span><input type="color" class="cms-color" id="colText" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CONTENT (SCENES, BRAND, REVIEWS, FAQ) -->
+        <div class="cms-pane" id="pane-content">
+          <div class="cms-box">
+            <h4>Секция «О бренде»</h4>
+            <div class="cms-grid">
+              <div class="admin-field full"><label>Заголовок (RU)</label><input type="text" id="cfgBrandHeadRu" /></div>
+              <div class="admin-field full"><label>Вводный текст (RU)</label><textarea id="cfgBrandLeadRu"></textarea></div>
+              <div class="admin-field"><label>2014</label><textarea id="cfgTl2014"></textarea></div>
+              <div class="admin-field"><label>2015</label><textarea id="cfgTl2015"></textarea></div>
+              <div class="admin-field full"><label>2018</label><textarea id="cfgTl2018"></textarea></div>
+              <div class="admin-field full"><label>Цитата основателей</label><textarea id="cfgBrandQuote"></textarea></div>
+              <div class="admin-field full"><label>Загрузить фото для секции «О бренде»</label><input type="file" id="cfgBrandImgFile" accept="image/*" /></div>
+            </div>
+          </div>
+
+          <div class="cms-box">
+            <h4>6 сцен (тексты, светлая/тёмная тема, фото)</h4>
+            <div id="cmsScenesEditor" style="display:grid;gap:10px;"></div>
+          </div>
+
+          <div class="cms-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;">Отзывы клиентов</h4>
+              <button type="button" class="admin-btn" id="cmsAddReviewBtn">+ Добавить отзыв</button>
+            </div>
+            <div id="cmsReviewsEditor" style="display:grid;gap:8px;"></div>
+          </div>
+
+          <div class="cms-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;">Частые вопросы (FAQ)</h4>
+              <button type="button" class="admin-btn" id="cmsAddFaqBtn">+ Добавить вопрос</button>
+            </div>
+            <div id="cmsFaqEditor" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: CONTACTS & PIN -->
+        <div class="cms-pane" id="pane-settings">
+          <div class="cms-box">
+            <h4>Контакты и футер</h4>
+            <div class="cms-grid">
+              <div class="admin-field"><label>Телефон / WhatsApp (только цифры)</label><input type="text" id="cfgWaPhone" placeholder="994706656560" /></div>
+              <div class="admin-field"><label>Телефон для отображения</label><input type="text" id="cfgPhoneDisplay" placeholder="+994 70-665-65-60" /></div>
+              <div class="admin-field full"><label>Ссылка на Instagram</label><input type="text" id="cfgInstagram" /></div>
+              <div class="admin-field full"><label>Текст в футере</label><input type="text" id="cfgFooterText" /></div>
+              <div class="admin-field full"><label>Заголовок CTA (внизу страницы, RU)</label><input type="text" id="cfgCtaTitleRu" /></div>
+            </div>
+          </div>
+
+          <div class="cms-box">
+            <h4>Пароль админ-панели</h4>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="text" class="drawer-input" id="adminNewPin" placeholder="Новый PIN" style="width:180px;padding:9px 12px;" />
+              <button type="button" class="admin-btn" id="adminSavePinBtn">Сохранить PIN</button>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:10px;">
+              Все изменения сохраняются в браузере. Чтобы перенести их на другой компьютер или обновить общий сайт на GitHub/Render, нажмите <b>Экспорт JSON</b>.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
