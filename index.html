@@ -130,7 +130,7 @@
         <span id="hdrTag" class="hidden sm:block text-[9px] uppercase tracking-wider opacity-70 leading-tight"></span>
       </div>
       <nav class="hidden lg:flex lg:col-span-4 items-center justify-center gap-6 px-4 font-semibold lg:rule-r">
-        <a href="#s003" id="nav1" class="hover:opacity-60"></a>
+        <a href="catalog.html" id="nav1" class="hover:opacity-60"></a>
         <a href="#s002" id="nav2" class="hover:opacity-60"></a>
         <a href="#s004" id="nav3" class="hover:opacity-60"></a>
         <a href="#s005" id="nav4" class="hover:opacity-60"></a>
@@ -198,10 +198,19 @@
       </div>
     </section>
 
-    <!-- 003 Products -->
-    <section id="s003" class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- 003 Bestsellers (4 featured products) -->
+    <section id="s003" class="grid grid-cols-1 lg:grid-cols-12 rule-b">
       <div class="hidden lg:flex justify-center pt-5 lg:col-span-1 font-mono text-[10px] opacity-60 rule-r">003</div>
-      <div id="prodGrid" class="col-span-1 lg:col-span-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div class="col-span-1 lg:col-span-11">
+        <div class="flex flex-wrap items-end justify-between gap-4 px-5 md:px-8 py-6 rule-b">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest opacity-60">BESTSELLERS / TOP 04</div>
+            <h2 id="bestsellersHeading" class="font-display text-4xl md:text-6xl uppercase mt-1">Бестселлеры</h2>
+          </div>
+          <a href="catalog.html" id="allCatalogBtn" class="px-5 py-3 font-mono text-xs font-bold uppercase transition hover:opacity-80" style="background:var(--ink);color:var(--paper);">Весь каталог →</a>
+        </div>
+        <div id="prodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
     </section>
 
     <!-- 004 Dark Statement Band -->
@@ -319,19 +328,23 @@
       ).join('');
 
       const pGrid = document.getElementById('prodGrid');
-      pGrid.innerHTML = DATA.products.map((p, idx) => `
+      const bsHeading = document.getElementById('bestsellersHeading');
+      if (bsHeading) bsHeading.textContent = lang === 'az' ? 'Bestsellerlər' : (lang === 'en' ? 'Bestsellers' : 'Бестселлеры');
+      const allBtn = document.getElementById('allCatalogBtn');
+      if (allBtn) allBtn.textContent = lang === 'az' ? 'Bütün kataloq →' : (lang === 'en' ? 'Full Catalog →' : 'Весь каталог →');
+      pGrid.innerHTML = DATA.products.slice(0, 4).map((p, idx) => `
         <article data-idx="${idx}" class="p-card cursor-pointer p-5 flex flex-col justify-between min-h-[340px] rule-r rule-b" style="background:${p.bg}; color:${p.text};">
           <div>
             <div class="font-mono text-[11px] opacity-75">0${idx+1}</div>
             <h3 class="font-display text-4xl mt-0.5">${t(p.name)}</h3>
             <p class="font-mono text-[9.5px] uppercase opacity-80 mt-2 whitespace-pre-line">${t(p.sub)}</p>
           </div>
-          <div class="my-4 flex items-center justify-center h-36">
+          <div class="my-5 flex items-center justify-center h-48">
             <img src="${p.img}" alt="${t(p.name)}" class="max-h-full max-w-full object-contain rounded" />
           </div>
           <div class="flex items-center justify-between text-xs font-mono font-bold">
-            <span>+ →</span>
-            <span>${p.price}</span>
+            <span>${t(p.name)}</span>
+            <span>→</span>
           </div>
         </article>
       `).join('');
