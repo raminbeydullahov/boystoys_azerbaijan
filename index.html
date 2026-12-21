@@ -427,9 +427,56 @@
 
     function toEmbedUrl(url) {
       if (!url) return '';
-      const u = url.trim();
-      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
+      let u = String(url).trim();
+      // If user pasted full <iframe ... src="..."> embed code, extract src
+      const iframeSrc = u.match(/<iframe[^>]+src=["']([^"']+)["']/i);
+      if (iframeSrc) u = iframeSrc[1].trim();
+      if (u.startsWith('//')) u = 'https:' + u;
+
+      // Direct video files -> let <video> tag handle them
+      if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(u)) return '';
+
+      // Already an embed URL for VK / Rutube / YouTube / Vimeo / Dzen / OK / Dailymotion / TikTok / Drive
+      if (/(video_ext\.php|rutube\.ru\/play\/embed|youtube\.com\/embed|player\.vimeo\.com\/video|dzen\.ru\/embed|ok\.ru\/videoembed|dailymotion\.com\/embed|tiktok\.com\/embed|drive\.google\.com\/file\/d\/[^/]+\/preview)/i.test(u)) {
+        return u;
+      }
+
+      // YouTube (watch, youtu.be, shorts, live)
+      const yt = u.match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
       if (yt) return 'https://www.youtube.com/embed/' + yt[1] + '?rel=0';
+
+      // VK Video (vk.com, vk.ru, vkvideo.ru — video or clip)
+      const vk = u.match(/(?:vk\.com|vk\.ru|vkvideo\.ru)\/(?:video|clip)(-?\d+)_(\d+)/i);
+      if (vk) return 'https://vk.com/video_ext.php?oid=' + vk[1] + '&id=' + vk[2] + '&hd=2';
+
+      // Rutube (video / shorts)
+      const rt = u.match(/rutube\.ru\/(?:video|shorts)\/([a-zA-Z0-9]+)/i);
+      if (rt) return 'https://rutube.ru/play/embed/' + rt[1];
+
+      // Dzen (video/watch)
+      const dz = u.match(/dzen\.ru\/video\/watch\/([a-zA-Z0-9_-]+)/i);
+      if (dz) return 'https://dzen.ru/embed/' + dz[1];
+
+      // Vimeo
+      const vm = u.match(/vimeo\.com\/(?:channels\/[^/]+\/|groups\/[^/]+\/videos\/|video\/)?(\d+)/i);
+      if (vm) return 'https://player.vimeo.com/video/' + vm[1];
+
+      // OK.ru (Odnoklassniki)
+      const ok = u.match(/ok\.ru\/video\/(\d+)/i);
+      if (ok) return 'https://ok.ru/videoembed/' + ok[1];
+
+      // TikTok
+      const tt = u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/i);
+      if (tt) return 'https://www.tiktok.com/embed/v2/' + tt[1];
+
+      // Dailymotion
+      const dm = u.match(/(?:dailymotion\.com\/video|dai\.ly)\/([a-zA-Z0-9]+)/i);
+      if (dm) return 'https://www.dailymotion.com/embed/video/' + dm[1];
+
+      // Google Drive
+      const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (gd) return 'https://drive.google.com/file/d/' + gd[1] + '/preview';
+
       return '';
     }
 
