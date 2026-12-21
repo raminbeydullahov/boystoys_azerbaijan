@@ -220,6 +220,90 @@
       border-color: #232323;
     }
 
+  /* EXTRA_STRIP_CSS_V2 */
+    /* 40 Transparent & Animated Hero Filmstrip Styles */
+    .bt-filmstrip-wrap.fs-transparent,
+    .bt-filmstrip-wrap[data-fstyle] {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .bt-filmstrip-wrap[data-fstyle] .bt-filmstrip-perf { display: none; }
+    .bt-filmstrip-wrap[data-fstyle="05"] { background: #0b0b0d; border: 2px solid #222; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
+    .bt-filmstrip-wrap[data-fstyle="05"] .bt-filmstrip-perf { display: block; }
+    .bt-filmstrip-wrap[data-fstyle="06"] { background: rgba(255,255,255,0.75); border: 1px solid var(--line); border-radius: 10px; }
+    .bt-filmstrip-wrap[data-fstyle="06"] .bt-filmstrip-perf { display: block; background-image: repeating-linear-gradient(to right, transparent 0, transparent 10px, #111 10px, #111 26px, transparent 26px, transparent 38px); }
+    .bt-filmstrip-wrap[data-fstyle="02"] .bt-filmstrip-track { animation-name: btFilmLeft; }
+    @keyframes btFilmLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .bt-filmstrip-wrap[data-fstyle="01"] .bt-film-frame,
+    .bt-filmstrip-wrap[data-fstyle="02"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="01"] .bt-film-frame img,
+    .bt-filmstrip-wrap[data-fstyle="02"] .bt-film-frame img { border-radius: 12px; background: transparent; }
+    .bt-filmstrip-wrap[data-fstyle="03"] .bt-film-frame { background: rgba(255,255,255,0.22); color: var(--ink); border: 0; box-shadow: 0 14px 28px rgba(0,0,0,0.16); border-radius: 12px; }
+    .bt-filmstrip-wrap[data-fstyle="04"] .bt-film-frame,
+    .bt-filmstrip-wrap[data-fstyle="27"] .bt-film-frame { background: rgba(255,255,255,0.18); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.4); color: var(--ink); border-radius: 14px; }
+    .bt-filmstrip-wrap[data-fstyle="07"] .bt-film-frame { background: rgba(10,12,24,0.8); border: 2px solid #00f5ff; box-shadow: 0 0 16px rgba(0,245,255,0.45); color: #fff; }
+    .bt-filmstrip-wrap[data-fstyle="08"] .bt-film-frame { background: #14120e; border: 2px solid #d4af37; color: #f5e6b3; box-shadow: 0 10px 24px rgba(212,175,55,0.22); }
+    .bt-filmstrip-wrap[data-fstyle="09"] .bt-film-frame { background: #fff; color: #111; border: 1px solid #ddd; padding: 8px 8px 18px; border-radius: 4px; box-shadow: 0 10px 22px rgba(0,0,0,0.12); }
+    .bt-filmstrip-wrap[data-fstyle="10"] .bt-film-frame { background: #fff; color: #111; padding: 8px 8px 16px; border-radius: 4px; box-shadow: 0 10px 22px rgba(0,0,0,0.14); }
+    .bt-filmstrip-wrap[data-fstyle="10"] .bt-film-frame:nth-child(odd) { transform: rotate(-2.5deg); }
+    .bt-filmstrip-wrap[data-fstyle="10"] .bt-film-frame:nth-child(even) { transform: rotate(2.5deg); }
+    .bt-filmstrip-wrap[data-fstyle="11"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; align-items: center; text-align: center; }
+    .bt-filmstrip-wrap[data-fstyle="11"] .bt-film-frame img { width: 148px; height: 148px; border-radius: 50%; border: 2px solid var(--ink); }
+    .bt-filmstrip-wrap[data-fstyle="12"] { perspective: 900px; }
+    .bt-filmstrip-wrap[data-fstyle="12"] .bt-filmstrip-track { transform-style: preserve-3d; }
+    .bt-filmstrip-wrap[data-fstyle="12"] .bt-film-frame { background: transparent; color: var(--ink); border: 1px solid var(--line); transform: rotateY(-18deg); }
+    .bt-filmstrip-wrap[data-fstyle="13"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; animation: btFloatY 3.2s ease-in-out infinite; }
+    @keyframes btFloatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .bt-filmstrip-wrap[data-fstyle="14"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="14"] .bt-film-frame:nth-child(odd) { animation: btFloatY 2.6s ease-in-out infinite; }
+    .bt-filmstrip-wrap[data-fstyle="14"] .bt-film-frame:nth-child(even) { animation: btFloatY 2.6s ease-in-out infinite reverse; }
+    .bt-filmstrip-wrap[data-fstyle="15"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; animation: btPulseZ 3s ease-in-out infinite; }
+    @keyframes btPulseZ { 0%,100% { transform: scale(0.95); } 50% { transform: scale(1.04); } }
+    .bt-filmstrip-wrap[data-fstyle="16"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="16"] .bt-film-frame img { filter: grayscale(100%); transition: filter .3s; }
+    .bt-filmstrip-wrap[data-fstyle="16"] .bt-film-frame:hover img { filter: grayscale(0%); }
+    .bt-filmstrip-wrap[data-fstyle="17"] .bt-film-frame { background: transparent; color: var(--ink); border: 1px solid #8b6b4a; }
+    .bt-filmstrip-wrap[data-fstyle="17"] .bt-film-frame img { filter: sepia(75%); }
+    .bt-filmstrip-wrap[data-fstyle="18"] { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); }
+    .bt-filmstrip-wrap[data-fstyle="18"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="19"] .bt-film-frame { background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,0.25); position: relative; overflow: hidden; }
+    .bt-filmstrip-wrap[data-fstyle="19"] .bt-film-frame::after { content:''; position:absolute; inset:0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.38) 50%, transparent 70%); animation: btShine 2.6s linear infinite; }
+    @keyframes btShine { 0% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    .bt-filmstrip-wrap[data-fstyle="20"] .bt-film-frame { background: transparent; color: var(--ink); border: 2px solid var(--red); }
+    .bt-filmstrip-wrap[data-fstyle="21"] .bt-film-frame { background: transparent; color: var(--ink); border: 2px solid var(--blue); }
+    .bt-filmstrip-wrap[data-fstyle="22"] .bt-film-frame { background: #0a0a0a; color: #e6f729; border: 2px solid #e6f729; box-shadow: 0 0 14px rgba(230,247,41,0.4); }
+    .bt-filmstrip-wrap[data-fstyle="23"] .bt-film-frame { width: 132px; background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="23"] .bt-film-frame img { height: 220px; border-radius: 14px; }
+    .bt-filmstrip-wrap[data-fstyle="24"] .bt-film-frame { width: 150px; background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="24"] .bt-film-frame img { height: 150px; border-radius: 10px; }
+    .bt-filmstrip-wrap[data-fstyle="25"] .bt-film-frame { width: 220px; background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="25"] .bt-film-frame img { height: 124px; border-radius: 10px; }
+    .bt-filmstrip-wrap[data-fstyle="26"] .bt-film-frame { background: transparent; border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="26"] .bt-film-cap { display: none; }
+    .bt-filmstrip-wrap[data-fstyle="26"] .bt-film-frame img { border-radius: 12px; }
+    .bt-filmstrip-wrap[data-fstyle="28"] .bt-film-frame { background: transparent; color: var(--ink); border: 2px dashed var(--line); }
+    .bt-filmstrip-wrap[data-fstyle="29"] .bt-film-frame { background: transparent; color: var(--ink); border: 4px double var(--ink); }
+    .bt-filmstrip-wrap[data-fstyle="30"] { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 8px 0; }
+    .bt-filmstrip-wrap[data-fstyle="30"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="31"] .bt-film-frame { background: transparent; color: var(--ink); border: 2px solid #ff007f; box-shadow: 0 0 16px rgba(255,0,127,0.45); }
+    .bt-filmstrip-wrap[data-fstyle="32"] .bt-film-frame { background: transparent; color: var(--ink); border: 2px solid #00f5ff; box-shadow: 0 0 16px rgba(0,245,255,0.45); }
+    .bt-filmstrip-wrap[data-fstyle="33"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; transform: rotate(-3deg); }
+    .bt-filmstrip-wrap[data-fstyle="34"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="34"] .bt-film-frame img { border-radius: 26px; }
+    .bt-filmstrip-wrap[data-fstyle="35"] .bt-film-frame { background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: 0; }
+    .bt-filmstrip-wrap[data-fstyle="36"] .bt-film-frame { background: #fff; color: #111; border: 0; box-shadow: 0 20px 36px rgba(0,0,0,0.22); }
+    .bt-filmstrip-wrap[data-fstyle="37"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; -webkit-box-reflect: below 4px linear-gradient(transparent, rgba(255,255,255,0.25)); }
+    .bt-filmstrip-wrap[data-fstyle="38"] .bt-film-frame { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .bt-filmstrip-wrap[data-fstyle="39"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="39"] .bt-filmstrip-track { animation-duration: 42s !important; }
+    .bt-filmstrip-wrap[data-fstyle="40"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
+    .bt-filmstrip-wrap[data-fstyle="40"] .bt-filmstrip-track { animation-duration: 10s !important; }
+
   </style>
 </head>
 <body>
@@ -499,7 +583,7 @@
       document.getElementById('hMeta').textContent = t(DATA.hero.meta);
       document.getElementById('hCta').textContent = t(DATA.hero.cta);
       document.getElementById('hCoords').textContent = DATA.hero.coords;
-      // Hero left-zone mode (text / filmstrip / both) + 50-font Cyrillic support
+      // Hero left-zone mode (text / filmstrip / both) + 50-font Cyrillic support + 40 transparent strips
       try {
         const _h = DATA.hero || {};
         const _hMode = _h.leftMode || 'text';
@@ -517,18 +601,30 @@
             lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(_ff) + ':wght@400;600;700;800;900&display=swap';
             document.head.appendChild(lk);
           }
-          _h1.style.fontFamily = "'" + _ff + "', 'Anton', Impact, sans-serif";
+          const _fVal = "'" + _ff + "', 'Anton', Impact, sans-serif";
+          _h1.style.setProperty('font-family', _fVal, 'important');
+          ['hw1','hw2','hw3','hDesc'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.setProperty('font-family', _fVal, 'important');
+          });
         }
         if (_h1 && _h.fontSize) {
-          _h1.style.fontSize = 'clamp(42px, ' + (Number(_h.fontSize) / 10).toFixed(1) + 'vw, ' + Number(_h.fontSize) + 'px)';
+          const _px = Number(_h.fontSize);
+          _h1.style.setProperty('font-size', 'clamp(36px, ' + (_px / 10).toFixed(1) + 'vw, ' + _px + 'px)', 'important');
         }
-        if (_txtBox && _h.textColor) _txtBox.style.color = _h.textColor;
+        if (_txtBox && _h.textColor) {
+          _txtBox.style.setProperty('color', _h.textColor, 'important');
+          const hw3 = document.getElementById('hw3');
+          if (hw3) hw3.style.setProperty('color', _h.textColor, 'important');
+        }
 
         if (_txtBox) _txtBox.style.display = (_hMode === 'filmstrip') ? 'none' : '';
         if (_filmBox && _filmTrack) {
           if (_hMode === 'filmstrip' || _hMode === 'both') {
             _filmBox.style.display = 'block';
-            _filmBox.classList.toggle('light', _h.filmTheme === 'light');
+            const _fStyle = String(_h.filmStyle || '01').padStart(2, '0');
+            _filmBox.setAttribute('data-fstyle', _fStyle);
+            _filmBox.classList.remove('light');
             _filmBox.style.setProperty('--bt-film-speed', (_h.filmSpeed || 22) + 's');
             let _frames = [];
             if (_h.filmSource === 'custom' && Array.isArray(_h.filmFrames) && _h.filmFrames.length) {
@@ -543,14 +639,17 @@
             if (!_frames.length) {
               _frames = [{ title: 'BOY’S/TOYS', img: _h.heroImg || 'images/ed_hair.jpg', href: 'catalog.html' }];
             }
-            const _build = arr => arr.map(fr => {
+            // Repeat frames until there are at least 10 per half so there is NEVER an empty gap!
+            let _half = [];
+            while (_half.length < 10) _half = _half.concat(_frames);
+            const _build = arr => arr.map((fr, idx) => {
               const im = fr.img || 'images/ed_hair.jpg';
               const tt = fr.title || '';
               const hr = fr.href || 'catalog.html';
-              return '<a class="bt-film-frame" href="' + hr + '"><img src="' + im + '" alt="" onerror="this.src=\'images/ed_hair.jpg\'" /><div class="bt-film-cap">' + String(tt).replace(/</g,'&lt;') + '</div></a>';
+              const numBadge = _fStyle === '38' ? '<div style="font-size:9px;opacity:.6;padding:4px 8px 0;font-family:monospace;">#' + String((idx % _frames.length) + 1).padStart(2,'0') + '</div>' : '';
+              return '<a class="bt-film-frame" href="' + hr + '">' + numBadge + '<img src="' + im + '" alt="" onerror="this.src=\'images/ed_hair.jpg\'" /><div class="bt-film-cap">' + String(tt).replace(/</g,'&lt;') + '</div></a>';
             }).join('');
-            // Duplicate frames so continuous right-scroll loop is seamless
-            _filmTrack.innerHTML = _build(_frames) + _build(_frames);
+            _filmTrack.innerHTML = _build(_half) + _build(_half);
           } else {
             _filmBox.style.display = 'none';
           }

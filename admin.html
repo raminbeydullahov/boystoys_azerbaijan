@@ -525,6 +525,14 @@
               </div>
             </div>
           </div>
+          
+          <div style="margin-bottom:14px;">
+            <label>Стиль ленты (40 вариантов — по умолчанию <b>#01 Прозрачная бесцветная</b>)</label>
+            <div class="style-grid" id="heroStripStyleGrid" style="max-height:220px;"></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">
+              Совет: чтобы <b>и текст, и лента</b> были видны одновременно — выберите выше режим <b>«Текст сверху + плёночная лента снизу»</b>.
+            </div>
+          </div>
           <div id="filmFramesBox" style="background:#0d111a;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <b style="font-size:13px;color:var(--accent);">Кадры плёночной ленты (<span id="filmFramesCount">0</span>)</b>
@@ -1233,6 +1241,7 @@
       document.getElementById('hmFilmTheme').value = state.hero.filmTheme || 'dark';
       if (!Array.isArray(state.hero.filmFrames)) state.hero.filmFrames = [];
       renderFilmFrames();
+      if (typeof renderStripStyles === 'function') renderStripStyles();
       document.getElementById('hmMTitle').value = trRu(state.manifesto.title);
       document.getElementById('hmMDesc').value = trRu(state.manifesto.desc);
       document.getElementById('hmBsHeading').value = trRu(state.bestsellersHeading || 'Бестселлеры');
@@ -1333,6 +1342,25 @@
     });
 
     
+    
+    const STRIP_STYLES_40 = [["01", "Прозрачная бесцветная (вправо)"], ["02", "Прозрачная бесцветная (влево)"], ["03", "Прозрачная с тенью"], ["04", "Прозрачное стекло (Glass)"], ["05", "Чёрная кинолента (перфорация)"], ["06", "Светлая журнальная лента"], ["07", "Неон-рамка (Cyber)"], ["08", "Золотой люкс"], ["09", "Полароид (белая рамка)"], ["10", "Полароид с наклоном"], ["11", "Круглые карточки"], ["12", "3D-перспектива"], ["13", "Плавное парение (Float)"], ["14", "Волна вверх-вниз (Sine)"], ["15", "Дыхание масштаба (Zoom)"], ["16", "Ч/Б → цвет при наведении"], ["17", "Ретро-сепия"], ["18", "Мягкое растворение краёв"], ["19", "Блик / Shimmer"], ["20", "Красный акцент"], ["21", "Синий электро"], ["22", "Кислотный неон-лайм"], ["23", "Вертикальные Reels (9:16)"], ["24", "Квадратные (1:1)"], ["25", "Широкие кино-кадры (16:9)"], ["26", "Только фото (без текста)"], ["27", "Матовое стекло"], ["28", "Пунктирная рамка"], ["29", "Двойная рамка"], ["30", "Тонкие линии сверху/снизу"], ["31", "Неон-розовый (Magenta)"], ["32", "Неон-циан (Cyan)"], ["33", "Лёгкий творческий наклон"], ["34", "Мягкие скругления"], ["35", "Острые журнальные углы"], ["36", "Глубокая тень (Lift)"], ["37", "Зеркальное отражение"], ["38", "С номерами кадров"], ["39", "Кино Slow-Motion"], ["40", "Быстрый тикер"]];
+    function renderStripStyles() {
+      const cur = String(state.hero.filmStyle || '01').padStart(2, '0');
+      const wrap = document.getElementById('heroStripStyleGrid');
+      if (!wrap) return;
+      wrap.innerHTML = STRIP_STYLES_40.map(([id, name]) => `
+        <button type="button" class="style-chip ${id === cur ? 'active' : ''}" data-hs="${id}">#${id} ${esc(name)}</button>
+      `).join('');
+      wrap.querySelectorAll('[data-hs]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hero.filmStyle = btn.dataset.hs;
+          saveState();
+          renderStripStyles();
+          toast('Стиль ленты #' + btn.dataset.hs + ' выбран!');
+        });
+      });
+    }
+
     function renderFilmFrames() {
       if (!Array.isArray(state.hero.filmFrames)) state.hero.filmFrames = [];
       const list = state.hero.filmFrames;
