@@ -135,9 +135,10 @@
       <div class="tabs">
         <button type="button" class="tab active" data-tab="products">1. Товары (60 анимаций + Видео)</button>
         <button type="button" class="tab" data-tab="video">2. Видео на главной (50 стилей)</button>
-        <button type="button" class="tab" data-tab="texts">3. Тексты &amp; Контакты</button>
-        <button type="button" class="tab" data-tab="colors">4. Цвета сайта</button>
-        <button type="button" class="tab" data-tab="security">5. Защита &amp; Пароль</button>
+        <button type="button" class="tab" data-tab="pages">3. О бренде &amp; Ритуал</button>
+        <button type="button" class="tab" data-tab="texts">4. Тексты &amp; Контакты</button>
+        <button type="button" class="tab" data-tab="colors">5. Цвета сайта</button>
+        <button type="button" class="tab" data-tab="security">6. Защита &amp; Пароль</button>
       </div>
 
       <!-- TAB 1: PRODUCTS -->
@@ -216,6 +217,88 @@
       </section>
 
       <!-- TAB 3: TEXTS & CONTACTS -->
+      
+      <!-- TAB 3: BRAND & RITUAL PAGES -->
+      <section class="pane" id="pane-pages">
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;">Страница «О бренде» (brand.html)</h2>
+            <a href="brand.html" target="_blank" class="btn">Открыть brand.html ↗</a>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>Название кнопки в меню</label>
+              <input id="bpNav" type="text" placeholder="О бренде" />
+            </div>
+            <div>
+              <label>Подзаголовок сверху (kicker)</label>
+              <input id="bpKicker" type="text" placeholder="BOY’S/TOYS · 002" />
+            </div>
+          </div>
+          <div class="grid2" style="margin-top:10px;">
+            <div>
+              <label>Главный заголовок страницы</label>
+              <textarea id="bpTitle" rows="2"></textarea>
+            </div>
+            <div>
+              <label>Описание под заголовком</label>
+              <textarea id="bpSubtitle" rows="2"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label>Главное фото (путь или ссылка)</label>
+            <input id="bpHeroImg" type="text" placeholder="images/ed_brand.jpg" />
+          </div>
+          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:14px;">Блоки и описания (<span id="bpCount">0</span>)</h3>
+            <button type="button" class="btn" id="bpAddItem">+ Добавить блок</button>
+          </div>
+          <div id="bpItemsList" style="margin-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn primary" id="bpSaveBtn">Сохранить страницу «О бренде»</button>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;">Страница «Ритуал» (ritual.html)</h2>
+            <a href="ritual.html" target="_blank" class="btn">Открыть ritual.html ↗</a>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>Название кнопки в меню</label>
+              <input id="rpNav" type="text" placeholder="Ритуал" />
+            </div>
+            <div>
+              <label>Подзаголовок сверху (kicker)</label>
+              <input id="rpKicker" type="text" placeholder="BOY’S/TOYS · 004" />
+            </div>
+          </div>
+          <div class="grid2" style="margin-top:10px;">
+            <div>
+              <label>Главный заголовок страницы</label>
+              <textarea id="rpTitle" rows="2"></textarea>
+            </div>
+            <div>
+              <label>Описание под заголовком</label>
+              <textarea id="rpSubtitle" rows="2"></textarea>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label>Главное фото (путь или ссылка)</label>
+            <input id="rpHeroImg" type="text" placeholder="images/ed_shave.jpg" />
+          </div>
+          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:14px;">Шаги и описания (<span id="rpCount">0</span>)</h3>
+            <button type="button" class="btn" id="rpAddItem">+ Добавить шаг</button>
+          </div>
+          <div id="rpItemsList" style="margin-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn primary" id="rpSaveBtn">Сохранить страницу «Ритуал»</button>
+          </div>
+        </div>
+      </section>
+
       <section class="pane" id="pane-texts">
         <div class="box">
           <h2>Контакты и ссылки</h2>
@@ -445,6 +528,7 @@ const SEED_PRODUCTS = [
       document.getElementById('vpMuted').checked = vp.muted !== false;
       document.getElementById('vpLoop').checked = !!vp.loop;
       renderVideoStyles();
+      if (typeof renderPageEditor === 'function') { renderPageEditor('brandPage', 'bp'); renderPageEditor('ritualPage', 'rp'); }
 
       // Contacts
       document.getElementById('ctPhone').value = state.footer.phone || '';
@@ -632,6 +716,113 @@ const SEED_PRODUCTS = [
       r.readAsText(f);
       e.target.value = '';
     });
+
+    
+    // ---- Brand & Ritual Pages Editor ----
+    const DEFAULT_BRAND_PAGE = {"navLabel": {"ru": "О бренде", "en": "About", "az": "Haqqımızda"}, "kicker": "BOY’S/TOYS · 002", "title": {"ru": "О БРЕНДЕ\nBOY’S/TOYS", "en": "ABOUT\nBOY’S/TOYS", "az": "BOY’S/TOYS\nHAQQIMIZDA"}, "subtitle": {"ru": "Независимый бренд мужской профессиональной косметики из лаборатории — формулы, созданные для уверенности, характера и ежедневного стиля.", "en": "Independent men’s professional grooming brand born in the lab — formulas crafted for confidence, character, and daily presence.", "az": "Laboratoriyada yaradılmış müstəqil kişi peşəkar kosmetika brendi — inam, xarakter və gündəlik üslub üçün formulalar."}, "heroImg": "images/ed_brand.jpg", "items": [{"id": "b1", "badge": "2014", "title": "Лаборатория и первые формулы", "desc": "Всё началось с разработки рецептур и тестов для российских и международных брендов мужского ухода. Главный фокус — честный состав, текстура и стойкость.", "img": "images/ed_brand.jpg"}, {"id": "b2", "badge": "2015", "title": "Малое производство профессиональной косметики", "desc": "Переход от лаборатории к собственным партиям мужской профессиональной косметики. Тестирование с барберами и доработка каждой банки до идеального финиша.", "img": "images/ed_hair.jpg"}, {"id": "b3", "badge": "2018", "title": "Запуск бренда Boy’s Toys", "desc": "Рождение бренда с дерзким характером и понятной системой ухода: стайлинг, волосы, борода, бритьё, тело и подарочные наборы.", "img": "images/ed_care.jpg"}, {"id": "b4", "badge": "ФИЛОСОФИЯ", "title": "Уверенность и успех каждый день", "desc": "Ухоженный вид — это тихое преимущество. Чистые формулы, матовая или контролируемая текстура и выразительные ароматы без лишнего шума.", "img": "images/ed_beard.jpg"}]};
+    const DEFAULT_RITUAL_PAGE = {"navLabel": {"ru": "Ритуал", "en": "Ritual", "az": "Ritual"}, "kicker": "BOY’S/TOYS · 004", "title": {"ru": "ЕЖЕДНЕВНЫЙ\nРИТУАЛ УХОДА", "en": "DAILY\nGROOMING RITUAL", "az": "GÜNDƏLİK\nQULLUQ RİTUALI"}, "subtitle": {"ru": "Четыре простых шага от душа до финальной фиксации, чтобы образ держался весь день.", "en": "Four sharp steps from shower to final hold so your look lasts all day.", "az": "Duşdan son fiksasiyaya qədər dörd sadə addım — gün boyu davam edən görünüş."}, "heroImg": "images/ed_shave.jpg", "items": [{"id": "r1", "badge": "ШАГ 01", "title": "Очищение волос и кожи", "desc": "Начните с шампуня и базового ухода для волос и тела — это снимает остатки стайлинга и готовит волосы к укладке без утяжеления.", "img": "images/ed_care.jpg"}, {"id": "r2", "badge": "ШАГ 02", "title": "Подготовка и бритьё", "desc": "Средства до и после бритья защищают кожу от раздражения, дарят свежесть и оставляют лёгкий ухоженный финиш.", "img": "images/ed_shave.jpg"}, {"id": "r3", "badge": "ШАГ 03", "title": "Уход за бородой", "desc": "Масла, бальзамы и воски смягчают волос, придают аккуратную форму и подчёркивают контур лица.", "img": "images/ed_beard.jpg"}, {"id": "r4", "badge": "ШАГ 04", "title": "Стайлинг и фиксация", "desc": "Выберите глину, пасту, помаду или пудру Boy’s Toys под свою длину волос и нужный блеск — от сухой матовой текстуры до классического блеска.", "img": "images/ed_hair.jpg"}]};
+
+    function trRu(v) {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'string') return v;
+      if (typeof v === 'object') return v.ru || v.en || v.az || '';
+      return String(v);
+    }
+    function escAttr(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function ensurePagesState() {
+      if (!state.brandPage || typeof state.brandPage !== 'object') {
+        state.brandPage = JSON.parse(JSON.stringify(DEFAULT_BRAND_PAGE));
+      }
+      if (!Array.isArray(state.brandPage.items)) state.brandPage.items = [];
+      if (!state.ritualPage || typeof state.ritualPage !== 'object') {
+        state.ritualPage = JSON.parse(JSON.stringify(DEFAULT_RITUAL_PAGE));
+      }
+      if (!Array.isArray(state.ritualPage.items)) state.ritualPage.items = [];
+    }
+    function renderPageEditor(key, prefix) {
+      ensurePagesState();
+      const p = state[key];
+      document.getElementById(prefix + 'Nav').value = trRu(p.navLabel);
+      document.getElementById(prefix + 'Kicker').value = trRu(p.kicker);
+      document.getElementById(prefix + 'Title').value = trRu(p.title);
+      document.getElementById(prefix + 'Subtitle').value = trRu(p.subtitle);
+      document.getElementById(prefix + 'HeroImg').value = p.heroImg || '';
+      const list = document.getElementById(prefix + 'ItemsList');
+      document.getElementById(prefix + 'Count').textContent = p.items.length;
+      if (!p.items.length) {
+        list.innerHTML = '<div style="font-size:12px;opacity:.6;padding:8px 0;">Нет блоков. Нажмите «+ Добавить».</div>';
+        return;
+      }
+      list.innerHTML = p.items.map((it, idx) => `
+        <div style="border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:12px;background:rgba(255,255,255,0.03);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <b style="font-size:12px;opacity:.85;">#${idx + 1}</b>
+            <button type="button" class="btn danger" style="padding:4px 10px;font-size:11px;" data-del-page="${key}" data-del-idx="${idx}">Удалить</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label>Метка / год / шаг</label>
+              <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="badge" value="${escAttr(trRu(it.badge))}" />
+            </div>
+            <div>
+              <label>Фото (путь или ссылка)</label>
+              <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="img" value="${escAttr(it.img || '')}" placeholder="images/ed_brand.jpg" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label>Название блока</label>
+            <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="title" value="${escAttr(trRu(it.title))}" />
+          </div>
+          <div style="margin-top:8px;">
+            <label>Описание</label>
+            <textarea rows="2" data-pg="${key}" data-idx="${idx}" data-fld="desc">${escAttr(trRu(it.desc))}</textarea>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-del-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.delPage;
+          const i = parseInt(btn.dataset.delIdx, 10);
+          state[k].items.splice(i, 1);
+          saveState();
+          renderPageEditor(k, k === 'brandPage' ? 'bp' : 'rp');
+          toast('Блок удалён!');
+        });
+      });
+      list.querySelectorAll('[data-pg]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.pg;
+          const i = parseInt(inp.dataset.idx, 10);
+          const f = inp.dataset.fld;
+          if (state[k] && state[k].items[i]) state[k].items[i][f] = inp.value;
+        });
+      });
+    }
+    function savePageHeader(key, prefix) {
+      ensurePagesState();
+      state[key].navLabel = document.getElementById(prefix + 'Nav').value.trim();
+      state[key].kicker = document.getElementById(prefix + 'Kicker').value.trim();
+      state[key].title = document.getElementById(prefix + 'Title').value;
+      state[key].subtitle = document.getElementById(prefix + 'Subtitle').value;
+      state[key].heroImg = document.getElementById(prefix + 'HeroImg').value.trim();
+      saveState();
+      toast('Страница сохранена!');
+    }
+    document.getElementById('bpAddItem').addEventListener('click', () => {
+      ensurePagesState();
+      state.brandPage.items.push({ id: 'b' + Date.now(), badge: 'НОВЫЙ', title: 'Новый блок', desc: 'Описание блока', img: '' });
+      saveState(); renderPageEditor('brandPage', 'bp');
+    });
+    document.getElementById('rpAddItem').addEventListener('click', () => {
+      ensurePagesState();
+      state.ritualPage.items.push({ id: 'r' + Date.now(), badge: 'ШАГ', title: 'Новый шаг', desc: 'Описание шага', img: '' });
+      saveState(); renderPageEditor('ritualPage', 'rp');
+    });
+    document.getElementById('bpSaveBtn').addEventListener('click', () => savePageHeader('brandPage', 'bp'));
+    document.getElementById('rpSaveBtn').addEventListener('click', () => savePageHeader('ritualPage', 'rp'));
 
     // Restore session if already logged in
     try { if (sessionStorage.getItem(SESSION_KEY) === '1') enterAdmin(); } catch (e) {}

@@ -131,8 +131,8 @@
       </div>
       <nav class="hidden lg:flex lg:col-span-4 items-center justify-center gap-6 px-4 font-semibold lg:rule-r">
         <a href="catalog.html" id="nav1" class="hover:opacity-60"></a>
-        <a href="#s002" id="nav2" class="hover:opacity-60"></a>
-        <a href="#s004" id="nav3" class="hover:opacity-60"></a>
+        <a href="brand.html" id="nav2" class="hover:opacity-60"></a>
+        <a href="ritual.html" id="nav3" class="hover:opacity-60"></a>
         <a href="#s005" id="nav4" class="hover:opacity-60"></a>
       </nav>
       <div class="hidden lg:flex lg:col-span-2 items-center justify-center px-2 text-[10px] font-mono uppercase lg:rule-r" id="liveClock"></div>
@@ -195,6 +195,7 @@
           <p id="mDesc" class="lg:col-span-4 text-xs sm:text-sm leading-relaxed opacity-85"></p>
         </div>
         <div id="mSteps" class="mt-8 flex flex-wrap lg:flex-nowrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider"></div>
+        <div class="mt-6"><a href="brand.html" id="mMoreLink" class="inline-block font-mono text-xs font-bold uppercase underline underline-offset-4 hover:opacity-60">О бренде →</a></div>
       </div>
     </section>
 
@@ -236,7 +237,7 @@
         <span class="hidden sm:block flex-1 h-px bg-white/30"></span>
         <span id="bw3" class="font-display italic text-4xl sm:text-5xl lg:text-6xl neon-acid" style="color:var(--acid);"></span>
       </div>
-      <div id="bNote" class="lg:col-span-2 lg:text-right font-mono text-[9px] uppercase opacity-75 whitespace-pre-line"></div>
+      <div class="lg:col-span-2 lg:text-right flex flex-col lg:items-end gap-2"><div id="bNote" class="font-mono text-[9px] uppercase opacity-75 whitespace-pre-line"></div><a href="ritual.html" id="bMoreLink" class="font-mono text-[10px] font-bold uppercase underline underline-offset-4 hover:opacity-70" style="color:var(--acid);">Ритуал →</a></div>
     </section>
 
     <!-- 005 Footer -->
@@ -305,6 +306,17 @@
       document.getElementById('nav2').textContent = t(DATA.brand.nav2);
       document.getElementById('nav3').textContent = t(DATA.brand.nav3);
       document.getElementById('nav4').textContent = t(DATA.brand.nav4);
+      try {
+        if (DATA.brandPage && DATA.brandPage.navLabel) {
+          const n2 = document.getElementById('nav2'); if (n2) n2.textContent = t(DATA.brandPage.navLabel);
+          const ml = document.getElementById('mMoreLink'); if (ml) ml.textContent = t(DATA.brandPage.navLabel) + ' →';
+        }
+        if (DATA.ritualPage && DATA.ritualPage.navLabel) {
+          const n3 = document.getElementById('nav3'); if (n3) n3.textContent = t(DATA.ritualPage.navLabel);
+          const bl = document.getElementById('bMoreLink'); if (bl) bl.textContent = t(DATA.ritualPage.navLabel) + ' →';
+        }
+      } catch (e) {}
+
       document.getElementById('hdrCta').textContent = t(DATA.brand.ctaTop);
 
       document.getElementById('hw1').textContent = t(DATA.hero.w1);

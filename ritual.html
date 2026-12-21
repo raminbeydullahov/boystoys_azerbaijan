@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ритуал — BOY’S/TOYS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #f3f1eb;
+      --ink: #0f0f0f;
+      --red: #ef331d;
+      --blue: #0b5df2;
+      --acid: #d9f32b;
+      --line: #232323;
+      --dark-band: #0a0a0a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-display { font-family: 'Anton', Impact, sans-serif; letter-spacing: 0.01em; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .rule-b { border-bottom: 1px solid var(--line); }
+    .rule-t { border-top: 1px solid var(--line); }
+    .rule-r { border-right: 1px solid var(--line); }
+    .item-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.45);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-40 rule-b px-4 md:px-8 h-16 flex items-center justify-between gap-3" style="background:var(--paper);">
+    <a href="index.html" class="font-display text-2xl md:text-3xl tracking-tight">BOY’S<span style="color:var(--red);">/</span>TOYS</a>
+    <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase font-bold">
+      <a href="index.html" class="hover:opacity-60" id="navHome">← Главная</a>
+      <a href="catalog.html" class="hover:opacity-60" id="navCat">Каталог</a>
+      <a href="brand.html" class="hover:opacity-60" id="navBrand">О бренде</a>
+      <a href="ritual.html" class="underline underline-offset-4" id="navRitual">Ритуал</a>
+      <a href="index.html#s005" class="hover:opacity-60" id="navContact">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="flex border" style="border-color:var(--ink);">
+        <button type="button" class="lang-btn px-2 py-1 text-[10px] font-mono font-bold uppercase cursor-pointer" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn px-2 py-1 text-[10px] font-mono font-bold uppercase cursor-pointer" data-lang="en">EN</button>
+        <button type="button" class="lang-btn px-2 py-1 text-[10px] font-mono font-bold uppercase cursor-pointer" data-lang="az">AZ</button>
+      </div>
+      <a href="index.html" class="md:hidden px-3 py-1.5 font-mono text-[11px] font-bold uppercase border" style="border-color:var(--ink);">←</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="rule-b px-4 md:px-8 py-12 md:py-16">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <div id="pageKicker" class="font-mono text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--blue);"></div>
+          <h1 id="pageTitle" class="font-display text-5xl sm:text-6xl md:text-7xl uppercase leading-[0.95] whitespace-pre-line"></h1>
+          <p id="pageSubtitle" class="mt-5 text-base md:text-lg max-w-2xl leading-relaxed opacity-85"></p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <div id="heroWrap" class="overflow-hidden border" style="border-color:var(--line); aspect-ratio:4/3; display:none;">
+            <img id="heroImg" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="catalog.html" id="btnToCatalog" class="px-5 py-3 font-mono text-xs font-bold uppercase text-white" style="background:var(--ink);">Весь каталог →</a>
+            <a href="https://wa.me/994706656560" target="_blank" rel="noopener" id="btnWa" class="px-5 py-3 font-mono text-xs font-bold uppercase border" style="border-color:var(--ink);">WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 md:px-8 py-12 md:py-16">
+      <div class="max-w-7xl mx-auto">
+        <div id="itemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="emptyState" class="hidden py-16 text-center font-mono text-sm opacity-60">Разделы пока пусты. Добавьте их в панели управления.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rule-t px-4 md:px-8 py-8 mt-8" style="background:var(--dark-band); color:#fff;">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-xs uppercase">
+      <div>BOY’S/TOYS · <span id="footAddr">BAKU / AZERBAIJAN</span></div>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:opacity-70" id="fHome">Главная</a>
+        <a href="catalog.html" class="hover:opacity-70" id="fCat">Каталог</a>
+        <a href="brand.html" class="hover:opacity-70" id="fBrand">О бренде</a>
+        <a href="ritual.html" class="hover:opacity-70" id="fRitual">Ритуал</a>
+        <a id="fPhone" href="https://wa.me/994706656560" target="_blank" rel="noopener" class="hover:opacity-70">+994 70-665-65-60</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PAGE_KEY = "ritualPage";
+    const DEFAULT_PAGE = {"navLabel": {"ru": "Ритуал", "en": "Ritual", "az": "Ritual"}, "kicker": "BOY’S/TOYS · 004", "title": {"ru": "ЕЖЕДНЕВНЫЙ\nРИТУАЛ УХОДА", "en": "DAILY\nGROOMING RITUAL", "az": "GÜNDƏLİK\nQULLUQ RİTUALI"}, "subtitle": {"ru": "Четыре простых шага от душа до финальной фиксации, чтобы образ держался весь день.", "en": "Four sharp steps from shower to final hold so your look lasts all day.", "az": "Duşdan son fiksasiyaya qədər dörd sadə addım — gün boyu davam edən görünüş."}, "heroImg": "images/ed_shave.jpg", "items": [{"id": "r1", "badge": "ШАГ 01", "title": "Очищение волос и кожи", "desc": "Начните с шампуня и базового ухода для волос и тела — это снимает остатки стайлинга и готовит волосы к укладке без утяжеления.", "img": "images/ed_care.jpg"}, {"id": "r2", "badge": "ШАГ 02", "title": "Подготовка и бритьё", "desc": "Средства до и после бритья защищают кожу от раздражения, дарят свежесть и оставляют лёгкий ухоженный финиш.", "img": "images/ed_shave.jpg"}, {"id": "r3", "badge": "ШАГ 03", "title": "Уход за бородой", "desc": "Масла, бальзамы и воски смягчают волос, придают аккуратную форму и подчёркивают контур лица.", "img": "images/ed_beard.jpg"}, {"id": "r4", "badge": "ШАГ 04", "title": "Стайлинг и фиксация", "desc": "Выберите глину, пасту, помаду или пудру Boy’s Toys под свою длину волос и нужный блеск — от сухой матовой текстуры до классического блеска.", "img": "images/ed_hair.jpg"}]};
+
+    const I18N = {
+      ru: { home: '← Главная', homeShort: 'Главная', cat: 'Каталог', brand: 'О бренде', ritual: 'Ритуал', contact: 'Контакты', toCat: 'Весь каталог →', empty: 'Разделы пока не добавлены.' },
+      en: { home: '← Home', homeShort: 'Home', cat: 'Catalog', brand: 'About', ritual: 'Ritual', contact: 'Contact', toCat: 'Full Catalog →', empty: 'No sections added yet.' },
+      az: { home: '← Əsas', homeShort: 'Əsas', cat: 'Kataloq', brand: 'Haqqımızda', ritual: 'Ritual', contact: 'Əlaqə', toCat: 'Bütün kataloq →', empty: 'Hələ bölmə əlavə edilməyib.' }
+    };
+
+    let lang = 'ru';
+    let savedState = {};
+    try {
+      const raw = localStorage.getItem('bt_admin_state_v1');
+      if (raw) savedState = JSON.parse(raw) || {};
+    } catch (e) {}
+
+    // Apply saved colors
+    if (savedState.colors && typeof savedState.colors === 'object') {
+      const r = document.documentElement.style;
+      if (savedState.colors.paper) r.setProperty('--paper', savedState.colors.paper);
+      if (savedState.colors.ink) r.setProperty('--ink', savedState.colors.ink);
+      if (savedState.colors.red) r.setProperty('--red', savedState.colors.red);
+      if (savedState.colors.blue) r.setProperty('--blue', savedState.colors.blue);
+      if (savedState.colors.acid) r.setProperty('--acid', savedState.colors.acid);
+      if (savedState.colors.line) r.setProperty('--line', savedState.colors.line);
+    }
+
+    function tr(v) {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'string') return v;
+      if (typeof v === 'object') return v[lang] || v.ru || v.en || v.az || '';
+      return String(v);
+    }
+
+    function getPageData() {
+      const p = savedState && savedState[PAGE_KEY];
+      if (!p || typeof p !== 'object') return DEFAULT_PAGE;
+      return {
+        navLabel: p.navLabel !== undefined ? p.navLabel : DEFAULT_PAGE.navLabel,
+        kicker: p.kicker !== undefined ? p.kicker : DEFAULT_PAGE.kicker,
+        title: p.title !== undefined ? p.title : DEFAULT_PAGE.title,
+        subtitle: p.subtitle !== undefined ? p.subtitle : DEFAULT_PAGE.subtitle,
+        heroImg: p.heroImg !== undefined ? p.heroImg : DEFAULT_PAGE.heroImg,
+        items: Array.isArray(p.items) ? p.items : DEFAULT_PAGE.items
+      };
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function render() {
+      const t = I18N[lang] || I18N.ru;
+      const data = getPageData();
+
+      // Nav labels (can be overridden by saved navLabel)
+      const bpNav = (savedState.brandPage && savedState.brandPage.navLabel) ? tr(savedState.brandPage.navLabel) : t.brand;
+      const rpNav = (savedState.ritualPage && savedState.ritualPage.navLabel) ? tr(savedState.ritualPage.navLabel) : t.ritual;
+      document.getElementById('navHome').textContent = t.home;
+      document.getElementById('navCat').textContent = t.cat;
+      document.getElementById('navBrand').textContent = bpNav || t.brand;
+      document.getElementById('navRitual').textContent = rpNav || t.ritual;
+      document.getElementById('navContact').textContent = t.contact;
+      document.getElementById('fHome').textContent = t.homeShort;
+      document.getElementById('fCat').textContent = t.cat;
+      document.getElementById('fBrand').textContent = bpNav || t.brand;
+      document.getElementById('fRitual').textContent = rpNav || t.ritual;
+      document.getElementById('btnToCatalog').textContent = t.toCat;
+
+      // Footer contact
+      if (savedState.footer) {
+        if (savedState.footer.address) document.getElementById('footAddr').textContent = savedState.footer.address;
+        if (savedState.footer.phone) {
+          const ph = savedState.footer.phone;
+          const el = document.getElementById('fPhone');
+          el.textContent = ph;
+          const digits = ph.replace(/\D/g, '');
+          if (digits) el.href = 'https://wa.me/' + digits;
+        }
+      }
+
+      // Lang buttons highlight
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.style.background = active ? 'var(--ink)' : 'transparent';
+        btn.style.color = active ? '#fff' : 'var(--ink)';
+      });
+
+      // Page hero
+      document.getElementById('pageKicker').textContent = tr(data.kicker);
+      document.getElementById('pageTitle').textContent = tr(data.title);
+      document.getElementById('pageSubtitle').textContent = tr(data.subtitle);
+      const heroWrap = document.getElementById('heroWrap');
+      const heroImg = document.getElementById('heroImg');
+      if (data.heroImg && String(data.heroImg).trim()) {
+        heroImg.src = data.heroImg;
+        heroImg.alt = tr(data.title);
+        heroWrap.style.display = 'block';
+      } else {
+        heroWrap.style.display = 'none';
+      }
+
+      // Items grid
+      const grid = document.getElementById('itemsGrid');
+      const empty = document.getElementById('emptyState');
+      const items = (data.items || []).filter(it => it && (tr(it.title) || tr(it.desc) || it.img));
+      if (!items.length) {
+        grid.innerHTML = '';
+        empty.textContent = t.empty;
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = items.map((it, idx) => {
+        const badge = tr(it.badge) || String(idx + 1).padStart(2, '0');
+        const title = tr(it.title);
+        const desc = tr(it.desc);
+        const imgHtml = it.img ? `<div class="overflow-hidden border-b" style="border-color:var(--line); aspect-ratio:16/10;"><img src="${esc(it.img)}" alt="${esc(title)}" class="w-full h-full object-cover" loading="lazy" /></div>` : '';
+        return `
+          <article class="item-card flex flex-col">
+            ${imgHtml}
+            <div class="p-6 flex-1 flex flex-col gap-3">
+              <div class="font-mono text-xs font-bold uppercase tracking-widest" style="color:var(--blue);">${esc(badge)}</div>
+              ${title ? `<h2 class="font-display text-2xl md:text-3xl uppercase leading-tight">${esc(title)}</h2>` : ''}
+              ${desc ? `<p class="text-sm md:text-base leading-relaxed opacity-85 whitespace-pre-line">${esc(desc)}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => { lang = btn.dataset.lang; render(); });
+    });
+    render();
+  </script>
+</body>
+</html>
