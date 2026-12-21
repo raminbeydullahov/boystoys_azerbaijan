@@ -304,6 +304,81 @@
     .bt-filmstrip-wrap[data-fstyle="40"] .bt-film-frame { background: transparent; color: var(--ink); border: 0; }
     .bt-filmstrip-wrap[data-fstyle="40"] .bt-filmstrip-track { animation-duration: 10s !important; }
 
+  
+    /* Colored Category Cards */
+    .bt-cat-card {
+      padding: 28px 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      text-decoration: none;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .bt-cat-card:hover { filter: brightness(1.06); transform: translateY(-2px); }
+
+    /* 69 Animated Non-Blocking Floating Stickers Layer */
+    #btStickerLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .bt-sticker {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 800;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.22);
+      will-change: transform, opacity;
+    }
+    .bt-stk-fall { animation: btStkFall var(--sd, 10s) linear infinite; top: -60px; }
+    @keyframes btStkFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.95; }
+      50% { transform: translateY(55vh) translateX(30px) rotate(180deg); opacity: 0.95; }
+      100% { transform: translateY(115vh) translateX(-20px) rotate(360deg); opacity: 0; }
+    }
+    .bt-stk-float { animation: btStkFloat var(--sd, 9s) ease-in-out infinite; bottom: -60px; }
+    @keyframes btStkFloat {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(-115vh) translateX(35px); opacity: 0; }
+    }
+    .bt-stk-drift { animation: btStkDrift var(--sd, 12s) linear infinite; left: -120px; }
+    @keyframes btStkDrift {
+      0% { transform: translateX(0) translateY(0); opacity: 0.9; }
+      50% { transform: translateX(55vw) translateY(-24px); opacity: 0.95; }
+      100% { transform: translateX(120vw) translateY(16px); opacity: 0; }
+    }
+    .bt-stk-fly { animation: btStkFly var(--sd, 8s) linear infinite; left: -120px; }
+    @keyframes btStkFly {
+      0% { transform: translateX(0) translateY(20px) rotate(-8deg); }
+      100% { transform: translateX(120vw) translateY(-80px) rotate(8deg); }
+    }
+    .bt-stk-zigzag { animation: btStkZig var(--sd, 10s) ease-in-out infinite; top: -60px; }
+    @keyframes btStkZig {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(40px, 28vh); }
+      50% { transform: translate(-40px, 56vh); }
+      75% { transform: translate(40px, 84vh); }
+      100% { transform: translate(0, 115vh); opacity: 0; }
+    }
+    .bt-stk-bounce { animation: btStkBounce var(--sd, 3.4s) ease-in-out infinite; }
+    @keyframes btStkBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-26px); } }
+    .bt-stk-pulse { animation: btStkPulse var(--sd, 2.8s) ease-in-out infinite; }
+    @keyframes btStkPulse { 0%,100% { transform: scale(0.88); opacity: .8; } 50% { transform: scale(1.18); opacity: 1; } }
+    .bt-stk-spin { animation: btStkSpin var(--sd, 6s) linear infinite; }
+    @keyframes btStkSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .bt-stk-sway { animation: btStkSway var(--sd, 3.6s) ease-in-out infinite; }
+    @keyframes btStkSway { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+    .bt-stk-twinkle { animation: btStkTwinkle var(--sd, 2.4s) ease-in-out infinite; }
+    @keyframes btStkTwinkle { 0%,100% { opacity: 0.2; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1.2); } }
+
   </style>
 </head>
 <body>
@@ -405,6 +480,23 @@
         <div id="prodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
     </section>
+
+    
+    <!-- Colored Categories Grid (restored & editable via admin.html) -->
+    <section id="sCats" class="grid grid-cols-1 lg:grid-cols-12 rule-b">
+      <div class="hidden lg:flex justify-center pt-6 lg:col-span-1 font-mono text-[10px] opacity-60 rule-r">CAT</div>
+      <div class="col-span-1 lg:col-span-11">
+        <div class="flex flex-wrap items-end justify-between gap-4 px-5 md:px-8 py-5 rule-b">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest opacity-60">CATEGORIES / CATALOG</div>
+            <h2 id="catsHeading" class="font-display text-3xl md:text-5xl uppercase mt-1">Категории</h2>
+          </div>
+          <a href="catalog.html" class="px-4 py-2 font-mono text-xs font-bold uppercase border hover:opacity-75" style="border-color:var(--ink);">Открыть каталог →</a>
+        </div>
+        <div id="catsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+    <div id="btStickerLayer" aria-hidden="true"></div>
 
     <!-- 004 Dark Statement Band -->
     
@@ -719,6 +811,85 @@
           const _p = (window.__btShownBestsellers || [])[Number(el.dataset.idx)]; const _realIdx = _p ? DATA.products.indexOf(_p) : Number(el.dataset.idx); openBtProductPage(_realIdx >= 0 ? _realIdx : 0);
         });
       });
+
+      
+      // Render colored categories grid
+      try {
+        const _cGrid = document.getElementById('catsGrid');
+        if (_cGrid) {
+          const _defCats = [{"id": "c1", "name": "Saç düzümü", "sub": "Стайлинг · глины, пасты, помады", "bg": "#0b5df2", "text": "#ffffff", "font": "Oswald"}, {"id": "c2", "name": "Saç baxımı", "sub": "Шампуни и уход за волосами", "bg": "#ef331d", "text": "#ffffff", "font": "Oswald"}, {"id": "c3", "name": "Saqqal baxımı", "sub": "Масла, бальзамы и воски для бороды", "bg": "#0f0f0f", "text": "#e6f729", "font": "Oswald"}, {"id": "c4", "name": "Təraşdan əvvəl və sonra", "sub": "До и после бритья", "bg": "#e6f729", "text": "#0f0f0f", "font": "Oswald"}, {"id": "c5", "name": "Bədən baxımı", "sub": "Уход за телом", "bg": "#6b21a8", "text": "#ffffff", "font": "Oswald"}, {"id": "c6", "name": "Hədiyyə dəsti", "sub": "Подарочные наборы", "bg": "#d4af37", "text": "#0f0f0f", "font": "Oswald"}];
+          let _cats = [];
+          if (Array.isArray(DATA.categoryCards) && DATA.categoryCards.length) {
+            _cats = DATA.categoryCards;
+          } else if (Array.isArray(DATA.categories) && DATA.categories.length) {
+            _cats = DATA.categories.map((name, i) => ({
+              name: typeof name === 'string' ? name : (name.name || ''),
+              sub: '',
+              bg: _defCats[i % _defCats.length].bg,
+              text: _defCats[i % _defCats.length].text,
+              font: 'Oswald'
+            }));
+          } else {
+            _cats = _defCats;
+          }
+          _cGrid.innerHTML = _cats.map((c, i) => {
+            const _nm = c.name || '';
+            const _ff = c.font || 'Oswald';
+            if (_ff && !document.getElementById('btDynCatFont_' + _ff.replace(/\s+/g,''))) {
+              const lk = document.createElement('link');
+              lk.id = 'btDynCatFont_' + _ff.replace(/\s+/g,'');
+              lk.rel = 'stylesheet';
+              lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(_ff) + ':wght@600;700;800&display=swap';
+              document.head.appendChild(lk);
+            }
+            const _href = 'catalog.html?cat=' + encodeURIComponent(_nm);
+            return '<a href="' + _href + '" class="bt-cat-card" style="background:' + (c.bg || '#0b5df2') + ';color:' + (c.text || '#ffffff') + ';font-family:\'' + _ff + '\',Oswald,sans-serif;">' +
+              '<div class="font-mono text-[10px] opacity-75">0' + (i + 1) + '</div>' +
+              '<div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">' + String(_nm).replace(/</g,'&lt;') + '</h3>' +
+              (c.sub ? '<p class="font-mono text-[11px] opacity-85 mt-2">' + String(c.sub).replace(/</g,'&lt;') + '</p>' : '') + '</div>' +
+              '<div class="font-mono text-xs font-bold uppercase">Смотреть →</div></a>';
+          }).join('');
+        }
+      } catch (e) {}
+
+      // Render 69 animated floating stickers (non-blocking pointer-events:none)
+      try {
+        const _layer = document.getElementById('btStickerLayer');
+        const _sc = DATA.stickers || {};
+        const _STK_META = [["01", "🔥", "SALE", "pulse"], ["02", "⚡", "-50%", "zigzag"], ["03", "💥", "-30%", "bounce"], ["04", "🏷️", "СКИДКА", "drift"], ["05", "🎁", "ПОДАРОК", "float"], ["06", "💎", "ХИТ", "spin"], ["07", "👑", "VIP", "float"], ["08", "✨", "NEW", "twinkle"], ["09", "🚀", "АКЦИЯ", "fly"], ["10", "💯", "ТОП", "bounce"], ["11", "🛍️", "ШОППИНГ", "sway"], ["12", "💸", "КЭШБЭК", "fall"], ["13", "🎯", "СПЕЦЦЕНА", "pulse"], ["14", "⭐", "ХИТ", "twinkle"], ["15", "🛒", "КУПИ", "drift"], ["16", "❄️", "Снежинка", "fall"], ["17", "🎄", "Ёлка", "sway"], ["18", "🎅", "Дед Мороз", "drift"], ["19", "☃️", "Снеговик", "bounce"], ["20", "🎁", "Сюрприз", "fall"], ["21", "🥂", "Новый год", "float"], ["22", "🎆", "Салют", "pulse"], ["23", "🎇", "Бенгальский", "twinkle"], ["24", "🔔", "Колокольчик", "sway"], ["25", "🌟", "Звезда", "spin"], ["26", "🦌", "Олень", "drift"], ["27", "🧦", "Носок", "sway"], ["28", "✨", "Искры", "twinkle"], ["29", "❤️", "Сердце", "float"], ["30", "💖", "Любовь", "pulse"], ["31", "🌹", "Роза", "fall"], ["32", "💐", "Букет", "sway"], ["33", "🌷", "Тюльпан", "float"], ["34", "🎀", "Бант", "spin"], ["35", "💌", "Открытка", "drift"], ["36", "💍", "Кольцо", "twinkle"], ["37", "🎉", "Конфетти", "fall"], ["38", "🎊", "Хлопушка", "bounce"], ["39", "🎈", "Шарик", "float"], ["40", "🎂", "Торт", "bounce"], ["41", "🕯️", "Свеча", "pulse"], ["42", "🧁", "Кекс", "sway"], ["43", "💈", "Барбер", "spin"], ["44", "✂️", "Ножницы", "drift"], ["45", "🪒", "Бритва", "sway"], ["46", "🧔", "Борода", "float"], ["47", "💇", "Стрижка", "bounce"], ["48", "🧴", "Флакон", "float"], ["49", "🕶️", "Очки", "drift"], ["50", "🎩", "Шляпа", "sway"], ["51", "⌚", "Часы", "pulse"], ["52", "🏍️", "Байк", "fly"], ["53", "⚡", "Энергия", "zigzag"], ["54", "🦅", "Орёл", "fly"], ["55", "🦁", "Лев", "pulse"], ["56", "🖤", "Чёрный стиль", "float"], ["57", "🍁", "Осенний лист", "fall"], ["58", "🍂", "Листопад", "fall"], ["59", "🌸", "Сакура", "fall"], ["60", "🌺", "Цветок", "spin"], ["61", "☀️", "Солнце", "spin"], ["62", "🌙", "Луна", "float"], ["63", "🌟", "Сияние", "twinkle"], ["64", "🦋", "Бабочка", "zigzag"], ["65", "🍀", "Удача", "fall"], ["66", "🫧", "Пузырьки", "float"], ["67", "💫", "Комета", "fly"], ["68", "🌈", "Радуга", "sway"], ["69", "🎃", "Хэллоуин", "bounce"]];
+        if (_layer) {
+          if (!_sc.enabled || !Array.isArray(_sc.active) || !_sc.active.length) {
+            _layer.innerHTML = '';
+          } else {
+            const _size = Number(_sc.size) || 34;
+            const _density = Number(_sc.density) || 12;
+            const _speedMult = _sc.speed === 'fast' ? 0.6 : (_sc.speed === 'slow' ? 1.55 : 1.0);
+            const _pool = _sc.active.map(id => _STK_META.find(x => x[0] === id)).filter(Boolean);
+            let _html = '';
+            for (let i = 0; i < _density; i++) {
+              const st = _pool[i % _pool.length];
+              if (!st) continue;
+              const isSale = Number(st[0]) <= 15;
+              const anim = st[3];
+              const leftPct = (i * 83 + 7) % 94;
+              const topPct = (i * 47 + 12) % 80;
+              const delay = ((i * 0.7) % 6).toFixed(2);
+              const baseDur = anim === 'pulse' || anim === 'bounce' || anim === 'twinkle' ? 3.2 : 10.5;
+              const dur = (baseDur * _speedMult + (i % 3) * 1.4).toFixed(1);
+              const posStyle = (anim === 'fall' || anim === 'zigzag' || anim === 'float')
+                ? ('left:' + leftPct + '%;')
+                : (anim === 'drift' || anim === 'fly')
+                  ? ('top:' + topPct + '%;')
+                  : ('left:' + leftPct + '%;top:' + topPct + '%;');
+              const content = isSale
+                ? '<span style="background:rgba(10,10,10,0.82);color:#e6f729;padding:4px 10px;border-radius:99px;font-size:' + Math.max(11, Math.round(_size * 0.36)) + 'px;border:1px solid #e6f729;">' + st[1] + ' ' + st[2] + '</span>'
+                : '<span style="font-size:' + _size + 'px;">' + st[1] + '</span>';
+              _html += '<div class="bt-sticker bt-stk-' + anim + '" style="' + posStyle + '--sd:' + dur + 's;animation-delay:-' + delay + 's;">' + content + '</div>';
+            }
+            _layer.innerHTML = _html;
+          }
+        }
+      } catch (e) {}
 
       document.getElementById('bw1').textContent = t(DATA.band.w1);
       document.getElementById('bw2').textContent = t(DATA.band.w2);

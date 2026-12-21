@@ -416,7 +416,7 @@ const SEED_PRODUCTS = [
     ];
 
     let lang = 'ru';
-    let activeCat = 'all';
+    let activeCat = (new URLSearchParams(location.search).get('cat')) || 'all';
     let videoStyle = '05';
     const ANIMS_60 = [["01", "Подъём крышки (Lid Lift)"], ["02", "Отвинчивание крышки (Twist Open)"], ["03", "Щелчок баночки (Jar Snap)"], ["04", "Нажатие помпы / спрея (Pump Press)"], ["05", "Распыление тумана (Mist Spray)"], ["06", "Выезд из коробки (Unbox Slide)"], ["07", "Снятие защитной плёнки (Peel Off)"], ["08", "Раскрытие тубуса (Tube Reveal)"], ["09", "Встряхивание флакона (Bottle Shake)"], ["10", "Переворот упаковки (Box Flip)"], ["11", "Студийный блик (Glare Sweep)"], ["12", "Вспышка камеры (Studio Flash)"], ["13", "Зеркальный отблеск (Mirror Sheek)"], ["14", "Неон-сканер (Neon Scan)"], ["15", "Золотой перелив (Gold Shimmer)"], ["16", "Хром-луч (Chrome Beam)"], ["17", "Голограмма (Holo Foil)"], ["18", "Солнечный луч (Sunbeam)"], ["19", "Спотлайт сверху (Top Spotlight)"], ["20", "Двойной блик (Dual Glint)"], ["21", "Пузырьки пены (Foam Bubbles)"], ["22", "Лёгкий пар / дымка (Soft Steam)"], ["23", "Ментоловый холод (Menthol Chill)"], ["24", "Морская волна (Ocean Wave)"], ["25", "Капли росы (Fresh Drops)"], ["26", "Увлажняющий импульс (Hydra Pulse)"], ["27", "Морозный сдвиг (Ice Slide)"], ["28", "Дымовой шлейф (Smoke Drift)"], ["29", "Всплеск свежести (Aqua Splash)"], ["30", "Бриз (Air Breeze)"], ["31", "Парение флакона (Levitation)"], ["32", "Плавный маятник (Pendulum)"], ["33", "3D-поворот (3D Tilt Y)"], ["34", "3D-наклон (3D Tilt X)"], ["35", "Пружинный отскок (Spring Bounce)"], ["36", "Плавный зум (Smooth Zoom)"], ["37", "Подъём с подиума (Pedestal Lift)"], ["38", "Вращение этикетки (Spin Peek)"], ["39", "Упругое нажатие (Rubber Pop)"], ["40", "Наклон на угол (Corner Tilt)"], ["41", "Жёсткая тень (Hard Shadow)"], ["42", "Инверсия цвета (Color Invert)"], ["43", "Фокус камеры (Blur to Sharp)"], ["44", "Шторка снизу (Curtain Up)"], ["45", "Шторка сбоку (Curtain Side)"], ["46", "Полароид-всплытие (Polaroid Rise)"], ["47", "Ч/Б в цвет (Mono to Color)"], ["48", "Прорисовка рамки (Border Glow)"], ["49", "Смещение карточки (Card Shift)"], ["50", "Двойная рамка (Double Frame)"], ["51", "Алмазная искра (Diamond Spark)"], ["52", "Королевское золото (Royal Gold)"], ["53", "Тёплый жар (Ember Glow)"], ["54", "Угольный стиль (Charcoal Dark)"], ["55", "Электрический импульс (Pulse Zap)"], ["56", "Глитч-эффект (Cyber Glitch)"], ["57", "Кинематограф (Cinema Zoom)"], ["58", "Мягкий бархат (Velvet Soft)"], ["59", "Вид сверху (Top Reveal)"], ["60", "VIP-аура (VIP Halo)"]];
     let catalogItems = SEED_PRODUCTS.map((p, i) => Object.assign({}, p, { anim: p.anim || String((i % 60) + 1).padStart(2, '0') }));
@@ -427,7 +427,7 @@ const SEED_PRODUCTS = [
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.videoPlayer && parsed.videoPlayer.style) videoStyle = parsed.videoPlayer.style;
-        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
+        if (parsed && Array.isArray(parsed.categoryCards) && parsed.categoryCards.length) { CATEGORIES = parsed.categoryCards.map(c => c.name).filter(Boolean); } else if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
           CATEGORIES = parsed.categories;
         }
         if (parsed && parsed.catalogPage && typeof parsed.catalogPage === 'object') {

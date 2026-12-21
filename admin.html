@@ -217,6 +217,7 @@
         <button type="button" class="tab" data-tab="colors">4. Цвета &amp; Неон</button>
         <button type="button" class="tab" data-tab="pages">5. О бренде &amp; Ритуал</button>
         <button type="button" class="tab" data-tab="video">6. Видео на главной (50 стилей)</button>
+        <button type="button" class="tab" data-tab="stickers">8. Наклейки &amp; Праздники (69)</button>
         <button type="button" class="tab" data-tab="security">7. Защита &amp; Пароль</button>
       </div>
 
@@ -651,10 +652,10 @@
           <h2>Цвета сайта — выберите блок, затем любой цвет из палитры ниже</h2>
           <div class="grid4" id="colorSlots"></div>
 
-          <h3>Неоновые цвета (Neon / Cyber)</h3>
+          <h3>Неоновые цвета (50 шт.)</h3>
           <div class="swatch-grid" id="neonSwatches"></div>
 
-          <h3>Мировые цвета (Классика, Люкс, Пастель, Тёмные)</h3>
+          <h3>Мировые цвета (50 шт.)</h3>
           <div class="swatch-grid" id="worldSwatches"></div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
@@ -764,6 +765,41 @@
         </div>
       </section>
 
+      
+      <!-- TAB 8: 69 ANIMATED STICKERS -->
+      <section class="pane" id="pane-stickers">
+        <div class="box">
+          <h2>Анимационные наклейки для праздников и скидок (69 шт.)</h2>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Наклейки плавно ходят и парят поверх главной страницы, но <b>не мешают нажимать на кнопки и листать сайт</b> (<code>pointer-events: none</code>). Можно включить сразу несколько штук!</p>
+          <div class="grid4" style="margin-bottom:16px;">
+            <div class="field">
+              <label>Статус наклеек</label>
+              <select id="stkEnabled"><option value="0">Выключены</option><option value="1">Включены на главной</option></select>
+            </div>
+            <div class="field">
+              <label>Размер: <b id="stkSizeVal">34px</b></label>
+              <input id="stkSize" type="range" min="18" max="72" value="34" style="width:100%;margin-top:8px;" />
+            </div>
+            <div class="field">
+              <label>Скорость</label>
+              <select id="stkSpeed"><option value="slow">Медленно</option><option value="medium">Средне</option><option value="fast">Быстро</option></select>
+            </div>
+            <div class="field">
+              <label>Количество на экране: <b id="stkDensVal">12</b></label>
+              <input id="stkDensity" type="range" min="3" max="30" value="12" style="width:100%;margin-top:8px;" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn sm primary" id="stkSaveBtn">Сохранить наклейки</button>
+            <button type="button" class="btn sm" id="stkPresetSale">Пресет: Скидки</button>
+            <button type="button" class="btn sm" id="stkPresetNY">Пресет: Новый год</button>
+            <button type="button" class="btn sm" id="stkPresetLove">Пресет: Праздник / Любовь</button>
+            <button type="button" class="btn sm danger" id="stkClearBtn">Снять все</button>
+          </div>
+          <div class="style-grid" id="stkGrid" style="max-height:420px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));"></div>
+        </div>
+      </section>
+
       <!-- TAB 7: SECURITY -->
       <section class="pane" id="pane-security">
         <div class="box" style="max-width:600px;">
@@ -860,20 +896,9 @@
       ['footerBg', 'Фон подвала']
     ];
 
-    const NEON_SWATCHES = [
-      '#e6f729', '#ccff00', '#39ff14', '#00ff9c', '#00f5ff', '#00b8ff',
-      '#2f80ed', '#6e00ff', '#a200ff', '#ff00ff', '#ff007f', '#ff1744',
-      '#ff3d00', '#ff6d00', '#ffea00', '#76ff03', '#1de9b6', '#f50057'
-    ];
+    const NEON_SWATCHES = ["#e6f729", "#ccff00", "#bfff00", "#aaff00", "#76ff03", "#39ff14", "#00ff00", "#00ff66", "#00ff9c", "#00ffc8", "#00f5ff", "#00e5ff", "#00d0ff", "#00b8ff", "#0099ff", "#0077ff", "#2f80ed", "#4d4dff", "#6e00ff", "#8a00ff", "#a200ff", "#bf00ff", "#d500f9", "#e100ff", "#ff00ff", "#ff00d4", "#ff00aa", "#ff007f", "#ff0055", "#ff1744", "#ff2e63", "#ff331d", "#ff3d00", "#ff5500", "#ff6d00", "#ff8800", "#ffaa00", "#ffc400", "#ffea00", "#ffff00", "#1de9b6", "#18ffff", "#40c4ff", "#448aff", "#7c4dff", "#e040fb", "#ff4081", "#ff5252", "#ff6e40", "#ffd740"];
 
-    const WORLD_SWATCHES = [
-      '#ffffff', '#f8f9fa', '#f3f1eb', '#efe6d5', '#e2d9c8', '#d4d4d8',
-      '#9ca3af', '#52525b', '#27272a', '#18181b', '#0f0f0f', '#000000',
-      '#7f1d1d', '#b91c1c', '#ef331d', '#fb7185', '#9a3412', '#f59e0b',
-      '#d4af37', '#b8860b', '#064e3b', '#059669', '#10b981', '#0c4a6e',
-      '#0b5df2', '#1e3a8a', '#3b82f6', '#38bdf8', '#4c1d95', '#7c3aed',
-      '#a855f7', '#ec4899', '#be185d', '#6b4f3a', '#451a03', '#312e81'
-    ];
+    const WORLD_SWATCHES = ["#ffffff", "#fafaf9", "#f8f9fa", "#f3f1eb", "#f5efe6", "#efe6d5", "#e8dec8", "#e2d9c8", "#d6d3d1", "#d4d4d8", "#a8a29e", "#9ca3af", "#6b7280", "#52525b", "#3f3f46", "#27272a", "#18181b", "#0f0f0f", "#050505", "#000000", "#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#ef331d", "#be123c", "#9d174d", "#831843", "#431407", "#7c2d12", "#9a3412", "#c2410c", "#d97706", "#f59e0b", "#d4af37", "#b8860b", "#854d0e", "#365314", "#14532d", "#064e3b", "#059669", "#10b981", "#0d9488", "#0c4a6e", "#0b5df2", "#1e3a8a", "#312e81", "#4c1d95", "#6b21a8", "#6b4f3a"];
 
     const THEME_PRESETS = [
       { name: 'Светлый редакционный', c: { paper:'#f3f1eb', ink:'#0f0f0f', red:'#ef331d', blue:'#0b5df2', acid:'#e6f729', line:'#232323', darkBand:'#050505', footerBg:'#f3f1eb' } },
@@ -1048,6 +1073,7 @@
       renderPageEditor('brandPage', 'bp');
       renderPageEditor('ritualPage', 'rp');
       fillVideoTab();
+      if (typeof renderStickersTab === 'function') renderStickersTab();
       document.getElementById('secUser').value = getAuth().user;
     }
 
@@ -1187,7 +1213,25 @@
     });
 
     // ---------- TAB 2: CATALOG & CATEGORIES ----------
+    const DEFAULT_CAT_CARDS = [{"id": "c1", "name": "Saç düzümü", "sub": "Стайлинг · глины, пасты, помады", "bg": "#0b5df2", "text": "#ffffff", "font": "Oswald"}, {"id": "c2", "name": "Saç baxımı", "sub": "Шампуни и уход за волосами", "bg": "#ef331d", "text": "#ffffff", "font": "Oswald"}, {"id": "c3", "name": "Saqqal baxımı", "sub": "Масла, бальзамы и воски для бороды", "bg": "#0f0f0f", "text": "#e6f729", "font": "Oswald"}, {"id": "c4", "name": "Təraşdan əvvəl və sonra", "sub": "До и после бритья", "bg": "#e6f729", "text": "#0f0f0f", "font": "Oswald"}, {"id": "c5", "name": "Bədən baxımı", "sub": "Уход за телом", "bg": "#6b21a8", "text": "#ffffff", "font": "Oswald"}, {"id": "c6", "name": "Hədiyyə dəsti", "sub": "Подарочные наборы", "bg": "#d4af37", "text": "#0f0f0f", "font": "Oswald"}];
+    function ensureCategoryCards() {
+      if (!Array.isArray(state.categoryCards) || !state.categoryCards.length) {
+        if (Array.isArray(state.categories) && state.categories.length) {
+          state.categoryCards = state.categories.map((name, i) => ({
+            id: 'c' + i,
+            name: String(name),
+            sub: '',
+            bg: DEFAULT_CAT_CARDS[i % DEFAULT_CAT_CARDS.length].bg,
+            text: DEFAULT_CAT_CARDS[i % DEFAULT_CAT_CARDS.length].text,
+            font: 'Oswald'
+          }));
+        } else {
+          state.categoryCards = JSON.parse(JSON.stringify(DEFAULT_CAT_CARDS));
+        }
+      }
+    }
     function renderCatTab() {
+      ensureCategoryCards();
       const cp = state.catalogPage || {};
       document.getElementById('catPageTitle').value = trRu(cp.title || 'Весь каталог');
       document.getElementById('catPageSub').value = trRu(cp.subtitle || '');
@@ -1196,17 +1240,65 @@
       document.getElementById('catPageText').value = cp.text || '';
       if (cp.text && /^#[0-9a-f]{6}$/i.test(cp.text)) document.getElementById('catPageTextPick').value = cp.text;
 
-      document.getElementById('catCount').textContent = state.categories.length;
-      document.getElementById('catList').innerHTML = state.categories.map((c, idx) => `
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
-          <span class="badge">#${idx + 1}</span>
-          <input type="text" data-cat-idx="${idx}" value="${esc(c)}" style="flex:1;" />
-          <button type="button" class="btn sm danger" data-cat-del="${idx}">Удалить</button>
+      const fontOpts = Array.from(document.getElementById('hmHeroFont').options).map(o => `<option value="${esc(o.value)}">${esc(o.value)}</option>`).join('');
+      document.getElementById('catCount').textContent = state.categoryCards.length;
+      document.getElementById('catList').innerHTML = state.categoryCards.map((c, idx) => `
+        <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#0d111a;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="badge" style="background:${esc(c.bg || '#0b5df2')};color:${esc(c.text || '#fff')};font-weight:800;">#${idx + 1} ${esc(c.name)}</span>
+            <button type="button" class="btn sm danger" data-cat-del="${idx}">Удалить</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Название категории</label><input type="text" data-cc-idx="${idx}" data-cc-k="name" value="${esc(c.name || '')}" /></div>
+            <div class="field"><label>Описание (под названием)</label><input type="text" data-cc-idx="${idx}" data-cc-k="sub" value="${esc(c.sub || '')}" /></div>
+          </div>
+          <div class="grid3">
+            <div class="field">
+              <label>Цвет фона категории</label>
+              <div style="display:flex;gap:6px;"><input type="color" data-cc-pick="${idx}" data-cc-pk="bg" value="${/^#[0-9a-f]{6}$/i.test(c.bg || '') ? c.bg : '#0b5df2'}" /><input type="text" data-cc-idx="${idx}" data-cc-k="bg" value="${esc(c.bg || '#0b5df2')}" /></div>
+            </div>
+            <div class="field">
+              <label>Цвет текста категории</label>
+              <div style="display:flex;gap:6px;"><input type="color" data-cc-pick="${idx}" data-cc-pk="text" value="${/^#[0-9a-f]{6}$/i.test(c.text || '') ? c.text : '#ffffff'}" /><input type="text" data-cc-idx="${idx}" data-cc-k="text" value="${esc(c.text || '#ffffff')}" /></div>
+            </div>
+            <div class="field">
+              <label>Шрифт категории (50 шт.)</label>
+              <select data-cc-sel="${idx}" data-cc-k="font">${fontOpts}</select>
+            </div>
+          </div>
         </div>
       `).join('');
+
+      state.categoryCards.forEach((c, idx) => {
+        const sel = document.querySelector(`[data-cc-sel="${idx}"]`);
+        if (sel) sel.value = c.font || 'Oswald';
+      });
+
+      document.querySelectorAll('[data-cc-idx]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.dataset.ccIdx);
+          if (state.categoryCards[i]) state.categoryCards[i][inp.dataset.ccK] = inp.value;
+        });
+      });
+      document.querySelectorAll('[data-cc-pick]').forEach(pk => {
+        pk.addEventListener('input', () => {
+          const i = Number(pk.dataset.ccPick);
+          const k = pk.dataset.ccPk;
+          if (state.categoryCards[i]) state.categoryCards[i][k] = pk.value;
+          const tx = document.querySelector(`[data-cc-idx="${i}"][data-cc-k="${k}"]`);
+          if (tx) tx.value = pk.value;
+        });
+      });
+      document.querySelectorAll('[data-cc-sel]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const i = Number(sel.dataset.ccSel);
+          if (state.categoryCards[i]) state.categoryCards[i][sel.dataset.ccK] = sel.value;
+        });
+      });
       document.querySelectorAll('[data-cat-del]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.categories.splice(Number(btn.dataset.catDel), 1);
+          state.categoryCards.splice(Number(btn.dataset.catDel), 1);
+          state.categories = state.categoryCards.map(c => c.name).filter(Boolean);
           saveState(); renderCatTab(); syncCatDropdown(); toast('Категория удалена');
         });
       });
@@ -1224,21 +1316,14 @@
       saveState(); toast('Оформление каталога сохранено!');
     });
     document.getElementById('addCatBtn').addEventListener('click', () => {
-      state.categories.push('Новая категория');
+      ensureCategoryCards();
+      state.categoryCards.push({ id: 'c' + Date.now(), name: 'Новая категория', sub: '', bg: '#0b5df2', text: '#ffffff', font: 'Oswald' });
+      state.categories = state.categoryCards.map(c => c.name).filter(Boolean);
       saveState(); renderCatTab(); syncCatDropdown();
     });
     document.getElementById('saveCatsBtn').addEventListener('click', () => {
-      const inputs = Array.from(document.querySelectorAll('[data-cat-idx]'));
-      const oldCats = [...state.categories];
-      const newCats = inputs.map(inp => inp.value.trim()).filter(Boolean);
-      // Rename matching products automatically
-      oldCats.forEach((oldName, i) => {
-        const nextName = inputs[i] ? inputs[i].value.trim() : '';
-        if (nextName && nextName !== oldName) {
-          state.products.forEach(p => { if (p.cat === oldName) p.cat = nextName; });
-        }
-      });
-      state.categories = newCats;
+      ensureCategoryCards();
+      state.categories = state.categoryCards.map(c => String(c.name || '').trim()).filter(Boolean);
       saveState(); renderCatTab(); syncCatDropdown(); renderProdList();
       toast('Категории сохранены!');
     });
@@ -1663,6 +1748,54 @@
         loop: document.getElementById('vpLoop').checked
       };
       saveState(); toast('Настройки видео сохранены!');
+    });
+
+    
+    // ---------- TAB 8: 69 ANIMATED STICKERS ----------
+    const STICKERS_69 = [["01", "🔥", "SALE", "pulse"], ["02", "⚡", "-50%", "zigzag"], ["03", "💥", "-30%", "bounce"], ["04", "🏷️", "СКИДКА", "drift"], ["05", "🎁", "ПОДАРОК", "float"], ["06", "💎", "ХИТ", "spin"], ["07", "👑", "VIP", "float"], ["08", "✨", "NEW", "twinkle"], ["09", "🚀", "АКЦИЯ", "fly"], ["10", "💯", "ТОП", "bounce"], ["11", "🛍️", "ШОППИНГ", "sway"], ["12", "💸", "КЭШБЭК", "fall"], ["13", "🎯", "СПЕЦЦЕНА", "pulse"], ["14", "⭐", "ХИТ", "twinkle"], ["15", "🛒", "КУПИ", "drift"], ["16", "❄️", "Снежинка", "fall"], ["17", "🎄", "Ёлка", "sway"], ["18", "🎅", "Дед Мороз", "drift"], ["19", "☃️", "Снеговик", "bounce"], ["20", "🎁", "Сюрприз", "fall"], ["21", "🥂", "Новый год", "float"], ["22", "🎆", "Салют", "pulse"], ["23", "🎇", "Бенгальский", "twinkle"], ["24", "🔔", "Колокольчик", "sway"], ["25", "🌟", "Звезда", "spin"], ["26", "🦌", "Олень", "drift"], ["27", "🧦", "Носок", "sway"], ["28", "✨", "Искры", "twinkle"], ["29", "❤️", "Сердце", "float"], ["30", "💖", "Любовь", "pulse"], ["31", "🌹", "Роза", "fall"], ["32", "💐", "Букет", "sway"], ["33", "🌷", "Тюльпан", "float"], ["34", "🎀", "Бант", "spin"], ["35", "💌", "Открытка", "drift"], ["36", "💍", "Кольцо", "twinkle"], ["37", "🎉", "Конфетти", "fall"], ["38", "🎊", "Хлопушка", "bounce"], ["39", "🎈", "Шарик", "float"], ["40", "🎂", "Торт", "bounce"], ["41", "🕯️", "Свеча", "pulse"], ["42", "🧁", "Кекс", "sway"], ["43", "💈", "Барбер", "spin"], ["44", "✂️", "Ножницы", "drift"], ["45", "🪒", "Бритва", "sway"], ["46", "🧔", "Борода", "float"], ["47", "💇", "Стрижка", "bounce"], ["48", "🧴", "Флакон", "float"], ["49", "🕶️", "Очки", "drift"], ["50", "🎩", "Шляпа", "sway"], ["51", "⌚", "Часы", "pulse"], ["52", "🏍️", "Байк", "fly"], ["53", "⚡", "Энергия", "zigzag"], ["54", "🦅", "Орёл", "fly"], ["55", "🦁", "Лев", "pulse"], ["56", "🖤", "Чёрный стиль", "float"], ["57", "🍁", "Осенний лист", "fall"], ["58", "🍂", "Листопад", "fall"], ["59", "🌸", "Сакура", "fall"], ["60", "🌺", "Цветок", "spin"], ["61", "☀️", "Солнце", "spin"], ["62", "🌙", "Луна", "float"], ["63", "🌟", "Сияние", "twinkle"], ["64", "🦋", "Бабочка", "zigzag"], ["65", "🍀", "Удача", "fall"], ["66", "🫧", "Пузырьки", "float"], ["67", "💫", "Комета", "fly"], ["68", "🌈", "Радуга", "sway"], ["69", "🎃", "Хэллоуин", "bounce"]];
+    function ensureStickers() {
+      if (!state.stickers || typeof state.stickers !== 'object') {
+        state.stickers = { enabled: false, active: [], size: 34, speed: 'medium', density: 12 };
+      }
+      if (!Array.isArray(state.stickers.active)) state.stickers.active = [];
+    }
+    function renderStickersTab() {
+      ensureStickers();
+      const s = state.stickers;
+      document.getElementById('stkEnabled').value = s.enabled ? '1' : '0';
+      document.getElementById('stkSize').value = s.size || 34;
+      document.getElementById('stkSizeVal').textContent = (s.size || 34) + 'px';
+      document.getElementById('stkSpeed').value = s.speed || 'medium';
+      document.getElementById('stkDensity').value = s.density || 12;
+      document.getElementById('stkDensVal').textContent = s.density || 12;
+      document.getElementById('stkGrid').innerHTML = STICKERS_69.map(([id, em, lbl, anim]) => {
+        const on = s.active.includes(id);
+        return `<button type="button" class="style-chip ${on ? 'active' : ''}" data-stk="${id}"><span style="font-size:18px;margin-right:4px;">${em}</span> #${id} ${esc(lbl)}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-stk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.stk;
+          const idx = state.stickers.active.indexOf(id);
+          if (idx === -1) state.stickers.active.push(id);
+          else state.stickers.active.splice(idx, 1);
+          renderStickersTab();
+        });
+      });
+    }
+    document.getElementById('stkSize').addEventListener('input', e => { document.getElementById('stkSizeVal').textContent = e.target.value + 'px'; });
+    document.getElementById('stkDensity').addEventListener('input', e => { document.getElementById('stkDensVal').textContent = e.target.value; });
+    document.getElementById('stkPresetSale').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['01','02','03','04','05','08']; renderStickersTab(); });
+    document.getElementById('stkPresetNY').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['16','17','20','22','25','28']; renderStickersTab(); });
+    document.getElementById('stkPresetLove').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['29','30','31','37','39']; renderStickersTab(); });
+    document.getElementById('stkClearBtn').addEventListener('click', () => { ensureStickers(); state.stickers.active = []; state.stickers.enabled = false; renderStickersTab(); });
+    document.getElementById('stkSaveBtn').addEventListener('click', () => {
+      ensureStickers();
+      state.stickers.enabled = document.getElementById('stkEnabled').value === '1';
+      state.stickers.size = Number(document.getElementById('stkSize').value) || 34;
+      state.stickers.speed = document.getElementById('stkSpeed').value;
+      state.stickers.density = Number(document.getElementById('stkDensity').value) || 12;
+      saveState();
+      toast('Наклейки сохранены!');
     });
 
     // ---------- TAB 7: SECURITY & BACKUP ----------
