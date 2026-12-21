@@ -415,6 +415,10 @@
           </div>
 
           <h3>Первый экран (Hero)</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <button type="button" class="btn primary" id="restoreHeroTextBtn">↺ Восстановить «СТИЛЬ СТАЛ ВИДИМ.»</button>
+            <span style="font-size:12px;color:var(--muted);">Вернёт исходный текст и покажет его вместе с лентой.</span>
+          </div>
           <div class="grid3">
             <div class="field"><label>Большое слово 1</label><input id="hmW1" type="text" /></div>
             <div class="field"><label>Большое слово 2</label><input id="hmW2" type="text" /></div>
@@ -496,6 +500,17 @@
             <div class="field">
               <label>Цвет текста первого экрана</label>
               <div style="display:flex;gap:6px;"><input type="color" id="hmHeroColorPick" value="#0f0f0f" /><input id="hmHeroColor" type="text" placeholder="#0f0f0f" /></div>
+            </div>
+          </div>
+          
+          <div class="grid2">
+            <div class="field">
+              <label>Цвет 3-го слова («ВИДИМ.»)</label>
+              <div style="display:flex;gap:6px;"><input type="color" id="hmW3ColorPick" value="#ef331d" /><input id="hmW3Color" type="text" placeholder="#ef331d" /></div>
+            </div>
+            <div class="field">
+              <label>Цвет описания под заголовком</label>
+              <div style="display:flex;gap:6px;"><input type="color" id="hmDescColorPick" value="#0f0f0f" /><input id="hmDescColor" type="text" placeholder="#0f0f0f" /></div>
             </div>
           </div>
           <div class="grid3">
@@ -1232,7 +1247,11 @@
       document.getElementById('hmCoords').value = state.hero.coords || '';
       document.getElementById('hmLeftMode').value = state.hero.leftMode || 'text';
       document.getElementById('hmHeroFont').value = state.hero.font || 'Oswald';
-      document.getElementById('hmHeroColor').value = state.hero.textColor || '';
+      document.getElementById('hmHeroColor').value = state.hero.textColor || '#0f0f0f';
+      document.getElementById('hmW3Color').value = state.hero.w3Color || '#ef331d';
+      if (state.hero.w3Color && /^#[0-9a-f]{6}$/i.test(state.hero.w3Color)) document.getElementById('hmW3ColorPick').value = state.hero.w3Color;
+      document.getElementById('hmDescColor').value = state.hero.descColor || '#0f0f0f';
+      if (state.hero.descColor && /^#[0-9a-f]{6}$/i.test(state.hero.descColor)) document.getElementById('hmDescColorPick').value = state.hero.descColor;
       if (state.hero.textColor && /^#[0-9a-f]{6}$/i.test(state.hero.textColor)) document.getElementById('hmHeroColorPick').value = state.hero.textColor;
       document.getElementById('hmHeroSize').value = state.hero.fontSize || 120;
       document.getElementById('hmHeroSizeVal').textContent = (state.hero.fontSize || 120) + 'px';
@@ -1296,6 +1315,8 @@
       state.hero.leftMode = document.getElementById('hmLeftMode').value;
       state.hero.font = document.getElementById('hmHeroFont').value;
       state.hero.textColor = document.getElementById('hmHeroColor').value.trim();
+      state.hero.w3Color = document.getElementById('hmW3Color').value.trim();
+      state.hero.descColor = document.getElementById('hmDescColor').value.trim();
       state.hero.fontSize = Number(document.getElementById('hmHeroSize').value) || 120;
       state.hero.filmSource = document.getElementById('hmFilmSource').value;
       state.hero.filmSpeed = Number(document.getElementById('hmFilmSpeed').value) || 22;
@@ -1405,6 +1426,26 @@
     });
     document.getElementById('hmHeroSize').addEventListener('input', e => { document.getElementById('hmHeroSizeVal').textContent = e.target.value + 'px'; });
     document.getElementById('hmHeroColorPick').addEventListener('input', e => { document.getElementById('hmHeroColor').value = e.target.value; });
+
+    
+    document.getElementById('hmW3ColorPick').addEventListener('input', e => { document.getElementById('hmW3Color').value = e.target.value; });
+    document.getElementById('hmDescColorPick').addEventListener('input', e => { document.getElementById('hmDescColor').value = e.target.value; });
+    document.getElementById('restoreHeroTextBtn').addEventListener('click', () => {
+      state.hero.w1 = 'СТИЛЬ';
+      state.hero.w2 = 'СТАЛ';
+      state.hero.w3 = 'ВИДИМ.';
+      state.hero.desc = 'Независимый бренд мужской косметики: сильные формулы, чистая текстура и уверенность каждый день.';
+      state.hero.meta = 'КОЛЛЕКЦИЯ / 2026';
+      state.hero.leftMode = 'both';
+      state.hero.textColor = '#0f0f0f';
+      state.hero.w3Color = '#ef331d';
+      state.hero.descColor = '#0f0f0f';
+      state.hero.font = 'Oswald';
+      state.hero.fontSize = 110;
+      saveState();
+      fillHomeTab();
+      toast('Текст «СТИЛЬ СТАЛ ВИДИМ.» восстановлен!');
+    });
 
     document.getElementById('saveHomePhotosBtn').addEventListener('click', () => {
       state.hero.heroImg = document.getElementById('imgHero').value.trim();

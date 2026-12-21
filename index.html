@@ -576,11 +576,24 @@
 
       document.getElementById('hdrCta').textContent = t(DATA.brand.ctaTop);
 
-      document.getElementById('hw1').textContent = t(DATA.hero.w1);
-      document.getElementById('hw2').textContent = t(DATA.hero.w2);
-      document.getElementById('hw3').textContent = t(DATA.hero.w3);
-      document.getElementById('hDesc').textContent = t(DATA.hero.desc);
-      document.getElementById('hMeta').textContent = t(DATA.hero.meta);
+
+      const _origHeroDef = {
+        w1: 'СТИЛЬ',
+        w2: 'СТАЛ',
+        w3: 'ВИДИМ.',
+        desc: 'Независимый бренд мужской косметики: сильные формулы, чистая текстура и уверенность каждый день.',
+        meta: 'КОЛЛЕКЦИЯ / 2026'
+      };
+      const _hw1Val = t(DATA.hero.w1);
+      const _hw2Val = t(DATA.hero.w2);
+      const _hw3Val = t(DATA.hero.w3);
+      const _hDescVal = t(DATA.hero.desc);
+      const _hMetaVal = t(DATA.hero.meta);
+      document.getElementById('hw1').textContent = (_hw1Val && _hw1Val.trim()) ? _hw1Val : _origHeroDef.w1;
+      document.getElementById('hw2').textContent = (_hw2Val && _hw2Val.trim()) ? _hw2Val : _origHeroDef.w2;
+      document.getElementById('hw3').textContent = (_hw3Val && _hw3Val.trim()) ? _hw3Val : _origHeroDef.w3;
+      document.getElementById('hDesc').textContent = (_hDescVal && _hDescVal.trim()) ? _hDescVal : _origHeroDef.desc;
+      document.getElementById('hMeta').textContent = (_hMetaVal && _hMetaVal.trim()) ? _hMetaVal : _origHeroDef.meta;
       document.getElementById('hCta').textContent = t(DATA.hero.cta);
       document.getElementById('hCoords').textContent = DATA.hero.coords;
       // Hero left-zone mode (text / filmstrip / both) + 50-font Cyrillic support + 40 transparent strips
@@ -612,10 +625,17 @@
           const _px = Number(_h.fontSize);
           _h1.style.setProperty('font-size', 'clamp(36px, ' + (_px / 10).toFixed(1) + 'vw, ' + _px + 'px)', 'important');
         }
-        if (_txtBox && _h.textColor) {
-          _txtBox.style.setProperty('color', _h.textColor, 'important');
+        if (_txtBox) {
+          if (_h.textColor) {
+            const hw1 = document.getElementById('hw1');
+            const hw2 = document.getElementById('hw2');
+            if (hw1) hw1.style.setProperty('color', _h.textColor, 'important');
+            if (hw2) hw2.style.setProperty('color', _h.textColor, 'important');
+          }
           const hw3 = document.getElementById('hw3');
-          if (hw3) hw3.style.setProperty('color', _h.textColor, 'important');
+          if (hw3) hw3.style.setProperty('color', _h.w3Color || 'var(--red)', 'important');
+          const hd = document.getElementById('hDesc');
+          if (hd && _h.descColor) hd.style.setProperty('color', _h.descColor, 'important');
         }
 
         if (_txtBox) _txtBox.style.display = (_hMode === 'filmstrip') ? 'none' : '';
