@@ -99,7 +99,8 @@
         <button type="button" data-tab="products" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Товары</button>
         <button type="button" data-tab="colors" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Цвета и Неон</button>
         <button type="button" data-tab="fonts" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Шрифты (100)</button>
-        <button type="button" data-tab="footer" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Контакты</button>
+        <button type="button" data-tab="video" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Видео (50)</button>
+        <button data-tab="footer" class="tab-btn px-2 py-1.5 rounded-lg border border-slate-800 text-[11px] font-semibold bg-slate-900 text-slate-300 transition">Контакты</button>
       </div>
 
       <!-- Mobile Lang Switch -->
@@ -193,6 +194,21 @@
         neonGlow: false,
         neonIntensity: 45,
         showCrestLogo: true,
+        videoPlayer: {
+          enabled: true,
+          style: '05',
+          width: 85,
+          aspect: '16/9',
+          align: 'center',
+          controls: true,
+          autoplay: false,
+          muted: true,
+          loop: false,
+          url: '',
+          caption: 'Boy’s Toys — Product Showcase',
+          title: { ru: 'Видео о продуктах', en: 'Product Video', az: 'Məhsul videosu' },
+          sub: { ru: 'Добавьте ссылку на YouTube или MP4-ролик в разделе «Видео (50)» в admin.html', en: 'Paste a YouTube or MP4 URL in admin.html', az: 'admin.html bölməsində video link əlavə edin' }
+        },
         colors: {
           paper: '#f3f1eb',
           ink: '#0f0f0f',
@@ -785,6 +801,92 @@
         el.querySelectorAll('[data-p-img]').forEach(inp => inp.addEventListener('change', e => {
           readImageFile(e.target, uri => state.products[inp.dataset.pImg].img = uri);
         }));
+      } else if (tab === 'video') {
+        if (!state.videoPlayer) state.videoPlayer = makeDefaultState().videoPlayer;
+        const vp = state.videoPlayer;
+        const stylesList = [["01", "Minimal Flat", "Чистый плоский стиль"], ["02", "Editorial Black", "Чёрная журнальная рамка"], ["03", "Brutalist Thick", "Толстая бруталистская рамка"], ["04", "Double Frame", "Двойная рамка"], ["05", "Red Accent", "Красный акцент Boy's Toys"], ["06", "Electric Blue", "Электрик-синяя рамка"], ["07", "Acid Lime", "Кислотно-лаймовый неон"], ["08", "Glassmorphism", "Матовое стекло (blur)"], ["09", "Soft Shadow", "Мягкая глубокая тень"], ["10", "Hard Offset", "Смещённая 3D-тень"], ["11", "Polaroid Card", "Полароид с подписью"], ["12", "Film Strip", "Киноплёнка с перфорацией"], ["13", "Cinema Wide", "Тёмный кинозал"], ["14", "Rounded Pill", "Мягкие скруглённые углы"], ["15", "Sharp Mono", "Строгий монохром"], ["16", "Gold Luxury", "Золотая премиум-рамка"], ["17", "Chrome Steel", "Металлический хром"], ["18", "Copper Trim", "Медная окантовка"], ["19", "Neon Cyber", "Киберпанк неон"], ["20", "Neon Red Glow", "Красное неоновое свечение"], ["21", "Neon Blue Glow", "Синее неоновое свечение"], ["22", "Sunset Gradient", "Градиент заката"], ["23", "Ocean Gradient", "Океанский градиент"], ["24", "Purple Haze", "Фиолетовое свечение"], ["25", "Emerald Glass", "Изумрудное стекло"], ["26", "Blueprint Grid", "Чертёжная сетка"], ["27", "Newspaper Press", "Газетная вёрстка"], ["28", "Magazine Cover", "Обложка журнала"], ["29", "VHS Retro", "Ретро VHS кассета"], ["30", "CRT Scanlines", "CRT-монитор с линиями"], ["31", "Terminal Box", "Терминал разработчика"], ["32", "Window OS", "Окно браузера / ОС"], ["33", "Viewfinder", "Видоискатель камеры"], ["34", "Studio Monitor", "Студийный монитор"], ["35", "Ticket Stub", "Билет с пунктиром"], ["36", "Stamp Border", "Штамп-пунктир"], ["37", "Cut Corner", "Срезанные углы"], ["38", "Tape Corners", "Уголки со скотчем"], ["39", "Floating Lift", "Парящая карточка"], ["40", "Matte Stone", "Матовый камень"], ["41", "Carbon Fiber", "Карбоновая фактура"], ["42", "Velvet Dark", "Тёмный бархат"], ["43", "Ivory Frame", "Рамка слоновая кость"], ["44", "Spotlight", "Световой прожектор"], ["45", "Mirror Edge", "Зеркальная кромка"], ["46", "Comic Pop", "Комикс поп-арт"], ["47", "Arcade Glow", "Аркадный автомат"], ["48", "Hologram", "Голографический перелив"], ["49", "Soft Clay", "Мягкий неоморфизм"], ["50", "Deep Ink", "Глубокие чернила"]];
+        el.innerHTML = `
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Плеер на главной странице</span>
+              <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+                <input type="checkbox" id="vpEnabled" ${vp.enabled ? 'checked' : ''} /> Показывать
+              </label>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Ссылка на видео (YouTube или .mp4)</label>
+              <input id="vpUrl" type="text" value="${esc(vp.url || '')}" placeholder="https://youtube.com/watch?v=... или https://.../video.mp4" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Или загрузить короткое видео (.mp4/.webm)</label>
+              <input id="vpFile" type="file" accept="video/mp4,video/webm" class="w-full text-[11px] text-slate-300" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] uppercase text-slate-400 mb-1">Заголовок (${state.lang.toUpperCase()})</label>
+                <input id="vpTitleIn" type="text" value="${esc((vp.title && vp.title[state.lang]) || '')}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase text-slate-400 mb-1">Подпись под видео</label>
+                <input id="vpCapIn" type="text" value="${esc(vp.caption || '')}" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] uppercase text-slate-400 mb-1">Ширина: <b id="vpWidthVal">${vp.width || 85}%</b></label>
+                <input id="vpWidth" type="range" min="35" max="100" step="5" value="${vp.width || 85}" class="w-full" />
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase text-slate-400 mb-1">Формат / Высота</label>
+                <select id="vpAspect" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white">
+                  ${['16/9','9/16','4/3','1/1','21/9'].map(a => `<option value="${a}" ${vp.aspect === a ? 'selected' : ''}>${a.replace('/',':')}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-300">
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="vpControls" ${vp.controls !== false ? 'checked' : ''} /> Контролы</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="vpAuto" ${vp.autoplay ? 'checked' : ''} /> Автозапуск</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="vpMuted" ${vp.muted !== false ? 'checked' : ''} /> Без звука</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" id="vpLoop" ${vp.loop ? 'checked' : ''} /> Повтор</label>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-2 mt-3">
+            <div class="text-xs font-bold text-white">50 стилей оформления плеера (выбран: №${vp.style || '01'})</div>
+            <div class="grid grid-cols-2 gap-1.5 max-h-72 overflow-y-auto pr-1">
+              ${stylesList.map(([num, name, desc]) => `
+                <button type="button" data-vp-style="${num}" class="text-left px-2.5 py-2 rounded-lg border text-[11px] transition ${vp.style === num ? 'bg-blue-600 border-blue-400 text-white font-bold' : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'}">
+                  <div><b>#${num}</b> ${name}</div>
+                  <div class="text-[9.5px] opacity-75 truncate">${desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        el.querySelector('#vpEnabled').addEventListener('change', e => { vp.enabled = e.target.checked; saveLocal(); updatePreview(); });
+        el.querySelector('#vpUrl').addEventListener('input', e => { vp.url = e.target.value; saveLocal(); updatePreview(); });
+        el.querySelector('#vpTitleIn').addEventListener('input', e => { if (!vp.title) vp.title = {ru:'',en:'',az:''}; vp.title[state.lang] = e.target.value; saveLocal(); updatePreview(); });
+        el.querySelector('#vpCapIn').addEventListener('input', e => { vp.caption = e.target.value; saveLocal(); updatePreview(); });
+        el.querySelector('#vpWidth').addEventListener('input', e => { vp.width = Number(e.target.value); el.querySelector('#vpWidthVal').textContent = e.target.value + '%'; saveLocal(); updatePreview(); });
+        el.querySelector('#vpAspect').addEventListener('change', e => { vp.aspect = e.target.value; saveLocal(); updatePreview(); });
+        el.querySelector('#vpControls').addEventListener('change', e => { vp.controls = e.target.checked; saveLocal(); updatePreview(); });
+        el.querySelector('#vpAuto').addEventListener('change', e => { vp.autoplay = e.target.checked; saveLocal(); updatePreview(); });
+        el.querySelector('#vpMuted').addEventListener('change', e => { vp.muted = e.target.checked; saveLocal(); updatePreview(); });
+        el.querySelector('#vpLoop').addEventListener('change', e => { vp.loop = e.target.checked; saveLocal(); updatePreview(); });
+        el.querySelector('#vpFile').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          if (f.size > 4 * 1024 * 1024) { showToast('Для браузера лучше видео до 4 МБ (или YouTube-ссылка)'); return; }
+          const r = new FileReader();
+          r.onload = ev => { vp.url = ev.target.result; saveLocal(); updatePreview(); showToast('Видео загружено!'); };
+          r.readAsDataURL(f);
+        });
+        el.querySelectorAll('[data-vp-style]').forEach(btn => btn.addEventListener('click', () => {
+          vp.style = btn.dataset.vpStyle;
+          saveLocal();
+          renderPanel();
+          updatePreview();
+        }));
+
       } else if (tab === 'colors') {
         el.innerHTML = `
           <div>
