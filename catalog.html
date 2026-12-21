@@ -251,7 +251,7 @@
     <div class="max-w-7xl mx-auto">
       <div class="font-mono text-[10px] uppercase tracking-widest opacity-60">BOY’S / TOYS — FULL LINEUP</div>
       <div class="flex flex-wrap items-end justify-between gap-4 mt-2">
-        <h1 id="catPageTitle" class="font-display text-5xl md:text-7xl uppercase">Каталог</h1>
+        <div><h1 id="catPageTitle" class="font-display text-5xl md:text-7xl uppercase">Каталог</h1><p id="catPageSub" class="text-sm opacity-75 mt-1"></p></div>
         <input id="catSearch" type="search" placeholder="Поиск товара..." class="px-4 py-2.5 border bg-white text-sm font-mono outline-none min-w-[240px]" style="border-color:var(--ink);" />
       </div>
       <div id="catFilters" class="flex flex-wrap gap-2 mt-6"></div>
@@ -348,7 +348,7 @@ const SEED_PRODUCTS = [
       p27_1: 'images/p27_1.jpg'
     };
 
-    const CATEGORIES = [
+    let CATEGORIES = [
       'Saç düzümü',
       'Saç baxımı',
       'Saqqal baxımı',
@@ -369,6 +369,17 @@ const SEED_PRODUCTS = [
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.videoPlayer && parsed.videoPlayer.style) videoStyle = parsed.videoPlayer.style;
+        if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
+          CATEGORIES = parsed.categories;
+        }
+        if (parsed && parsed.catalogPage && typeof parsed.catalogPage === 'object') {
+          if (parsed.catalogPage.bg) document.documentElement.style.setProperty('--paper', parsed.catalogPage.bg);
+          if (parsed.catalogPage.text) document.documentElement.style.setProperty('--ink', parsed.catalogPage.text);
+          const _ct = document.getElementById('catPageTitle');
+          if (_ct && parsed.catalogPage.title) _ct.textContent = parsed.catalogPage.title;
+          const _cs = document.getElementById('catPageSub');
+          if (_cs && parsed.catalogPage.subtitle) _cs.textContent = parsed.catalogPage.subtitle;
+        }
         if (parsed && parsed.colors) {
           Object.entries(parsed.colors).forEach(([k, v]) => document.documentElement.style.setProperty('--' + k, v));
         }

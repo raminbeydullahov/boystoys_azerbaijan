@@ -193,6 +193,10 @@
       });
 
       // Page hero
+      
+      // Per-page background & text color override
+      if (data.bg && String(data.bg).trim()) document.documentElement.style.setProperty('--paper', data.bg.trim());
+      if (data.text && String(data.text).trim()) document.documentElement.style.setProperty('--ink', data.text.trim());
       document.getElementById('pageKicker').textContent = tr(data.kicker);
       document.getElementById('pageTitle').textContent = tr(data.title);
       document.getElementById('pageSubtitle').textContent = tr(data.subtitle);

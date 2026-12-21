@@ -299,6 +299,20 @@
 
     function renderSite() {
       document.documentElement.lang = lang;
+      // Apply saved colors from admin.html
+      if (DATA.colors && typeof DATA.colors === 'object') {
+        const _r = document.documentElement.style;
+        const _c = DATA.colors;
+        if (_c.paper) _r.setProperty('--paper', _c.paper);
+        if (_c.ink) _r.setProperty('--ink', _c.ink);
+        if (_c.red) _r.setProperty('--red', _c.red);
+        if (_c.blue) _r.setProperty('--blue', _c.blue);
+        if (_c.acid) _r.setProperty('--acid', _c.acid);
+        if (_c.line) _r.setProperty('--line', _c.line);
+        if (_c.darkBand) _r.setProperty('--dark-band', _c.darkBand);
+        if (_c.footerBg) _r.setProperty('--footer-bg', _c.footerBg);
+      }
+
       const slash = DATA.brand.name.includes('/') ? DATA.brand.name.replace('/', '<span style="color:var(--red);">/</span>') : DATA.brand.name;
       document.getElementById('hdrBrand').innerHTML = slash;
       document.getElementById('hdrTag').textContent = t(DATA.brand.tagline);
@@ -341,28 +355,32 @@
 
       const pGrid = document.getElementById('prodGrid');
       const bsHeading = document.getElementById('bestsellersHeading');
-      if (bsHeading) bsHeading.textContent = lang === 'az' ? 'Bestsellerlər' : (lang === 'en' ? 'Bestsellers' : 'Бестселлеры');
+      if (bsHeading) bsHeading.textContent = (DATA.bestsellersHeading && t(DATA.bestsellersHeading)) || (lang === 'az' ? 'Bestsellerlər' : (lang === 'en' ? 'Bestsellers' : 'Бестселлеры'));
       const allBtn = document.getElementById('allCatalogBtn');
-      if (allBtn) allBtn.textContent = lang === 'az' ? 'Bütün kataloq →' : (lang === 'en' ? 'Full Catalog →' : 'Весь каталог →');
-      pGrid.innerHTML = DATA.products.slice(0, 4).map((p, idx) => `
-        <article data-idx="${idx}" class="p-card cursor-pointer p-5 flex flex-col justify-between min-h-[340px] rule-r rule-b" style="background:${p.bg}; color:${p.text};">
+      if (allBtn) allBtn.textContent = (DATA.allCatalogBtn && t(DATA.allCatalogBtn)) || (lang === 'az' ? 'Bütün kataloq →' : (lang === 'en' ? 'Full Catalog →' : 'Весь каталог →'));
+      const _allProds = Array.isArray(DATA.products) ? DATA.products : [];
+      const _bsExplicit = _allProds.filter(p => p && p.isBestseller === true);
+      const _bsList = (_bsExplicit.length ? _bsExplicit : _allProds.filter(p => !p.createdAt).slice(0, 4)).slice(0, 4);
+      window.__btShownBestsellers = _bsList;
+      pGrid.innerHTML = _bsList.map((p, idx) => `
+        <article data-idx="${idx}" class="p-card cursor-pointer p-5 flex flex-col justify-between min-h-[340px] rule-r rule-b" style="background:${p.bg || 'var(--paper)'}; color:${p.text || 'var(--ink)'};">
           <div>
             <div class="font-mono text-[11px] opacity-75">0${idx+1}</div>
-            <h3 class="font-display text-4xl mt-0.5">${t(p.name)}</h3>
+            <h3 class="font-display text-4xl mt-0.5">${t(p.name || p.title)}</h3>
             <p class="font-mono text-[9.5px] uppercase opacity-80 mt-2 whitespace-pre-line">${t(p.sub)}</p>
           </div>
           <div class="my-5 flex items-center justify-center h-48">
-            <img src="${p.img}" alt="${t(p.name)}" class="max-h-full max-w-full object-contain rounded" />
+            <img src="${p.img}" alt="${t(p.name || p.title)}" class="max-h-full max-w-full object-contain rounded" />
           </div>
           <div class="flex items-center justify-between text-xs font-mono font-bold">
-            <span>${t(p.name)}</span>
+            <span>${t(p.name || p.title)}</span>
             <span>→</span>
           </div>
         </article>
       `).join('');
       pGrid.querySelectorAll('.p-card').forEach(el => {
         el.addEventListener('click', () => {
-          openBtProductPage(Number(el.dataset.idx));
+          const _p = (window.__btShownBestsellers || [])[Number(el.dataset.idx)]; const _realIdx = _p ? DATA.products.indexOf(_p) : Number(el.dataset.idx); openBtProductPage(_realIdx >= 0 ? _realIdx : 0);
         });
       });
 

@@ -3,341 +3,550 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOY’S/TOYS — Защищённая админ-панель</title>
+  <title>BOY’S/TOYS — Полная Админ-панель</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #131722;
-      --card: #191f2e;
-      --line: #273046;
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --accent: #ef331d;
-      --blue: #2563eb;
-      --ok: #10b981;
+      --bg: #0b0e14;
+      --card: #131823;
+      --card2: #18202e;
+      --line: #273144;
+      --text: #f3f5f8;
+      --muted: #9aa5b5;
+      --accent: #e6f729;
+      --accent-ink: #0a0a0a;
+      --red: #ff4d4f;
+      --blue: #2f80ed;
+      --green: #22c55e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    button, input, select, textarea { font-family: inherit; color: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-
-    /* Lock screen */
-    .lock-wrap {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b0d12 58%);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-    .lock-card {
-      width: min(400px, 100%); background: var(--panel); border: 1px solid var(--line);
-      border-radius: 18px; padding: 32px; box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+    a { color: inherit; }
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 20% 20%, rgba(230,247,41,0.08), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(11,93,242,0.12), transparent 42%), var(--bg);
     }
-    .brand-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; margin-bottom: 18px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line);
-      background: #0d111a; color: var(--text); font-size: 14px; outline: none;
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
+    .brand { font-weight: 900; font-size: 22px; letter-spacing: 0.04em; margin: 0 0 6px; }
+    .brand span { color: var(--red); }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], textarea, select {
+      width: 100%;
+      background: #0d111a;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    input[type="color"] {
+      width: 52px; height: 40px; border: 1px solid var(--line);
+      border-radius: 8px; background: #0d111a; padding: 2px; cursor: pointer; flex-shrink: 0;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .field { margin-bottom: 14px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--card); color: var(--text); font-size: 13px; font-weight: 600;
-      transition: background 0.2s ease, opacity 0.2s ease;
+      background: var(--card2); color: var(--text); font-weight: 700; font-size: 13px;
+      cursor: pointer; text-decoration: none; transition: .15s;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .btn.danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
-    .btn.ok { background: var(--ok); border-color: var(--ok); color: #042f2e; }
-    .err { color: #fca5a5; font-size: 12px; min-height: 18px; margin-top: 8px; }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn.danger { background: rgba(255,77,79,0.14); color: #ff8e8f; border-color: rgba(255,77,79,0.35); }
+    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn.full { width: 100%; padding: 12px; font-size: 14px; }
+    .err { color: #ff8e8f; font-size: 13px; margin-top: 10px; min-height: 18px; }
 
-    /* Dashboard */
-    .app { display: none; min-height: 100vh; }
+    /* Admin App Layout */
+    #app { display: none; min-height: 100vh; }
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(11,13,18,0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line); padding: 14px 22px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 24px; background: rgba(11,14,20,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .shell { max-width: 1180px; margin: 0 auto; padding: 22px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .container { max-width: 1340px; margin: 0 auto; padding: 20px 24px 70px; }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+      border-bottom: 1px solid var(--line); padding-bottom: 12px;
+    }
     .tab {
-      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--card); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .tab.active { background: #fff; color: #0b0d12; border-color: #fff; }
+    .tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
     .pane { display: none; }
     .pane.active { display: block; }
-    .box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
-    .box h2 { font-size: 17px; margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .full { grid-column: 1 / -1; }
+    .box {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    .box h2 { margin: 0 0 14px; font-size: 17px; }
+    .box h3 { margin: 16px 0 10px; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } .container { padding: 14px; } }
+
     .prod-row {
-      display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center;
-      padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); margin-bottom: 10px;
+      display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: #0d111a; margin-bottom: 10px;
     }
-    .prod-row img { width: 56px; height: 68px; object-fit: cover; border-radius: 8px; background: #fff; }
-    .style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+    .prod-row img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; background: #1e2636; }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: var(--card2); color: var(--muted); border: 1px solid var(--line); margin-right: 4px;
+    }
+    .badge.star { background: rgba(230,247,41,0.16); color: var(--accent); border-color: rgba(230,247,41,0.45); font-weight: 700; }
+    .badge.vid { background: rgba(47,128,237,0.16); color: #7bb4ff; border-color: rgba(47,128,237,0.4); }
+
+    /* Color Swatches */
+    .color-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 12px; background: #0d111a; cursor: pointer;
+    }
+    .color-row.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(230,247,41,0.22); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+    .swatch {
+      height: 36px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.18);
+      cursor: pointer; position: relative; transition: transform .12s;
+    }
+    .swatch:hover { transform: scale(1.1); border-color: #fff; }
+    .theme-btn {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: #0d111a; color: var(--text); cursor: pointer; text-align: left; font-weight: 700; font-size: 13px;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-dots { display: flex; gap: 5px; margin-top: 8px; }
+    .theme-dots span { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+
+    /* Video Style Chips */
+    .style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
     .style-chip {
-      text-align: left; padding: 10px; border-radius: 10px; border: 1px solid var(--line);
-      background: #0d111a; font-size: 12px; color: var(--muted);
+      padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+      background: #0d111a; color: var(--text); font-size: 12px; cursor: pointer; text-align: left;
     }
-    .style-chip.active { border-color: var(--blue); background: rgba(37,99,235,0.2); color: #fff; }
+    .style-chip.active { border-color: var(--accent); background: rgba(230,247,41,0.12); color: var(--accent); font-weight: 700; }
+
+    /* Photo preview */
+    .img-prev {
+      width: 100%; max-height: 150px; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--line); background: #0d111a; margin-top: 8px; display: block;
+    }
     .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: #fff; color: #0b0d12; padding: 11px 20px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; display: none; z-index: 100; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      position: fixed; right: 20px; bottom: 20px; z-index: 99;
+      background: var(--green); color: #05160a; font-weight: 800; font-size: 13px;
+      padding: 12px 18px; border-radius: 12px; display: none;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     }
-    .toast.show { display: block; }
-    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .prod-row { grid-template-columns: 44px 1fr; } .prod-actions { grid-column: 1 / -1; display: flex; gap: 8px; } }
+    .check-line {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+      border: 1px solid var(--line); border-radius: 10px; background: #0d111a; cursor: pointer;
+    }
   </style>
 </head>
 <body>
-
-  <!-- LOGIN SCREEN -->
-  <div class="lock-wrap" id="lockScreen">
-    <form class="lock-card" id="loginForm">
-      <div class="brand-mark"><span class="brand-dot"></span>BOY’S/TOYS <span style="color:var(--muted);font-weight:500;font-size:13px;">ADMIN</span></div>
-      <h1 style="font-size:22px;margin-bottom:6px;">Вход в панель управления</h1>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:22px;">Доступ защищён логином и паролем. Покупатели не видят эту страницу на сайте.</p>
+  <!-- LOGIN GATE -->
+  <div class="login-wrap" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="brand">BOY’S<span>/</span>TOYS</div>
+      <p class="sub">Защищённая полная панель управления сайтом</p>
       <div class="field">
         <label>Логин</label>
-        <input id="loginUser" type="text" autocomplete="username" placeholder="admin" required />
+        <input type="text" id="loginUser" autocomplete="username" placeholder="admin" required />
       </div>
       <div class="field">
         <label>Пароль</label>
-        <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="Введите пароль" required />
       </div>
-      <button type="submit" class="btn primary" style="width:100%;padding:12px;">Войти в админ-панель</button>
+      <button type="submit" class="btn primary full">Войти в админ-панель</button>
       <div class="err" id="loginErr"></div>
+      <p style="font-size:11px;color:var(--muted);margin:14px 0 0;">
+        По умолчанию: логин <b>admin</b>, пароль <b>boystoys2026</b> (можно сменить внутри).
+      </p>
     </form>
   </div>
 
-  <!-- ADMIN APP -->
-  <div class="app" id="adminApp">
+  <!-- MAIN ADMIN APP -->
+  <div id="app">
     <header class="topbar">
-      <div class="brand-mark" style="margin:0;"><span class="brand-dot"></span>BOY’S/TOYS <span style="color:var(--muted);font-size:12px;font-weight:500;">CMS</span></div>
-      <div class="top-actions">
-        <a href="index.html" target="_blank" class="btn">Открыть сайт ↗</a>
-        <a href="catalog.html" target="_blank" class="btn">Открыть каталог ↗</a>
-        <button type="button" class="btn ok" id="saveAllBtn">Сохранить всё</button>
-        <button type="button" class="btn" id="exportBtn">Экспорт JSON</button>
-        <button type="button" class="btn" id="importBtn">Импорт JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none;" />
-        <button type="button" class="btn danger" id="logoutBtn">Выйти</button>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="brand" style="margin:0;">BOY’S<span>/</span>TOYS <span style="color:var(--muted);font-size:12px;font-weight:600;">FULL CMS</span></div>
+        <a href="index.html" target="_blank" class="btn sm">Главная ↗</a>
+        <a href="catalog.html" target="_blank" class="btn sm">Каталог ↗</a>
+        <a href="brand.html" target="_blank" class="btn sm">О бренде ↗</a>
+        <a href="ritual.html" target="_blank" class="btn sm">Ритуал ↗</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn sm" id="exportBtnTop">Экспорт JSON</button>
+        <button type="button" class="btn sm danger" id="logoutBtn">Выйти</button>
       </div>
     </header>
 
-    <main class="shell">
+    <main class="container">
       <div class="tabs">
         <button type="button" class="tab active" data-tab="products">1. Товары (60 анимаций + Видео)</button>
-        <button type="button" class="tab" data-tab="video">2. Видео на главной (50 стилей)</button>
-        <button type="button" class="tab" data-tab="pages">3. О бренде &amp; Ритуал</button>
-        <button type="button" class="tab" data-tab="texts">4. Тексты &amp; Контакты</button>
-        <button type="button" class="tab" data-tab="colors">5. Цвета сайта</button>
-        <button type="button" class="tab" data-tab="security">6. Защита &amp; Пароль</button>
+        <button type="button" class="tab" data-tab="catalog">2. Каталог &amp; Категории</button>
+        <button type="button" class="tab" data-tab="home">3. Главная: Тексты &amp; Фото</button>
+        <button type="button" class="tab" data-tab="colors">4. Цвета &amp; Неон</button>
+        <button type="button" class="tab" data-tab="pages">5. О бренде &amp; Ритуал</button>
+        <button type="button" class="tab" data-tab="video">6. Видео на главной (50 стилей)</button>
+        <button type="button" class="tab" data-tab="security">7. Защита &amp; Пароль</button>
       </div>
 
       <!-- TAB 1: PRODUCTS -->
       <section class="pane active" id="pane-products">
         <div class="box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <h2 style="margin:0;">Товары каталога (<span id="prodCount">0</span>)</h2>
+            <div>
+              <h2 style="margin:0;">Товары каталога (<span id="prodCount">0</span>)</h2>
+              <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Новые товары попадают <b>только в каталог</b>. На главную в «Бестселлеры» попадают только отмеченные галочкой (макс. 4).</p>
+            </div>
             <button type="button" class="btn primary" id="newProdBtn">+ Добавить товар</button>
           </div>
 
-          <form id="prodForm" style="display:none;background:#0d111a;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px;">
+          <form id="prodForm" style="display:none;background:#0d111a;border:1px solid var(--accent);border-radius:14px;padding:18px;margin-bottom:18px;">
             <input type="hidden" id="pfId" />
-            <div class="grid-2">
-              <div class="field"><label>Название товара</label><input id="pfTitle" required /></div>
-              <div class="field">
-                <label>Категория</label>
-                <select id="pfCat">
-                  <option>Saç düzümü</option>
-                  <option>Saç baxımı</option>
-                  <option>Saqqal baxımı</option>
-                  <option>Təraşdan əvvəl və sonra</option>
-                  <option>Bədən baxımı</option>
-                  <option>Hədiyyə dəsti</option>
-                </select>
-              </div>
+            <div class="grid2">
+              <div class="field"><label>Название товара</label><input id="pfTitle" type="text" required /></div>
+              <div class="field"><label>Категория</label><select id="pfCat"></select></div>
               <div class="field"><label>Цена (₼, пусто = по запросу)</label><input id="pfPrice" type="text" placeholder="38 ₼" /></div>
-              <div class="field"><label>Объём / вес</label><input id="pfVol" placeholder="100 мл" /></div>
-              <div class="field"><label>Аромат</label><input id="pfAroma" /></div>
-              <div class="field"><label>Анимация в каталоге (60 эффектов)</label><select id="pfAnim"></select></div>
-              <div class="field full"><label>Видео товара (ссылка YouTube или .mp4)</label><input id="pfVideo" placeholder="https://youtube.com/watch?v=... или https://.../video.mp4" /></div>
-              <div class="field full"><label>Описание товара</label><textarea id="pfDesc" rows="3"></textarea></div>
-              <div class="field full">
-                <label>Фото товара (загрузить своё)</label>
-                <input id="pfImgFile" type="file" accept="image/*" />
+              <div class="field"><label>Объём</label><input id="pfVol" type="text" placeholder="100 мл / 100 g" /></div>
+              <div class="field"><label>Аромат</label><input id="pfAroma" type="text" /></div>
+              <div class="field"><label>Анимация карточки (60 вариантов)</label><select id="pfAnim"></select></div>
+            </div>
+            <div class="field">
+              <label class="check-line">
+                <input type="checkbox" id="pfBestseller" />
+                <span><b>★ Показывать в «Бестселлерах» на главной странице</b> (рекомендуется не больше 4 товаров)</span>
+              </label>
+            </div>
+            <div class="field">
+              <label>Описание товара</label>
+              <textarea id="pfDesc" rows="3"></textarea>
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label>Фото товара (ссылка или загрузка)</label>
+                <input id="pfImg" type="text" placeholder="images/p23_1.jpg или https://..." />
+                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                  <input id="pfImgFile" type="file" accept="image/*" style="flex:1;padding:6px;" />
+                  <button type="button" class="btn sm danger" id="pfImgClear">Удалить фото</button>
+                </div>
+                <img id="pfImgPrev" class="img-prev" style="display:none;" alt="" />
+              </div>
+              <div class="field">
+                <label>Видео для страницы товара (YouTube или .mp4)</label>
+                <input id="pfVideo" type="text" placeholder="https://youtube.com/watch?v=... или https://...mp4" />
               </div>
             </div>
-            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
-              <button type="button" class="btn" id="pfCancel">Отмена</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
               <button type="submit" class="btn primary">Сохранить товар</button>
+              <button type="button" class="btn" id="pfCancel">Отмена</button>
             </div>
           </form>
 
+          <div class="field" style="max-width:380px;">
+            <input type="text" id="prodSearch" placeholder="Поиск товара по названию или категории..." />
+          </div>
           <div id="prodList"></div>
         </div>
       </section>
 
-      <!-- TAB 2: VIDEO PLAYER (50 STYLES) -->
-      <section class="pane" id="pane-video">
+      <!-- TAB 2: CATALOG & CATEGORIES -->
+      <section class="pane" id="pane-catalog">
         <div class="box">
-          <h2>Видеоплеер на главной странице</h2>
-          <div class="grid-2">
-            <div class="field"><label>Показывать на главной</label>
-              <select id="vpEnabled"><option value="1">Да — показывать</option><option value="0">Нет — скрыть</option></select>
+          <h2>Настройки страницы «Каталог» (catalog.html)</h2>
+          <div class="grid2">
+            <div class="field"><label>Заголовок каталога</label><input id="catPageTitle" type="text" placeholder="Весь каталог" /></div>
+            <div class="field"><label>Подзаголовок</label><input id="catPageSub" type="text" placeholder="Выберите категорию и откройте карточку товара" /></div>
+            <div class="field">
+              <label>Фон страницы каталога (пусто = общий)</label>
+              <div style="display:flex;gap:8px;"><input type="color" id="catPageBgPick" value="#f3f1eb" /><input type="text" id="catPageBg" placeholder="#f3f1eb" /></div>
             </div>
-            <div class="field"><label>Формат / пропорции</label>
-              <select id="vpAspect"><option value="16/9">16:9 (широкий)</option><option value="9/16">9:16 (вертикальный Reels)</option><option value="4/3">4:3</option><option value="1/1">1:1 (квадрат)</option><option value="21/9">21:9 (кино)</option></select>
-            </div>
-            <div class="field full"><label>Ссылка на видео (YouTube или .mp4)</label><input id="vpUrl" placeholder="https://youtube.com/watch?v=..." /></div>
-            <div class="field"><label>Заголовок блока</label><input id="vpTitle" /></div>
-            <div class="field"><label>Подпись под видео</label><input id="vpCaption" /></div>
-            <div class="field"><label>Ширина плеера: <b id="vpWidthVal">85%</b></label><input id="vpWidth" type="range" min="35" max="100" step="5" value="85" /></div>
-            <div class="field"><label>Опции воспроизведения</label>
-              <div style="display:flex;gap:14px;flex-wrap:wrap;padding-top:8px;font-size:13px;">
-                <label><input type="checkbox" id="vpControls" checked /> Контролы</label>
-                <label><input type="checkbox" id="vpAutoplay" /> Автозапуск</label>
-                <label><input type="checkbox" id="vpMuted" checked /> Без звука</label>
-                <label><input type="checkbox" id="vpLoop" /> Повтор</label>
-              </div>
+            <div class="field">
+              <label>Цвет текста каталога (пусто = общий)</label>
+              <div style="display:flex;gap:8px;"><input type="color" id="catPageTextPick" value="#0f0f0f" /><input type="text" id="catPageText" placeholder="#0f0f0f" /></div>
             </div>
           </div>
+          <button type="button" class="btn primary" id="saveCatPageBtn">Сохранить оформление каталога</button>
         </div>
+
         <div class="box">
-          <h2>50 стилей оформления плеера (выбран: №<span id="vpStyleNum">05</span>)</h2>
-          <div class="style-grid" id="vpStyleGrid"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;">Категории / пункты каталога (<span id="catCount">0</span>)</h2>
+            <button type="button" class="btn primary" id="addCatBtn">+ Добавить категорию</button>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 12px;">Переименование категории автоматически обновит её у всех привязанных товаров.</p>
+          <div id="catList"></div>
+          <button type="button" class="btn primary" id="saveCatsBtn" style="margin-top:10px;">Сохранить категории</button>
         </div>
       </section>
 
-      <!-- TAB 3: TEXTS & CONTACTS -->
-      
-      <!-- TAB 3: BRAND & RITUAL PAGES -->
+      <!-- TAB 3: HOME TEXTS & PHOTOS -->
+      <section class="pane" id="pane-home">
+        <div class="box">
+          <h2>Тексты главной страницы (index.html)</h2>
+          <h3>Шапка и бренд</h3>
+          <div class="grid3">
+            <div class="field"><label>Название бренда</label><input id="hmBrand" type="text" placeholder="BOY’S/TOYS" /></div>
+            <div class="field"><label>Подпись в шапке</label><input id="hmTag" type="text" /></div>
+            <div class="field"><label>Кнопка в шапке</label><input id="hmCtaTop" type="text" /></div>
+          </div>
+
+          <h3>Первый экран (Hero)</h3>
+          <div class="grid3">
+            <div class="field"><label>Большое слово 1</label><input id="hmW1" type="text" /></div>
+            <div class="field"><label>Большое слово 2</label><input id="hmW2" type="text" /></div>
+            <div class="field"><label>Большое слово 3</label><input id="hmW3" type="text" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Описание на первом экране</label><textarea id="hmDesc" rows="2"></textarea></div>
+            <div class="field"><label>Подпись / мета</label><input id="hmMeta" type="text" /></div>
+            <div class="field"><label>Кнопка на первом экране</label><input id="hmCta" type="text" /></div>
+            <div class="field"><label>Координаты / город</label><input id="hmCoords" type="text" /></div>
+          </div>
+
+          <h3>Блок «О бренде» (превью на главной)</h3>
+          <div class="grid2">
+            <div class="field"><label>Заголовок манифеста</label><textarea id="hmMTitle" rows="2"></textarea></div>
+            <div class="field"><label>Описание манифеста</label><textarea id="hmMDesc" rows="2"></textarea></div>
+          </div>
+
+          <h3>Блок «Бестселлеры» на главной</h3>
+          <div class="grid2">
+            <div class="field"><label>Заголовок блока</label><input id="hmBsHeading" type="text" placeholder="Бестселлеры" /></div>
+            <div class="field"><label>Текст кнопки перехода в каталог</label><input id="hmAllCatBtn" type="text" placeholder="Весь каталог →" /></div>
+          </div>
+
+          <h3>Тёмная полоса «Ритуал»</h3>
+          <div class="grid4">
+            <div class="field"><label>Слово 1</label><input id="hmBw1" type="text" /></div>
+            <div class="field"><label>Слово 2</label><input id="hmBw2" type="text" /></div>
+            <div class="field"><label>Слово 3 (неон)</label><input id="hmBw3" type="text" /></div>
+            <div class="field"><label>Подпись справа</label><input id="hmBNote" type="text" /></div>
+          </div>
+
+          <h3>Подвал и контакты</h3>
+          <div class="grid2">
+            <div class="field"><label>Строка 1 в подвале</label><input id="hmFl1" type="text" /></div>
+            <div class="field"><label>Строка 2 в подвале</label><input id="hmFl2" type="text" /></div>
+            <div class="field"><label>Телефон / WhatsApp</label><input id="ctPhone" type="text" /></div>
+            <div class="field"><label>Email</label><input id="ctEmail" type="text" /></div>
+            <div class="field"><label>Адрес / Город</label><input id="ctAddr" type="text" /></div>
+            <div class="field"><label>Соцсети</label><input id="ctSocials" type="text" /></div>
+          </div>
+
+          <button type="button" class="btn primary" id="saveHomeBtn">Сохранить все тексты и контакты</button>
+        </div>
+
+        <div class="box">
+          <h2>Фотографии главной страницы</h2>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Можно вставить ссылку, загрузить фото с телефона/ПК или удалить.</p>
+          <div class="grid3">
+            <div class="field">
+              <label>Главное фото (Hero)</label>
+              <input id="imgHero" type="text" placeholder="images/ed_hair.jpg" />
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <input id="imgHeroFile" type="file" accept="image/*" style="flex:1;padding:5px;" />
+                <button type="button" class="btn sm danger" data-clear-img="imgHero">✕</button>
+              </div>
+              <img id="imgHeroPrev" class="img-prev" style="display:none;" alt="" />
+            </div>
+            <div class="field">
+              <label>Маленькое фото (Figure 02)</label>
+              <input id="imgFig" type="text" placeholder="images/ed_brand.jpg" />
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <input id="imgFigFile" type="file" accept="image/*" style="flex:1;padding:5px;" />
+                <button type="button" class="btn sm danger" data-clear-img="imgFig">✕</button>
+              </div>
+              <img id="imgFigPrev" class="img-prev" style="display:none;" alt="" />
+            </div>
+            <div class="field">
+              <label>Фото в подвале (Portrait)</label>
+              <input id="imgPortrait" type="text" placeholder="images/ed_beard.jpg" />
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <input id="imgPortraitFile" type="file" accept="image/*" style="flex:1;padding:5px;" />
+                <button type="button" class="btn sm danger" data-clear-img="imgPortrait">✕</button>
+              </div>
+              <img id="imgPortraitPrev" class="img-prev" style="display:none;" alt="" />
+            </div>
+          </div>
+          <label class="check-line" style="max-width:340px;margin-bottom:14px;">
+            <input type="checkbox" id="showCrestLogo" />
+            <span>Показывать герб / логотип на главной</span>
+          </label>
+          <button type="button" class="btn primary" id="saveHomePhotosBtn">Сохранить фотографии</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: COLORS & NEON -->
+      <section class="pane" id="pane-colors">
+        <div class="box">
+          <h2>Готовые темы (1 клик)</h2>
+          <div class="grid4" id="themePresets"></div>
+        </div>
+
+        <div class="box">
+          <h2>Цвета сайта — выберите блок, затем любой цвет из палитры ниже</h2>
+          <div class="grid4" id="colorSlots"></div>
+
+          <h3>Неоновые цвета (Neon / Cyber)</h3>
+          <div class="swatch-grid" id="neonSwatches"></div>
+
+          <h3>Мировые цвета (Классика, Люкс, Пастель, Тёмные)</h3>
+          <div class="swatch-grid" id="worldSwatches"></div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <button type="button" class="btn primary" id="saveColorsBtn">Сохранить цвета сайта</button>
+            <button type="button" class="btn" id="resetColorsBtn">Сбросить на светлую тему</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BRAND & RITUAL PAGES -->
       <section class="pane" id="pane-pages">
         <div class="box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
             <h2 style="margin:0;">Страница «О бренде» (brand.html)</h2>
-            <a href="brand.html" target="_blank" class="btn">Открыть brand.html ↗</a>
+            <a href="brand.html" target="_blank" class="btn sm">Открыть brand.html ↗</a>
+          </div>
+          <div class="grid4">
+            <div class="field"><label>Кнопка в меню</label><input id="bpNav" type="text" /></div>
+            <div class="field"><label>Подпись сверху</label><input id="bpKicker" type="text" /></div>
+            <div class="field"><label>Фон страницы</label><div style="display:flex;gap:6px;"><input type="color" id="bpBgPick" value="#f3f1eb" /><input id="bpBg" type="text" placeholder="#f3f1eb" /></div></div>
+            <div class="field"><label>Цвет текста</label><div style="display:flex;gap:6px;"><input type="color" id="bpTextPick" value="#0f0f0f" /><input id="bpText" type="text" placeholder="#0f0f0f" /></div></div>
           </div>
           <div class="grid2">
-            <div>
-              <label>Название кнопки в меню</label>
-              <input id="bpNav" type="text" placeholder="О бренде" />
-            </div>
-            <div>
-              <label>Подзаголовок сверху (kicker)</label>
-              <input id="bpKicker" type="text" placeholder="BOY’S/TOYS · 002" />
-            </div>
+            <div class="field"><label>Главный заголовок</label><textarea id="bpTitle" rows="2"></textarea></div>
+            <div class="field"><label>Описание под заголовком</label><textarea id="bpSubtitle" rows="2"></textarea></div>
           </div>
-          <div class="grid2" style="margin-top:10px;">
-            <div>
-              <label>Главный заголовок страницы</label>
-              <textarea id="bpTitle" rows="2"></textarea>
-            </div>
-            <div>
-              <label>Описание под заголовком</label>
-              <textarea id="bpSubtitle" rows="2"></textarea>
+          <div class="field">
+            <label>Главное фото</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="bpHeroImg" type="text" style="flex:1;" />
+              <input id="bpHeroFile" type="file" accept="image/*" style="width:220px;padding:6px;" />
+              <button type="button" class="btn sm danger" id="bpHeroClear">Удалить фото</button>
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <label>Главное фото (путь или ссылка)</label>
-            <input id="bpHeroImg" type="text" placeholder="images/ed_brand.jpg" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+            <h3 style="margin:0;">Блоки и описания (<span id="bpCount">0</span>)</h3>
+            <button type="button" class="btn sm" id="bpAddItem">+ Добавить блок</button>
           </div>
-          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h3 style="margin:0;font-size:14px;">Блоки и описания (<span id="bpCount">0</span>)</h3>
-            <button type="button" class="btn" id="bpAddItem">+ Добавить блок</button>
-          </div>
-          <div id="bpItemsList" style="margin-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
-          <div style="margin-top:14px;">
-            <button type="button" class="btn primary" id="bpSaveBtn">Сохранить страницу «О бренде»</button>
-          </div>
+          <div id="bpItemsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button type="button" class="btn primary" id="bpSaveBtn" style="margin-top:14px;">Сохранить страницу «О бренде»</button>
         </div>
 
-        <div class="box" style="margin-top:16px;">
+        <div class="box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
             <h2 style="margin:0;">Страница «Ритуал» (ritual.html)</h2>
-            <a href="ritual.html" target="_blank" class="btn">Открыть ritual.html ↗</a>
+            <a href="ritual.html" target="_blank" class="btn sm">Открыть ritual.html ↗</a>
+          </div>
+          <div class="grid4">
+            <div class="field"><label>Кнопка в меню</label><input id="rpNav" type="text" /></div>
+            <div class="field"><label>Подпись сверху</label><input id="rpKicker" type="text" /></div>
+            <div class="field"><label>Фон страницы</label><div style="display:flex;gap:6px;"><input type="color" id="rpBgPick" value="#f3f1eb" /><input id="rpBg" type="text" placeholder="#f3f1eb" /></div></div>
+            <div class="field"><label>Цвет текста</label><div style="display:flex;gap:6px;"><input type="color" id="rpTextPick" value="#0f0f0f" /><input id="rpText" type="text" placeholder="#0f0f0f" /></div></div>
           </div>
           <div class="grid2">
-            <div>
-              <label>Название кнопки в меню</label>
-              <input id="rpNav" type="text" placeholder="Ритуал" />
-            </div>
-            <div>
-              <label>Подзаголовок сверху (kicker)</label>
-              <input id="rpKicker" type="text" placeholder="BOY’S/TOYS · 004" />
-            </div>
+            <div class="field"><label>Главный заголовок</label><textarea id="rpTitle" rows="2"></textarea></div>
+            <div class="field"><label>Описание под заголовком</label><textarea id="rpSubtitle" rows="2"></textarea></div>
           </div>
-          <div class="grid2" style="margin-top:10px;">
-            <div>
-              <label>Главный заголовок страницы</label>
-              <textarea id="rpTitle" rows="2"></textarea>
-            </div>
-            <div>
-              <label>Описание под заголовком</label>
-              <textarea id="rpSubtitle" rows="2"></textarea>
+          <div class="field">
+            <label>Главное фото</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="rpHeroImg" type="text" style="flex:1;" />
+              <input id="rpHeroFile" type="file" accept="image/*" style="width:220px;padding:6px;" />
+              <button type="button" class="btn sm danger" id="rpHeroClear">Удалить фото</button>
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <label>Главное фото (путь или ссылка)</label>
-            <input id="rpHeroImg" type="text" placeholder="images/ed_shave.jpg" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+            <h3 style="margin:0;">Шаги и описания (<span id="rpCount">0</span>)</h3>
+            <button type="button" class="btn sm" id="rpAddItem">+ Добавить шаг</button>
           </div>
-          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h3 style="margin:0;font-size:14px;">Шаги и описания (<span id="rpCount">0</span>)</h3>
-            <button type="button" class="btn" id="rpAddItem">+ Добавить шаг</button>
-          </div>
-          <div id="rpItemsList" style="margin-top:10px;display:flex;flex-direction:column;gap:10px;"></div>
-          <div style="margin-top:14px;">
-            <button type="button" class="btn primary" id="rpSaveBtn">Сохранить страницу «Ритуал»</button>
-          </div>
+          <div id="rpItemsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button type="button" class="btn primary" id="rpSaveBtn" style="margin-top:14px;">Сохранить страницу «Ритуал»</button>
         </div>
       </section>
 
-      <section class="pane" id="pane-texts">
+      <!-- TAB 6: VIDEO 50 STYLES -->
+      <section class="pane" id="pane-video">
         <div class="box">
-          <h2>Контакты и ссылки</h2>
-          <div class="grid-2">
-            <div class="field"><label>Телефон / WhatsApp</label><input id="ctPhone" placeholder="+994 70-665-65-60" /></div>
-            <div class="field"><label>Email</label><input id="ctEmail" /></div>
-            <div class="field full"><label>Город / Адрес</label><input id="ctAddr" /></div>
-            <div class="field full"><label>Соцсети / Instagram</label><input id="ctSocials" /></div>
+          <h2>Видео-плеер на главной странице (50 стилей)</h2>
+          <div class="grid2">
+            <div class="field">
+              <label>Статус блока</label>
+              <select id="vpEnabled"><option value="1">Включён (показывать на главной)</option><option value="0">Выключен (скрыт)</option></select>
+            </div>
+            <div class="field">
+              <label>Пропорции</label>
+              <select id="vpAspect"><option value="16/9">16:9 (Широкое)</option><option value="4/3">4:3 (Классика)</option><option value="1/1">1:1 (Квадрат)</option><option value="9/16">9:16 (Вертикальное)</option><option value="21/9">21:9 (Кино)</option></select>
+            </div>
           </div>
+          <div class="field"><label>Ссылка на видео (YouTube или .mp4)</label><input id="vpUrl" type="text" placeholder="https://youtube.com/watch?v=... или https://...mp4" /></div>
+          <div class="grid2">
+            <div class="field"><label>Заголовок</label><input id="vpTitle" type="text" /></div>
+            <div class="field"><label>Подпись</label><input id="vpCaption" type="text" /></div>
+          </div>
+          <div class="field">
+            <label>Ширина плеера: <b id="vpWidthVal">85%</b></label>
+            <input id="vpWidth" type="range" min="35" max="100" value="85" style="width:100%;" />
+          </div>
+          <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="vpControls" /> Кнопки</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="vpAutoplay" /> Автозапуск</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="vpMuted" /> Без звука</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="vpLoop" /> Повтор</label>
+          </div>
+          <label>Выберите стиль плеера (выбран: <b id="vpStyleLbl">01</b>)</label>
+          <div class="style-grid" id="vpStyleGrid"></div>
+          <button type="button" class="btn primary" id="saveVideoBtn" style="margin-top:16px;">Сохранить настройки видео</button>
         </div>
       </section>
 
-      <!-- TAB 4: COLORS -->
-      <section class="pane" id="pane-colors">
-        <div class="box">
-          <h2>Цвета сайта</h2>
-          <div class="grid-3">
-            <div class="field"><label>Фон (Paper)</label><input type="color" id="colPaper" style="height:44px;" /></div>
-            <div class="field"><label>Текст (Ink)</label><input type="color" id="colInk" style="height:44px;" /></div>
-            <div class="field"><label>Акцент (Red)</label><input type="color" id="colRed" style="height:44px;" /></div>
-            <div class="field"><label>Синий (Blue)</label><input type="color" id="colBlue" style="height:44px;" /></div>
-            <div class="field"><label>Лайм (Acid)</label><input type="color" id="colAcid" style="height:44px;" /></div>
-            <div class="field"><label>Линии (Line)</label><input type="color" id="colLine" style="height:44px;" /></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: SECURITY -->
+      <!-- TAB 7: SECURITY -->
       <section class="pane" id="pane-security">
-        <div class="box">
-          <h2>Смена логина и пароля администратора</h2>
-          <div class="grid-2">
-            <div class="field"><label>Новый логин</label><input id="secNewUser" /></div>
-            <div class="field"><label>Новый пароль (мин. 6 символов)</label><input id="secNewPass" type="password" /></div>
+        <div class="box" style="max-width:600px;">
+          <h2>Защита, пароль и резервная копия</h2>
+          <div class="field"><label>Новый логин</label><input id="secUser" type="text" /></div>
+          <div class="field"><label>Новый пароль</label><input id="secPass" type="password" placeholder="Минимум 4 символа" /></div>
+          <button type="button" class="btn primary" id="saveSecBtn">Обновить логин и пароль</button>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:22px 0;" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="exportBtn">Экспорт JSON (скачать базу)</button>
+            <button type="button" class="btn" id="importBtn">Импорт JSON (загрузить базу)</button>
+            <button type="button" class="btn danger" id="resetAllBtn">Сбросить всё</button>
+            <input type="file" id="importFile" accept=".json" style="display:none;" />
           </div>
-          <button type="button" class="btn primary" id="secSaveBtn">Обновить доступ</button>
-          <p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5;">
-            Все изменения сохраняются в браузере (ключ <code>bt_admin_state_v1</code>) и сразу видны на <b>index.html</b> и <b>catalog.html</b>.
-            Для переноса на другой ПК используйте <b>Экспорт JSON / Импорт JSON</b>.
+          <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+            Все изменения сохраняются в браузере (<code>bt_admin_state_v1</code>) и сразу применяются на <b>index.html</b>, <b>catalog.html</b>, <b>brand.html</b> и <b>ritual.html</b>.
           </p>
         </div>
       </section>
@@ -347,8 +556,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Исходный каталог из 27 товаров BoysToys
-const SEED_PRODUCTS = [
+    const SEED_PRODUCTS = [
       { id: 1, title: "101 Карат от Boy's Toys", cat: 'Saç düzümü', volume: '100 мл / 100 g', aroma: 'Калифорнийский апельсин & Тимьян', shelf: '24 месяца', ing: '101 карат алмазной пудры', desc: 'Матовый эффект, сильная пластичная фиксация. Алмазная пудра абсорбирует пот. Подходит для европейских, славянских, послушных и склонных к жирности волос.', price: null, images: ['ed_hair'], hasRealPhoto: false },
       { id: 2, title: 'Глина мастика', cat: 'Saç düzümü', volume: '100 мл / 100 g', aroma: 'Карибский Ром & Маракуйя', shelf: '24 месяца', ing: 'Водная основа, масло маракуйи', desc: 'Сильная пластичная фиксация, матовый эффект. Идеальна для жёстких, седых, непослушных, азиатских и кавказских волос.', price: null, images: ['ed_hair'], hasRealPhoto: false },
       { id: 3, title: 'Инвизибл глина', cat: 'Saç düzümü', volume: '100 g / 3,5 Oz', aroma: 'Лемонграсс & Текила', shelf: '24 месяца', ing: 'Оксид цинка', desc: 'Сильная пластичная фиксация с эффектом чистых сухих волос. Оксид цинка убирает лишний блеск. Для всех типов и длин.', price: null, images: ['ed_hair'], hasRealPhoto: false },
@@ -382,144 +590,624 @@ const SEED_PRODUCTS = [
 
       { id: 27, title: 'Пустой подарочный набор с наполнителем', cat: 'Hədiyyə dəsti', volume: 'Тубус', aroma: '—', shelf: '—', ing: 'Плотный ламинированный картон, алюминиевые крышка и дно', desc: 'Выглядит как настоящий стеклянный «barber’s pole». Логотип Boy’s Toys и рамка выполнены металлическим зеркальным тиснением.', price: null, images: ['p27_1'], hasRealPhoto: true }
     ];
-
     const ANIMS_60 = [["01", "Подъём крышки"], ["02", "Отвинчивание крышки"], ["03", "Щелчок баночки"], ["04", "Нажатие помпы"], ["05", "Распыление тумана"], ["06", "Выезд из коробки"], ["07", "Снятие плёнки"], ["08", "Раскрытие тубуса"], ["09", "Встряхивание флакона"], ["10", "Переворот упаковки"], ["11", "Студийный блик"], ["12", "Вспышка камеры"], ["13", "Зеркальный отблеск"], ["14", "Неон-сканер"], ["15", "Золотой перелив"], ["16", "Хром-луч"], ["17", "Голограмма"], ["18", "Солнечный луч"], ["19", "Спотлайт сверху"], ["20", "Двойной блик"], ["21", "Пузырьки пены"], ["22", "Лёгкий пар"], ["23", "Ментоловый холод"], ["24", "Морская волна"], ["25", "Капли росы"], ["26", "Увлажняющий импульс"], ["27", "Морозный сдвиг"], ["28", "Дымовой шлейф"], ["29", "Всплеск свежести"], ["30", "Бриз"], ["31", "Парение флакона"], ["32", "Плавный маятник"], ["33", "3D-поворот Y"], ["34", "3D-наклон X"], ["35", "Пружинный отскок"], ["36", "Плавный зум"], ["37", "Подъём с подиума"], ["38", "Вращение этикетки"], ["39", "Упругое нажатие"], ["40", "Наклон на угол"], ["41", "Жёсткая тень"], ["42", "Инверсия цвета"], ["43", "Фокус камеры"], ["44", "Шторка снизу"], ["45", "Шторка сбоку"], ["46", "Полароид-всплытие"], ["47", "Ч/Б в цвет"], ["48", "Прорисовка рамки"], ["49", "Смещение карточки"], ["50", "Двойная рамка"], ["51", "Алмазная искра"], ["52", "Королевское золото"], ["53", "Тёплый жар"], ["54", "Угольный стиль"], ["55", "Электрический импульс"], ["56", "Глитч-эффект"], ["57", "Кинематограф"], ["58", "Мягкий бархат"], ["59", "Вид сверху"], ["60", "VIP-аура"]];
     const VIDEO_STYLES_50 = [["01", "Minimal Flat"], ["02", "Editorial Black"], ["03", "Brutalist Thick"], ["04", "Double Frame"], ["05", "Red Accent"], ["06", "Electric Blue"], ["07", "Acid Lime"], ["08", "Glassmorphism"], ["09", "Soft Shadow"], ["10", "Hard Offset"], ["11", "Polaroid Card"], ["12", "Film Strip"], ["13", "Cinema Wide"], ["14", "Rounded Pill"], ["15", "Sharp Mono"], ["16", "Gold Luxury"], ["17", "Chrome Steel"], ["18", "Copper Trim"], ["19", "Neon Cyber"], ["20", "Neon Red Glow"], ["21", "Neon Blue Glow"], ["22", "Sunset Gradient"], ["23", "Ocean Gradient"], ["24", "Purple Haze"], ["25", "Emerald Glass"], ["26", "Blueprint Grid"], ["27", "Newspaper Press"], ["28", "Magazine Cover"], ["29", "VHS Retro"], ["30", "CRT Scanlines"], ["31", "Terminal Box"], ["32", "Window OS"], ["33", "Viewfinder"], ["34", "Studio Monitor"], ["35", "Ticket Stub"], ["36", "Stamp Border"], ["37", "Cut Corner"], ["38", "Tape Corners"], ["39", "Floating Lift"], ["40", "Matte Stone"], ["41", "Carbon Fiber"], ["42", "Velvet Dark"], ["43", "Ivory Frame"], ["44", "Spotlight"], ["45", "Mirror Edge"], ["46", "Comic Pop"], ["47", "Arcade Glow"], ["48", "Hologram"], ["49", "Soft Clay"], ["50", "Deep Ink"]];
-    const AUTH_KEY = 'bt_admin_auth_v2';
+    const DEFAULT_BRAND_PAGE = {"navLabel": {"ru": "О бренде", "en": "About", "az": "Haqqımızda"}, "kicker": "BOY’S/TOYS · 002", "title": {"ru": "О БРЕНДЕ\nBOY’S/TOYS", "en": "ABOUT\nBOY’S/TOYS", "az": "BOY’S/TOYS\nHAQQIMIZDA"}, "subtitle": {"ru": "Независимый бренд мужской профессиональной косметики из лаборатории — формулы, созданные для уверенности, характера и ежедневного стиля.", "en": "Independent men’s professional grooming brand born in the lab — formulas crafted for confidence, character, and daily presence.", "az": "Laboratoriyada yaradılmış müstəqil kişi peşəkar kosmetika brendi — inam, xarakter və gündəlik üslub üçün formulalar."}, "heroImg": "images/ed_brand.jpg", "items": [{"id": "b1", "badge": "2014", "title": "Лаборатория и первые формулы", "desc": "Всё началось с разработки рецептур и тестов для российских и международных брендов мужского ухода. Главный фокус — честный состав, текстура и стойкость.", "img": "images/ed_brand.jpg"}, {"id": "b2", "badge": "2015", "title": "Малое производство профессиональной косметики", "desc": "Переход от лаборатории к собственным партиям мужской профессиональной косметики. Тестирование с барберами и доработка каждой банки до идеального финиша.", "img": "images/ed_hair.jpg"}, {"id": "b3", "badge": "2018", "title": "Запуск бренда Boy’s Toys", "desc": "Рождение бренда с дерзким характером и понятной системой ухода: стайлинг, волосы, борода, бритьё, тело и подарочные наборы.", "img": "images/ed_care.jpg"}, {"id": "b4", "badge": "ФИЛОСОФИЯ", "title": "Уверенность и успех каждый день", "desc": "Ухоженный вид — это тихое преимущество. Чистые формулы, матовая или контролируемая текстура и выразительные ароматы без лишнего шума.", "img": "images/ed_beard.jpg"}]};
+    const DEFAULT_RITUAL_PAGE = {"navLabel": {"ru": "Ритуал", "en": "Ritual", "az": "Ritual"}, "kicker": "BOY’S/TOYS · 004", "title": {"ru": "ЕЖЕДНЕВНЫЙ\nРИТУАЛ УХОДА", "en": "DAILY\nGROOMING RITUAL", "az": "GÜNDƏLİK\nQULLUQ RİTUALI"}, "subtitle": {"ru": "Четыре простых шага от душа до финальной фиксации, чтобы образ держался весь день.", "en": "Four sharp steps from shower to final hold so your look lasts all day.", "az": "Duşdan son fiksasiyaya qədər dörd sadə addım — gün boyu davam edən görünüş."}, "heroImg": "images/ed_shave.jpg", "items": [{"id": "r1", "badge": "ШАГ 01", "title": "Очищение волос и кожи", "desc": "Начните с шампуня и базового ухода для волос и тела — это снимает остатки стайлинга и готовит волосы к укладке без утяжеления.", "img": "images/ed_care.jpg"}, {"id": "r2", "badge": "ШАГ 02", "title": "Подготовка и бритьё", "desc": "Средства до и после бритья защищают кожу от раздражения, дарят свежесть и оставляют лёгкий ухоженный финиш.", "img": "images/ed_shave.jpg"}, {"id": "r3", "badge": "ШАГ 03", "title": "Уход за бородой", "desc": "Масла, бальзамы и воски смягчают волос, придают аккуратную форму и подчёркивают контур лица.", "img": "images/ed_beard.jpg"}, {"id": "r4", "badge": "ШАГ 04", "title": "Стайлинг и фиксация", "desc": "Выберите глину, пасту, помаду или пудру Boy’s Toys под свою длину волос и нужный блеск — от сухой матовой текстуры до классического блеска.", "img": "images/ed_hair.jpg"}]};
+
+    const DEFAULT_CATEGORIES = [
+      'Saç düzümü',
+      'Saç baxımı',
+      'Saqqal baxımı',
+      'Təraşdan əvvəl və sonra',
+      'Bədən baxımı',
+      'Hədiyyə dəsti'
+    ];
+
+    const DEFAULT_COLORS = {
+      paper: '#f3f1eb',
+      ink: '#0f0f0f',
+      red: '#ef331d',
+      blue: '#0b5df2',
+      acid: '#e6f729',
+      line: '#232323',
+      darkBand: '#050505',
+      footerBg: '#f3f1eb'
+    };
+
+    const COLOR_SLOTS = [
+      ['paper', 'Фон страницы'],
+      ['ink', 'Цвет текста'],
+      ['red', 'Акцент 1 (красный)'],
+      ['blue', 'Акцент 2 (синий)'],
+      ['acid', 'Неоновый акцент'],
+      ['line', 'Линии и рамки'],
+      ['darkBand', 'Фон тёмной полосы'],
+      ['footerBg', 'Фон подвала']
+    ];
+
+    const NEON_SWATCHES = [
+      '#e6f729', '#ccff00', '#39ff14', '#00ff9c', '#00f5ff', '#00b8ff',
+      '#2f80ed', '#6e00ff', '#a200ff', '#ff00ff', '#ff007f', '#ff1744',
+      '#ff3d00', '#ff6d00', '#ffea00', '#76ff03', '#1de9b6', '#f50057'
+    ];
+
+    const WORLD_SWATCHES = [
+      '#ffffff', '#f8f9fa', '#f3f1eb', '#efe6d5', '#e2d9c8', '#d4d4d8',
+      '#9ca3af', '#52525b', '#27272a', '#18181b', '#0f0f0f', '#000000',
+      '#7f1d1d', '#b91c1c', '#ef331d', '#fb7185', '#9a3412', '#f59e0b',
+      '#d4af37', '#b8860b', '#064e3b', '#059669', '#10b981', '#0c4a6e',
+      '#0b5df2', '#1e3a8a', '#3b82f6', '#38bdf8', '#4c1d95', '#7c3aed',
+      '#a855f7', '#ec4899', '#be185d', '#6b4f3a', '#451a03', '#312e81'
+    ];
+
+    const THEME_PRESETS = [
+      { name: 'Светлый редакционный', c: { paper:'#f3f1eb', ink:'#0f0f0f', red:'#ef331d', blue:'#0b5df2', acid:'#e6f729', line:'#232323', darkBand:'#050505', footerBg:'#f3f1eb' } },
+      { name: 'Неоновый киберпанк', c: { paper:'#070812', ink:'#f4f6ff', red:'#ff007f', blue:'#00f5ff', acid:'#39ff14', line:'#2b2f55', darkBand:'#0e1024', footerBg:'#070812' } },
+      { name: 'Чёрный люкс и золото', c: { paper:'#0c0b09', ink:'#f5efe2', red:'#d4af37', blue:'#b8860b', acid:'#ffd700', line:'#3b3222', darkBand:'#000000', footerBg:'#0c0b09' } },
+      { name: 'Лёд и электро-синий', c: { paper:'#eef4ff', ink:'#0a1633', red:'#2563eb', blue:'#00b8ff', acid:'#00f5ff', line:'#94a3b8', darkBand:'#0a1633', footerBg:'#e2ecff' } },
+      { name: 'Acid Pop', c: { paper:'#e6f729', ink:'#0a0a0a', red:'#ff007f', blue:'#6e00ff', acid:'#00f5ff', line:'#0a0a0a', darkBand:'#0a0a0a', footerBg:'#e6f729' } }
+    ];
+
     const STATE_KEY = 'bt_admin_state_v1';
+    const AUTH_KEY = 'bt_admin_auth_v2';
     const SESSION_KEY = 'bt_admin_session_ok';
 
-    const IMG_MAP = {
-      ed_hair:'images/ed_hair.jpg', ed_care:'images/ed_care.jpg', ed_beard:'images/ed_beard.jpg',
-      ed_shave:'images/ed_shave.jpg', ed_body:'images/ed_body.jpg', ed_brand:'images/ed_brand.jpg',
-      ed_gift:'images/ed_gift.jpg',
-      p23_1:'images/p23_1.jpg', p23_2:'images/p23_2.jpg', p23_3:'images/p23_3.jpg',
-      p24_1:'images/p24_1.jpg', p24_2:'images/p24_2.jpg',
-      p25_1:'images/p25_1.jpg', p25_2:'images/p25_2.jpg',
-      p26_1:'images/p26_1.jpg', p26_2:'images/p26_2.jpg', p27_1:'images/p27_1.jpg'
-    };
+    let state = null;
+    let activeColorSlot = 'paper';
 
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+      el.style.display = 'block';
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => { el.style.display = 'none'; }, 2400);
     }
-
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function trRu(v) {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'string') return v;
+      if (typeof v === 'object') return v.ru || v.en || v.az || '';
+      return String(v);
+    }
     async function sha256(str) {
       if (window.crypto && crypto.subtle) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
       }
       return 'plain:' + btoa(unescape(encodeURIComponent(str)));
     }
-
-    async function getAuth() {
+    function getAuth() {
       try {
         const raw = localStorage.getItem(AUTH_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return { user: 'admin', passHash: await sha256('boystoys2026') };
+      return { user: 'admin', passPlain: 'boystoys2026' };
     }
-
-    function loadState() {
-      const fallback = {
-        products: SEED_PRODUCTS.map((p, i) => Object.assign({}, p, { anim: p.anim || String((i % 60) + 1).padStart(2, '0') })),
-        videoPlayer: {
-          enabled: true, style: '05', width: 85, aspect: '16/9',
-          controls: true, autoplay: false, muted: true, loop: false,
-          url: '', caption: 'BOY’S/TOYS — Showcase',
-          title: { ru: 'Видео о продуктах', en: 'Product Video', az: 'Məhsul videosu' }
-        },
-        colors: { paper: '#f3f1eb', ink: '#0f0f0f', red: '#ef331d', blue: '#0b5df2', acid: '#e6f729', line: '#cfccc4' },
-        footer: { phone: '+994 70-665-65-60', email: '', address: 'BAKU / AZERBAIJAN', socials: 'INSTAGRAM: @boys.toys_azerbaijan' }
+    function defaultState() {
+      return {
+        products: JSON.parse(JSON.stringify(SEED_PRODUCTS)).map((p, i) => ({
+          ...p,
+          isBestseller: i < 4
+        })),
+        categories: [...DEFAULT_CATEGORIES],
+        catalogPage: { title: 'Весь каталог', subtitle: 'Выберите категорию и откройте карточку товара', bg: '', text: '' },
+        brand: { name: 'BOY’S/TOYS', tagline: { ru: 'НЕЗАВИСИМЫЙ БРЕНД УХОДА', en: 'INDEPENDENT GROOMING PRACTICE', az: 'MÜSTƏQİL QULLUQ BRENDİ' }, ctaTop: { ru: 'В каталог ↗', en: 'Shop Collection ↗', az: 'Kataloqa keç ↗' } },
+        hero: { w1: 'СТИЛЬ', w2: 'СТАЛ', w3: 'ВИДИМ.', desc: 'Мужская профессиональная косметика: чистые формулы, матовая текстура и стойкий результат.', meta: 'BAKU · STUDIO', cta: 'Открыть каталог →', coords: '40.4093° N, 49.8671° E', heroImg: 'images/ed_hair.jpg', figImg: 'images/ed_brand.jpg', portraitImg: 'images/ed_beard.jpg' },
+        manifesto: { title: 'МЫ СОЗДАЁМ ФОРМУЛЫ /\nДЛЯ МУЖЧИН, КОТОРЫЕ\nНЕ СЛИВАЮТСЯ С ТОЛПОЙ.', desc: 'Чистый состав, стойкая фиксация и премиальный уход для волос, бороды и кожи.' },
+        bestsellersHeading: 'Бестселлеры',
+        allCatalogBtn: 'Весь каталог →',
+        band: { w1: 'ДУМАЙ', w2: 'СОЗДАВАЙ', w3: 'МЕНЯЙ', note: 'ФОРМУЛЫ, КОТОРЫЕ\nДВИГАЮТ КУЛЬТУРУ ВПЕРЁД.' },
+        footer: { l1: 'СОЗДАДИМ ЧТО-ТО', l2: 'ВЫДАЮЩЕЕСЯ.', phone: '+994 70-665-65-60', email: 'HELLO@BOYSTOYS.AZ', address: 'BAKU / AZERBAIJAN', socials: 'INSTAGRAM · WHATSAPP' },
+        showCrestLogo: true,
+        colors: { ...DEFAULT_COLORS },
+        brandPage: JSON.parse(JSON.stringify(DEFAULT_BRAND_PAGE)),
+        ritualPage: JSON.parse(JSON.stringify(DEFAULT_RITUAL_PAGE)),
+        videoPlayer: { enabled: false, url: '', title: { ru: 'О бренде и продуктах' }, caption: '', width: 85, aspect: '16/9', style: '01', controls: true, autoplay: false, muted: true, loop: false }
       };
+    }
+    function loadState() {
+      const def = defaultState();
       try {
         const raw = localStorage.getItem(STATE_KEY);
         if (raw) {
-          const p = JSON.parse(raw);
-          return Object.assign(fallback, p, {
-            products: Array.isArray(p.products) && p.products.length ? p.products : fallback.products,
-            videoPlayer: Object.assign(fallback.videoPlayer, p.videoPlayer || {}),
-            colors: Object.assign(fallback.colors, p.colors || {}),
-            footer: Object.assign(fallback.footer, p.footer || {})
-          });
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = { ...def, ...parsed };
+            state.colors = { ...DEFAULT_COLORS, ...(parsed.colors || {}) };
+            state.footer = { ...def.footer, ...(parsed.footer || {}) };
+            state.hero = { ...def.hero, ...(parsed.hero || {}) };
+            state.brand = { ...def.brand, ...(parsed.brand || {}) };
+            state.manifesto = { ...def.manifesto, ...(parsed.manifesto || {}) };
+            state.band = { ...def.band, ...(parsed.band || {}) };
+            state.catalogPage = { ...def.catalogPage, ...(parsed.catalogPage || {}) };
+            state.videoPlayer = { ...def.videoPlayer, ...(parsed.videoPlayer || {}) };
+            if (!Array.isArray(state.categories) || !state.categories.length) state.categories = [...DEFAULT_CATEGORIES];
+            if (!Array.isArray(state.products) || !state.products.length) state.products = def.products;
+            if (!state.brandPage || !Array.isArray(state.brandPage.items)) state.brandPage = def.brandPage;
+            if (!state.ritualPage || !Array.isArray(state.ritualPage.items)) state.ritualPage = def.ritualPage;
+            return;
+          }
         }
       } catch (e) {}
-      return fallback;
+      state = def;
     }
-
-    let state = loadState();
-    let uploadedImgTemp = '';
-
     function saveState() {
-      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {
-        toast('Память браузера заполнена — используйте ссылки на фото/видео');
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert('Память браузера переполнена (слишком большие фото). Удалите лишние фото или используйте ссылки.');
       }
     }
-
-    function resolveImg(p) {
-      if (p.img) return p.img;
-      const first = (p.images && p.images[0]) || 'ed_hair';
-      if (first.startsWith('data:') || first.startsWith('http') || first.includes('/')) return first;
-      return IMG_MAP[first] || 'images/ed_hair.jpg';
+    function readImageFile(file, cb) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          cb(cv.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
     }
 
-    function getTitle(p) {
-      if (typeof p.name === 'object') return p.name.ru || p.name.en || '';
-      return p.title || p.name || '';
-    }
-
-    // Login logic
+    // Login handlers
     document.getElementById('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
       const p = document.getElementById('loginPass').value;
-      const auth = await getAuth();
-      const h = await sha256(p);
-      if (u === auth.user && h === auth.passHash) {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (err) {}
-        document.getElementById('loginErr').textContent = '';
-        enterAdmin();
-      } else {
-        document.getElementById('loginErr').textContent = 'Неверный логин или пароль';
+      const auth = getAuth();
+      let ok = false;
+      if (u === auth.user) {
+        if (auth.passHash) ok = (await sha256(p)) === auth.passHash;
+        else ok = p === auth.passPlain;
       }
+      if (!ok) {
+        document.getElementById('loginErr').textContent = 'Неверный логин или пароль';
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, '1');
+      enterAdmin();
     });
-
     document.getElementById('logoutBtn').addEventListener('click', () => {
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-      document.getElementById('adminApp').style.display = 'none';
-      document.getElementById('lockScreen').style.display = 'flex';
-      document.getElementById('loginPass').value = '';
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
     });
 
     function enterAdmin() {
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('adminApp').style.display = 'block';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      loadState();
       fillAllUI();
     }
 
     // Tabs
-    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
-    }));
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+      });
+    });
 
-    // Fill UI
     function fillAllUI() {
-      // Anim dropdown
+      // Categories dropdown in product form
+      syncCatDropdown();
       document.getElementById('pfAnim').innerHTML = ANIMS_60.map(([n, lbl]) => `<option value="${n}">#${n} — ${lbl}</option>`).join('');
       renderProdList();
+      renderCatTab();
+      fillHomeTab();
+      renderColorsTab();
+      renderPageEditor('brandPage', 'bp');
+      renderPageEditor('ritualPage', 'rp');
+      fillVideoTab();
+      document.getElementById('secUser').value = getAuth().user;
+    }
 
-      // Video tab
+    // ---------- TAB 1: PRODUCTS ----------
+    function syncCatDropdown() {
+      const sel = document.getElementById('pfCat');
+      const cur = sel.value;
+      sel.innerHTML = (state.categories || DEFAULT_CATEGORIES).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (cur && state.categories.includes(cur)) sel.value = cur;
+    }
+    function renderProdList() {
+      const q = (document.getElementById('prodSearch').value || '').toLowerCase().trim();
+      const list = state.products.filter(p => !q || String(p.title || '').toLowerCase().includes(q) || String(p.cat || '').toLowerCase().includes(q));
+      document.getElementById('prodCount').textContent = state.products.length;
+      document.getElementById('prodList').innerHTML = list.map(p => {
+        const img = p.img || (Array.isArray(p.imgs) && p.imgs[0]) || 'images/ed_hair.jpg';
+        return `
+          <div class="prod-row">
+            <img src="${esc(img)}" alt="" onerror="this.src='images/ed_hair.jpg'" />
+            <div>
+              <div style="font-weight:700;font-size:14px;">${esc(trRu(p.title || p.name))}</div>
+              <div style="margin-top:4px;">
+                <span class="badge">${esc(p.cat || '—')}</span>
+                <span class="badge">FX #${esc(p.anim || '01')}</span>
+                ${p.isBestseller ? '<span class="badge star">★ БЕСТСЕЛЛЕР</span>' : ''}
+                ${p.videoUrl ? '<span class="badge vid">▶ ВИДЕО</span>' : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="btn sm" data-edit="${esc(p.id)}">Изменить</button>
+              <button type="button" class="btn sm danger" data-del="${esc(p.id)}">Удалить</button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p style="color:var(--muted);">Товаров не найдено.</p>';
+
+      document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProd(b.dataset.edit)));
+      document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        if (!confirm('Удалить этот товар?')) return;
+        state.products = state.products.filter(x => String(x.id) !== String(b.dataset.del));
+        saveState(); renderProdList(); toast('Товар удалён');
+      }));
+    }
+    function openProdForm(p) {
+      syncCatDropdown();
+      const f = document.getElementById('prodForm');
+      f.style.display = 'block';
+      document.getElementById('pfId').value = p ? p.id : '';
+      document.getElementById('pfTitle').value = p ? trRu(p.title || p.name) : '';
+      document.getElementById('pfCat').value = (p && p.cat) ? p.cat : (state.categories[0] || '');
+      document.getElementById('pfPrice').value = (p && p.price) || '';
+      document.getElementById('pfVol').value = (p && p.volume) || '';
+      document.getElementById('pfAroma').value = (p && p.aroma) || '';
+      document.getElementById('pfAnim').value = (p && p.anim) || '01';
+      document.getElementById('pfBestseller').checked = Boolean(p && p.isBestseller);
+      document.getElementById('pfDesc').value = (p && trRu(p.desc)) || '';
+      const img = p ? (p.img || (Array.isArray(p.imgs) && p.imgs[0]) || '') : '';
+      document.getElementById('pfImg').value = img;
+      const prev = document.getElementById('pfImgPrev');
+      if (img) { prev.src = img; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
+      document.getElementById('pfVideo').value = (p && p.videoUrl) || '';
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function editProd(id) {
+      const p = state.products.find(x => String(x.id) === String(id));
+      if (p) openProdForm(p);
+    }
+    document.getElementById('newProdBtn').addEventListener('click', () => openProdForm(null));
+    document.getElementById('pfCancel').addEventListener('click', () => { document.getElementById('prodForm').style.display = 'none'; });
+    document.getElementById('prodSearch').addEventListener('input', renderProdList);
+    document.getElementById('pfImgFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      readImageFile(f, dataUrl => {
+        document.getElementById('pfImg').value = dataUrl;
+        const prev = document.getElementById('pfImgPrev'); prev.src = dataUrl; prev.style.display = 'block';
+      });
+    });
+    document.getElementById('pfImgClear').addEventListener('click', () => {
+      document.getElementById('pfImg').value = '';
+      document.getElementById('pfImgPrev').style.display = 'none';
+    });
+    document.getElementById('prodForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('pfId').value;
+      const obj = {
+        id: id ? (isNaN(Number(id)) ? id : Number(id)) : Date.now(),
+        title: document.getElementById('pfTitle').value.trim(),
+        cat: document.getElementById('pfCat').value,
+        price: document.getElementById('pfPrice').value.trim(),
+        volume: document.getElementById('pfVol').value.trim(),
+        aroma: document.getElementById('pfAroma').value.trim(),
+        anim: document.getElementById('pfAnim').value,
+        isBestseller: document.getElementById('pfBestseller').checked,
+        desc: document.getElementById('pfDesc').value.trim(),
+        img: document.getElementById('pfImg').value.trim(),
+        videoUrl: document.getElementById('pfVideo').value.trim()
+      };
+      if (obj.img) obj.imgs = [obj.img];
+      if (id) {
+        const idx = state.products.findIndex(x => String(x.id) === String(id));
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], ...obj };
+      } else {
+        // Append to END so new products NEVER leak into Bestsellers!
+        state.products.push(obj);
+      }
+      saveState();
+      document.getElementById('prodForm').style.display = 'none';
+      renderProdList();
+      toast('Товар сохранён!');
+    });
+
+    // ---------- TAB 2: CATALOG & CATEGORIES ----------
+    function renderCatTab() {
+      const cp = state.catalogPage || {};
+      document.getElementById('catPageTitle').value = trRu(cp.title || 'Весь каталог');
+      document.getElementById('catPageSub').value = trRu(cp.subtitle || '');
+      document.getElementById('catPageBg').value = cp.bg || '';
+      if (cp.bg && /^#[0-9a-f]{6}$/i.test(cp.bg)) document.getElementById('catPageBgPick').value = cp.bg;
+      document.getElementById('catPageText').value = cp.text || '';
+      if (cp.text && /^#[0-9a-f]{6}$/i.test(cp.text)) document.getElementById('catPageTextPick').value = cp.text;
+
+      document.getElementById('catCount').textContent = state.categories.length;
+      document.getElementById('catList').innerHTML = state.categories.map((c, idx) => `
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+          <span class="badge">#${idx + 1}</span>
+          <input type="text" data-cat-idx="${idx}" value="${esc(c)}" style="flex:1;" />
+          <button type="button" class="btn sm danger" data-cat-del="${idx}">Удалить</button>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-cat-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.categories.splice(Number(btn.dataset.catDel), 1);
+          saveState(); renderCatTab(); syncCatDropdown(); toast('Категория удалена');
+        });
+      });
+    }
+    ['catPageBg', 'catPageText'].forEach(id => {
+      document.getElementById(id + 'Pick').addEventListener('input', e => { document.getElementById(id).value = e.target.value; });
+    });
+    document.getElementById('saveCatPageBtn').addEventListener('click', () => {
+      state.catalogPage = {
+        title: document.getElementById('catPageTitle').value.trim(),
+        subtitle: document.getElementById('catPageSub').value.trim(),
+        bg: document.getElementById('catPageBg').value.trim(),
+        text: document.getElementById('catPageText').value.trim()
+      };
+      saveState(); toast('Оформление каталога сохранено!');
+    });
+    document.getElementById('addCatBtn').addEventListener('click', () => {
+      state.categories.push('Новая категория');
+      saveState(); renderCatTab(); syncCatDropdown();
+    });
+    document.getElementById('saveCatsBtn').addEventListener('click', () => {
+      const inputs = Array.from(document.querySelectorAll('[data-cat-idx]'));
+      const oldCats = [...state.categories];
+      const newCats = inputs.map(inp => inp.value.trim()).filter(Boolean);
+      // Rename matching products automatically
+      oldCats.forEach((oldName, i) => {
+        const nextName = inputs[i] ? inputs[i].value.trim() : '';
+        if (nextName && nextName !== oldName) {
+          state.products.forEach(p => { if (p.cat === oldName) p.cat = nextName; });
+        }
+      });
+      state.categories = newCats;
+      saveState(); renderCatTab(); syncCatDropdown(); renderProdList();
+      toast('Категории сохранены!');
+    });
+
+    // ---------- TAB 3: HOME TEXTS & PHOTOS ----------
+    function setImgPrev(id, val) {
+      const prev = document.getElementById(id + 'Prev');
+      if (val) { prev.src = val; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
+    }
+    function fillHomeTab() {
+      document.getElementById('hmBrand').value = trRu(state.brand.name);
+      document.getElementById('hmTag').value = trRu(state.brand.tagline);
+      document.getElementById('hmCtaTop').value = trRu(state.brand.ctaTop);
+      document.getElementById('hmW1').value = trRu(state.hero.w1);
+      document.getElementById('hmW2').value = trRu(state.hero.w2);
+      document.getElementById('hmW3').value = trRu(state.hero.w3);
+      document.getElementById('hmDesc').value = trRu(state.hero.desc);
+      document.getElementById('hmMeta').value = trRu(state.hero.meta);
+      document.getElementById('hmCta').value = trRu(state.hero.cta);
+      document.getElementById('hmCoords').value = state.hero.coords || '';
+      document.getElementById('hmMTitle').value = trRu(state.manifesto.title);
+      document.getElementById('hmMDesc').value = trRu(state.manifesto.desc);
+      document.getElementById('hmBsHeading').value = trRu(state.bestsellersHeading || 'Бестселлеры');
+      document.getElementById('hmAllCatBtn').value = trRu(state.allCatalogBtn || 'Весь каталог →');
+      document.getElementById('hmBw1').value = trRu(state.band.w1);
+      document.getElementById('hmBw2').value = trRu(state.band.w2);
+      document.getElementById('hmBw3').value = trRu(state.band.w3);
+      document.getElementById('hmBNote').value = trRu(state.band.note);
+      document.getElementById('hmFl1').value = trRu(state.footer.l1);
+      document.getElementById('hmFl2').value = trRu(state.footer.l2);
+      document.getElementById('ctPhone').value = state.footer.phone || '';
+      document.getElementById('ctEmail').value = state.footer.email || '';
+      document.getElementById('ctAddr').value = state.footer.address || '';
+      document.getElementById('ctSocials').value = state.footer.socials || '';
+
+      document.getElementById('imgHero').value = state.hero.heroImg || ''; setImgPrev('imgHero', state.hero.heroImg);
+      document.getElementById('imgFig').value = state.hero.figImg || ''; setImgPrev('imgFig', state.hero.figImg);
+      document.getElementById('imgPortrait').value = state.hero.portraitImg || ''; setImgPrev('imgPortrait', state.hero.portraitImg);
+      document.getElementById('showCrestLogo').checked = Boolean(state.showCrestLogo);
+    }
+    ['imgHero', 'imgFig', 'imgPortrait'].forEach(id => {
+      document.getElementById(id + 'File').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        readImageFile(f, url => { document.getElementById(id).value = url; setImgPrev(id, url); });
+      });
+    });
+    document.querySelectorAll('[data-clear-img]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.clearImg;
+        document.getElementById(id).value = '';
+        setImgPrev(id, '');
+      });
+    });
+    document.getElementById('saveHomeBtn').addEventListener('click', () => {
+      state.brand.name = document.getElementById('hmBrand').value.trim();
+      state.brand.tagline = document.getElementById('hmTag').value.trim();
+      state.brand.ctaTop = document.getElementById('hmCtaTop').value.trim();
+      state.hero.w1 = document.getElementById('hmW1').value.trim();
+      state.hero.w2 = document.getElementById('hmW2').value.trim();
+      state.hero.w3 = document.getElementById('hmW3').value.trim();
+      state.hero.desc = document.getElementById('hmDesc').value.trim();
+      state.hero.meta = document.getElementById('hmMeta').value.trim();
+      state.hero.cta = document.getElementById('hmCta').value.trim();
+      state.hero.coords = document.getElementById('hmCoords').value.trim();
+      state.manifesto.title = document.getElementById('hmMTitle').value;
+      state.manifesto.desc = document.getElementById('hmMDesc').value;
+      state.bestsellersHeading = document.getElementById('hmBsHeading').value.trim();
+      state.allCatalogBtn = document.getElementById('hmAllCatBtn').value.trim();
+      state.band.w1 = document.getElementById('hmBw1').value.trim();
+      state.band.w2 = document.getElementById('hmBw2').value.trim();
+      state.band.w3 = document.getElementById('hmBw3').value.trim();
+      state.band.note = document.getElementById('hmBNote').value;
+      state.footer.l1 = document.getElementById('hmFl1').value.trim();
+      state.footer.l2 = document.getElementById('hmFl2').value.trim();
+      state.footer.phone = document.getElementById('ctPhone').value.trim();
+      state.footer.email = document.getElementById('ctEmail').value.trim();
+      state.footer.address = document.getElementById('ctAddr').value.trim();
+      state.footer.socials = document.getElementById('ctSocials').value.trim();
+      saveState(); toast('Все тексты и контакты сохранены!');
+    });
+    document.getElementById('saveHomePhotosBtn').addEventListener('click', () => {
+      state.hero.heroImg = document.getElementById('imgHero').value.trim();
+      state.hero.figImg = document.getElementById('imgFig').value.trim();
+      state.hero.portraitImg = document.getElementById('imgPortrait').value.trim();
+      state.showCrestLogo = document.getElementById('showCrestLogo').checked;
+      saveState(); toast('Фотографии главной сохранены!');
+    });
+
+    // ---------- TAB 4: COLORS & NEON ----------
+    function renderColorsTab() {
+      document.getElementById('themePresets').innerHTML = THEME_PRESETS.map((th, i) => `
+        <button type="button" class="theme-btn" data-theme="${i}">
+          ${esc(th.name)}
+          <div class="theme-dots">${Object.values(th.c).slice(0,5).map(col => `<span style="background:${col}"></span>`).join('')}</div>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.colors = { ...THEME_PRESETS[Number(btn.dataset.theme)].c };
+          saveState(); renderColorsTab(); toast('Тема применена!');
+        });
+      });
+
+      document.getElementById('colorSlots').innerHTML = COLOR_SLOTS.map(([k, lbl]) => {
+        const val = state.colors[k] || DEFAULT_COLORS[k];
+        return `
+          <div class="color-row ${activeColorSlot === k ? 'selected' : ''}" data-slot="${k}">
+            <input type="color" data-cpick="${k}" value="${/^#[0-9a-f]{6}$/i.test(val) ? val : '#000000'}" />
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:12px;font-weight:700;">${lbl}</div>
+              <input type="text" data-chex="${k}" value="${esc(val)}" style="padding:4px 8px;font-size:12px;margin-top:4px;" />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-slot]').forEach(el => {
+        el.addEventListener('click', () => {
+          activeColorSlot = el.dataset.slot;
+          document.querySelectorAll('[data-slot]').forEach(x => x.classList.toggle('selected', x.dataset.slot === activeColorSlot));
+        });
+      });
+      document.querySelectorAll('[data-cpick]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.cpick;
+          state.colors[k] = inp.value;
+          const hexEl = document.querySelector(`[data-chex="${k}"]`);
+          if (hexEl) hexEl.value = inp.value;
+        });
+      });
+      document.querySelectorAll('[data-chex]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.chex;
+          state.colors[k] = inp.value.trim();
+          if (/^#[0-9a-f]{6}$/i.test(inp.value.trim())) {
+            const pk = document.querySelector(`[data-cpick="${k}"]`);
+            if (pk) pk.value = inp.value.trim();
+          }
+        });
+      });
+
+      const mkSw = list => list.map(c => `<div class="swatch" title="${c}" style="background:${c}" data-sw="${c}"></div>`).join('');
+      document.getElementById('neonSwatches').innerHTML = mkSw(NEON_SWATCHES);
+      document.getElementById('worldSwatches').innerHTML = mkSw(WORLD_SWATCHES);
+      document.querySelectorAll('[data-sw]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          const col = sw.dataset.sw;
+          state.colors[activeColorSlot] = col;
+          const pk = document.querySelector(`[data-cpick="${activeColorSlot}"]`);
+          const hx = document.querySelector(`[data-chex="${activeColorSlot}"]`);
+          if (pk) pk.value = col;
+          if (hx) hx.value = col;
+          toast(`Цвет ${col} применён`);
+        });
+      });
+    }
+    document.getElementById('saveColorsBtn').addEventListener('click', () => { saveState(); toast('Цвета сайта сохранены!'); });
+    document.getElementById('resetColorsBtn').addEventListener('click', () => { state.colors = { ...DEFAULT_COLORS }; saveState(); renderColorsTab(); toast('Цвета сброшены'); });
+
+    // ---------- TAB 5: BRAND & RITUAL PAGES ----------
+    function renderPageEditor(key, prefix) {
+      const p = state[key];
+      document.getElementById(prefix + 'Nav').value = trRu(p.navLabel);
+      document.getElementById(prefix + 'Kicker').value = trRu(p.kicker);
+      document.getElementById(prefix + 'Title').value = trRu(p.title);
+      document.getElementById(prefix + 'Subtitle').value = trRu(p.subtitle);
+      document.getElementById(prefix + 'HeroImg').value = p.heroImg || '';
+      document.getElementById(prefix + 'Bg').value = p.bg || '';
+      if (p.bg && /^#[0-9a-f]{6}$/i.test(p.bg)) document.getElementById(prefix + 'BgPick').value = p.bg;
+      document.getElementById(prefix + 'Text').value = p.text || '';
+      if (p.text && /^#[0-9a-f]{6}$/i.test(p.text)) document.getElementById(prefix + 'TextPick').value = p.text;
+
+      const list = document.getElementById(prefix + 'ItemsList');
+      document.getElementById(prefix + 'Count').textContent = p.items.length;
+      list.innerHTML = p.items.map((it, idx) => `
+        <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#0d111a;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <b style="font-size:12px;color:var(--accent);">Блок #${idx + 1}</b>
+            <button type="button" class="btn sm danger" data-del-page="${key}" data-del-idx="${idx}">Удалить блок</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Метка / год / шаг</label><input type="text" data-pg="${key}" data-idx="${idx}" data-fld="badge" value="${esc(trRu(it.badge))}" /></div>
+            <div class="field"><label>Фото (ссылка или путь)</label><input type="text" data-pg="${key}" data-idx="${idx}" data-fld="img" value="${esc(it.img || '')}" /></div>
+          </div>
+          <div class="field"><label>Название</label><input type="text" data-pg="${key}" data-idx="${idx}" data-fld="title" value="${esc(trRu(it.title))}" /></div>
+          <div class="field"><label>Описание</label><textarea rows="2" data-pg="${key}" data-idx="${idx}" data-fld="desc">${esc(trRu(it.desc))}</textarea></div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:13px;">Блоков нет.</p>';
+
+      list.querySelectorAll('[data-del-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[btn.dataset.delPage].items.splice(Number(btn.dataset.delIdx), 1);
+          saveState(); renderPageEditor(key, prefix); toast('Блок удалён');
+        });
+      });
+      list.querySelectorAll('[data-pg]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const item = state[inp.dataset.pg].items[Number(inp.dataset.idx)];
+          if (item) item[inp.dataset.fld] = inp.value;
+        });
+      });
+    }
+    ['bpBg','bpText','rpBg','rpText'].forEach(id => {
+      document.getElementById(id + 'Pick').addEventListener('input', e => { document.getElementById(id).value = e.target.value; });
+    });
+    ['bpHero','rpHero'].forEach(id => {
+      document.getElementById(id + 'File').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        readImageFile(f, url => { document.getElementById(id + 'Img').value = url; });
+      });
+      document.getElementById(id + 'Clear').addEventListener('click', () => { document.getElementById(id + 'Img').value = ''; });
+    });
+    function savePageHeader(key, prefix) {
+      state[key].navLabel = document.getElementById(prefix + 'Nav').value.trim();
+      state[key].kicker = document.getElementById(prefix + 'Kicker').value.trim();
+      state[key].title = document.getElementById(prefix + 'Title').value;
+      state[key].subtitle = document.getElementById(prefix + 'Subtitle').value;
+      state[key].heroImg = document.getElementById(prefix + 'HeroImg').value.trim();
+      state[key].bg = document.getElementById(prefix + 'Bg').value.trim();
+      state[key].text = document.getElementById(prefix + 'Text').value.trim();
+      saveState(); toast('Страница сохранена!');
+    }
+    document.getElementById('bpAddItem').addEventListener('click', () => { state.brandPage.items.push({ id: 'b' + Date.now(), badge: 'НОВЫЙ', title: 'Новый блок', desc: 'Описание', img: '' }); saveState(); renderPageEditor('brandPage', 'bp'); });
+    document.getElementById('rpAddItem').addEventListener('click', () => { state.ritualPage.items.push({ id: 'r' + Date.now(), badge: 'ШАГ', title: 'Новый шаг', desc: 'Описание', img: '' }); saveState(); renderPageEditor('ritualPage', 'rp'); });
+    document.getElementById('bpSaveBtn').addEventListener('click', () => savePageHeader('brandPage', 'bp'));
+    document.getElementById('rpSaveBtn').addEventListener('click', () => savePageHeader('ritualPage', 'rp'));
+
+    // ---------- TAB 6: VIDEO 50 STYLES ----------
+    function fillVideoTab() {
       const vp = state.videoPlayer;
       document.getElementById('vpEnabled').value = vp.enabled ? '1' : '0';
       document.getElementById('vpAspect').value = vp.aspect || '16/9';
       document.getElementById('vpUrl').value = vp.url || '';
-      document.getElementById('vpTitle').value = (vp.title && vp.title.ru) || '';
+      document.getElementById('vpTitle').value = trRu(vp.title);
       document.getElementById('vpCaption').value = vp.caption || '';
       document.getElementById('vpWidth').value = vp.width || 85;
       document.getElementById('vpWidthVal').textContent = (vp.width || 85) + '%';
@@ -528,303 +1216,68 @@ const SEED_PRODUCTS = [
       document.getElementById('vpMuted').checked = vp.muted !== false;
       document.getElementById('vpLoop').checked = !!vp.loop;
       renderVideoStyles();
-      if (typeof renderPageEditor === 'function') { renderPageEditor('brandPage', 'bp'); renderPageEditor('ritualPage', 'rp'); }
-
-      // Contacts
-      document.getElementById('ctPhone').value = state.footer.phone || '';
-      document.getElementById('ctEmail').value = state.footer.email || '';
-      document.getElementById('ctAddr').value = state.footer.address || '';
-      document.getElementById('ctSocials').value = state.footer.socials || '';
-
-      // Colors
-      document.getElementById('colPaper').value = state.colors.paper || '#f3f1eb';
-      document.getElementById('colInk').value = state.colors.ink || '#0f0f0f';
-      document.getElementById('colRed').value = state.colors.red || '#ef331d';
-      document.getElementById('colBlue').value = state.colors.blue || '#0b5df2';
-      document.getElementById('colAcid').value = state.colors.acid || '#e6f729';
-      document.getElementById('colLine').value = state.colors.line || '#cfccc4';
     }
-
-    function renderProdList() {
-      document.getElementById('prodCount').textContent = state.products.length;
-      const box = document.getElementById('prodList');
-      box.innerHTML = state.products.map(p => `
-        <div class="prod-row">
-          <img src="${resolveImg(p)}" alt="" />
-          <div>
-            <div style="font-weight:700;font-size:14px;">${getTitle(p)}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-              ${p.cat || '—'} · ${p.volume || '—'} · FX #${p.anim || '01'} ${p.videoUrl ? '· ▶ Видео' : ''}
-            </div>
-          </div>
-          <div class="prod-actions" style="display:flex;gap:8px;">
-            <button type="button" class="btn" data-edit="${p.id}">Изменить</button>
-            <button type="button" class="btn danger" data-del="${p.id}">Удалить</button>
-          </div>
-        </div>
-      `).join('');
-      box.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProd(Number(b.dataset.edit))));
-      box.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-        state.products = state.products.filter(x => x.id !== Number(b.dataset.del));
-        saveState(); renderProdList(); toast('Товар удалён');
-      }));
-    }
-
-    function editProd(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      uploadedImgTemp = '';
-      document.getElementById('prodForm').style.display = 'block';
-      document.getElementById('pfId').value = p.id;
-      document.getElementById('pfTitle').value = getTitle(p);
-      document.getElementById('pfCat').value = p.cat || 'Saç düzümü';
-      document.getElementById('pfPrice').value = p.price || '';
-      document.getElementById('pfVol').value = p.volume || '';
-      document.getElementById('pfAroma').value = p.aroma || '';
-      document.getElementById('pfAnim').value = p.anim || '01';
-      document.getElementById('pfVideo').value = p.videoUrl || '';
-      document.getElementById('pfDesc').value = typeof p.desc === 'object' ? (p.desc.ru || '') : (p.desc || '');
-      document.getElementById('prodForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    document.getElementById('newProdBtn').addEventListener('click', () => {
-      uploadedImgTemp = '';
-      document.getElementById('prodForm').style.display = 'block';
-      document.getElementById('pfId').value = '';
-      document.getElementById('pfTitle').value = '';
-      document.getElementById('pfPrice').value = '';
-      document.getElementById('pfVol').value = '';
-      document.getElementById('pfAroma').value = '';
-      document.getElementById('pfAnim').value = '01';
-      document.getElementById('pfVideo').value = '';
-      document.getElementById('pfDesc').value = '';
-    });
-    document.getElementById('pfCancel').addEventListener('click', () => document.getElementById('prodForm').style.display = 'none');
-    document.getElementById('pfImgFile').addEventListener('change', e => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { uploadedImgTemp = ev.target.result; toast('Фото загружено'); };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById('prodForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const idVal = document.getElementById('pfId').value;
-      const id = idVal ? Number(idVal) : (Math.max(0, ...state.products.map(x => x.id)) + 1);
-      const prev = state.products.find(x => x.id === id) || {};
-      const obj = Object.assign({}, prev, {
-        id,
-        title: document.getElementById('pfTitle').value.trim(),
-        name: { ru: document.getElementById('pfTitle').value.trim(), en: document.getElementById('pfTitle').value.trim(), az: document.getElementById('pfTitle').value.trim() },
-        cat: document.getElementById('pfCat').value,
-        price: document.getElementById('pfPrice').value.trim() || null,
-        volume: document.getElementById('pfVol').value.trim() || '—',
-        aroma: document.getElementById('pfAroma').value.trim() || '—',
-        anim: document.getElementById('pfAnim').value,
-        videoUrl: document.getElementById('pfVideo').value.trim(),
-        desc: document.getElementById('pfDesc').value.trim()
-      });
-      if (uploadedImgTemp) { obj.img = uploadedImgTemp; obj.images = [uploadedImgTemp]; }
-      if (idVal) {
-        const i = state.products.findIndex(x => x.id === id);
-        if (i >= 0) state.products[i] = obj;
-      } else {
-        state.products.unshift(obj);
-      }
-      saveState();
-      document.getElementById('prodForm').style.display = 'none';
-      renderProdList();
-      toast('Товар сохранён!');
-    });
-
     function renderVideoStyles() {
-      const cur = state.videoPlayer.style || '05';
-      document.getElementById('vpStyleNum').textContent = cur;
-      const g = document.getElementById('vpStyleGrid');
-      g.innerHTML = VIDEO_STYLES_50.map(([n, nm]) =>
-        `<button type="button" class="style-chip ${cur === n ? 'active' : ''}" data-s="${n}"><b>#${n}</b> ${nm}</button>`
-      ).join('');
-      g.querySelectorAll('.style-chip').forEach(b => b.addEventListener('click', () => {
-        state.videoPlayer.style = b.dataset.s;
-        saveState();
-        renderVideoStyles();
-        toast('Выбран стиль плеера #' + b.dataset.s);
-      }));
+      const cur = state.videoPlayer.style || '01';
+      document.getElementById('vpStyleLbl').textContent = cur;
+      document.getElementById('vpStyleGrid').innerHTML = VIDEO_STYLES_50.map(([id, name]) => `
+        <button type="button" class="style-chip ${id === cur ? 'active' : ''}" data-vs="${id}">#${id} ${esc(name)}</button>
+      `).join('');
+      document.querySelectorAll('[data-vs]').forEach(b => {
+        b.addEventListener('click', () => { state.videoPlayer.style = b.dataset.vs; renderVideoStyles(); });
+      });
     }
-
-    document.getElementById('vpWidth').addEventListener('input', e => {
-      document.getElementById('vpWidthVal').textContent = e.target.value + '%';
+    document.getElementById('vpWidth').addEventListener('input', e => { document.getElementById('vpWidthVal').textContent = e.target.value + '%'; });
+    document.getElementById('saveVideoBtn').addEventListener('click', () => {
+      state.videoPlayer = {
+        ...state.videoPlayer,
+        enabled: document.getElementById('vpEnabled').value === '1',
+        aspect: document.getElementById('vpAspect').value,
+        url: document.getElementById('vpUrl').value.trim(),
+        title: { ru: document.getElementById('vpTitle').value.trim() },
+        caption: document.getElementById('vpCaption').value.trim(),
+        width: Number(document.getElementById('vpWidth').value),
+        controls: document.getElementById('vpControls').checked,
+        autoplay: document.getElementById('vpAutoplay').checked,
+        muted: document.getElementById('vpMuted').checked,
+        loop: document.getElementById('vpLoop').checked
+      };
+      saveState(); toast('Настройки видео сохранены!');
     });
 
-    // Save All button
-    document.getElementById('saveAllBtn').addEventListener('click', () => {
-      state.videoPlayer.enabled = document.getElementById('vpEnabled').value === '1';
-      state.videoPlayer.aspect = document.getElementById('vpAspect').value;
-      state.videoPlayer.url = document.getElementById('vpUrl').value.trim();
-      state.videoPlayer.title = { ru: document.getElementById('vpTitle').value, en: document.getElementById('vpTitle').value, az: document.getElementById('vpTitle').value };
-      state.videoPlayer.caption = document.getElementById('vpCaption').value;
-      state.videoPlayer.width = Number(document.getElementById('vpWidth').value);
-      state.videoPlayer.controls = document.getElementById('vpControls').checked;
-      state.videoPlayer.autoplay = document.getElementById('vpAutoplay').checked;
-      state.videoPlayer.muted = document.getElementById('vpMuted').checked;
-      state.videoPlayer.loop = document.getElementById('vpLoop').checked;
-
-      state.footer.phone = document.getElementById('ctPhone').value.trim();
-      state.footer.email = document.getElementById('ctEmail').value.trim();
-      state.footer.address = document.getElementById('ctAddr').value.trim();
-      state.footer.socials = document.getElementById('ctSocials').value.trim();
-
-      state.colors.paper = document.getElementById('colPaper').value;
-      state.colors.ink = document.getElementById('colInk').value;
-      state.colors.red = document.getElementById('colRed').value;
-      state.colors.blue = document.getElementById('colBlue').value;
-      state.colors.acid = document.getElementById('colAcid').value;
-      state.colors.line = document.getElementById('colLine').value;
-
-      saveState();
-      toast('Все настройки сохранены!');
-    });
-
-    // Security update
-    document.getElementById('secSaveBtn').addEventListener('click', async () => {
-      const u = document.getElementById('secNewUser').value.trim();
-      const p = document.getElementById('secNewPass').value;
-      if (!u || p.length < 6) { toast('Укажите логин и пароль (мин. 6 символов)'); return; }
-      localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, passHash: await sha256(p) }));
-      document.getElementById('secNewPass').value = '';
+    // ---------- TAB 7: SECURITY & BACKUP ----------
+    document.getElementById('saveSecBtn').addEventListener('click', async () => {
+      const u = document.getElementById('secUser').value.trim();
+      const p = document.getElementById('secPass').value;
+      if (!u || p.length < 4) { toast('Логин не пустой, пароль от 4 символов'); return; }
+      const hash = await sha256(p);
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, passHash: hash }));
+      document.getElementById('secPass').value = '';
       toast('Логин и пароль обновлены!');
     });
-
-    // Export / Import JSON
-    document.getElementById('exportBtn').addEventListener('click', () => {
+    function doExport() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'boystoys_backup.json'; a.click();
-      URL.revokeObjectURL(url);
-      toast('Файл boystoys_backup.json скачан');
-    });
+      URL.revokeObjectURL(url); toast('boystoys_backup.json скачан');
+    }
+    document.getElementById('exportBtn').addEventListener('click', doExport);
+    document.getElementById('exportBtnTop').addEventListener('click', doExport);
     document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
     document.getElementById('importFile').addEventListener('change', e => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
-        try {
-          state = JSON.parse(ev.target.result);
-          saveState(); fillAllUI(); toast('База импортирована!');
-        } catch (err) { toast('Ошибка чтения JSON'); }
+        try { state = JSON.parse(ev.target.result); saveState(); fillAllUI(); toast('База импортирована!'); }
+        catch (err) { toast('Ошибка JSON'); }
       };
-      r.readAsText(f);
-      e.target.value = '';
+      r.readAsText(f); e.target.value = '';
+    });
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      if (!confirm('Сбросить ВСЕ изменения к исходному сайту?')) return;
+      localStorage.removeItem(STATE_KEY); loadState(); fillAllUI(); toast('Сайт сброшен к исходному виду');
     });
 
-    
-    // ---- Brand & Ritual Pages Editor ----
-    const DEFAULT_BRAND_PAGE = {"navLabel": {"ru": "О бренде", "en": "About", "az": "Haqqımızda"}, "kicker": "BOY’S/TOYS · 002", "title": {"ru": "О БРЕНДЕ\nBOY’S/TOYS", "en": "ABOUT\nBOY’S/TOYS", "az": "BOY’S/TOYS\nHAQQIMIZDA"}, "subtitle": {"ru": "Независимый бренд мужской профессиональной косметики из лаборатории — формулы, созданные для уверенности, характера и ежедневного стиля.", "en": "Independent men’s professional grooming brand born in the lab — formulas crafted for confidence, character, and daily presence.", "az": "Laboratoriyada yaradılmış müstəqil kişi peşəkar kosmetika brendi — inam, xarakter və gündəlik üslub üçün formulalar."}, "heroImg": "images/ed_brand.jpg", "items": [{"id": "b1", "badge": "2014", "title": "Лаборатория и первые формулы", "desc": "Всё началось с разработки рецептур и тестов для российских и международных брендов мужского ухода. Главный фокус — честный состав, текстура и стойкость.", "img": "images/ed_brand.jpg"}, {"id": "b2", "badge": "2015", "title": "Малое производство профессиональной косметики", "desc": "Переход от лаборатории к собственным партиям мужской профессиональной косметики. Тестирование с барберами и доработка каждой банки до идеального финиша.", "img": "images/ed_hair.jpg"}, {"id": "b3", "badge": "2018", "title": "Запуск бренда Boy’s Toys", "desc": "Рождение бренда с дерзким характером и понятной системой ухода: стайлинг, волосы, борода, бритьё, тело и подарочные наборы.", "img": "images/ed_care.jpg"}, {"id": "b4", "badge": "ФИЛОСОФИЯ", "title": "Уверенность и успех каждый день", "desc": "Ухоженный вид — это тихое преимущество. Чистые формулы, матовая или контролируемая текстура и выразительные ароматы без лишнего шума.", "img": "images/ed_beard.jpg"}]};
-    const DEFAULT_RITUAL_PAGE = {"navLabel": {"ru": "Ритуал", "en": "Ritual", "az": "Ritual"}, "kicker": "BOY’S/TOYS · 004", "title": {"ru": "ЕЖЕДНЕВНЫЙ\nРИТУАЛ УХОДА", "en": "DAILY\nGROOMING RITUAL", "az": "GÜNDƏLİK\nQULLUQ RİTUALI"}, "subtitle": {"ru": "Четыре простых шага от душа до финальной фиксации, чтобы образ держался весь день.", "en": "Four sharp steps from shower to final hold so your look lasts all day.", "az": "Duşdan son fiksasiyaya qədər dörd sadə addım — gün boyu davam edən görünüş."}, "heroImg": "images/ed_shave.jpg", "items": [{"id": "r1", "badge": "ШАГ 01", "title": "Очищение волос и кожи", "desc": "Начните с шампуня и базового ухода для волос и тела — это снимает остатки стайлинга и готовит волосы к укладке без утяжеления.", "img": "images/ed_care.jpg"}, {"id": "r2", "badge": "ШАГ 02", "title": "Подготовка и бритьё", "desc": "Средства до и после бритья защищают кожу от раздражения, дарят свежесть и оставляют лёгкий ухоженный финиш.", "img": "images/ed_shave.jpg"}, {"id": "r3", "badge": "ШАГ 03", "title": "Уход за бородой", "desc": "Масла, бальзамы и воски смягчают волос, придают аккуратную форму и подчёркивают контур лица.", "img": "images/ed_beard.jpg"}, {"id": "r4", "badge": "ШАГ 04", "title": "Стайлинг и фиксация", "desc": "Выберите глину, пасту, помаду или пудру Boy’s Toys под свою длину волос и нужный блеск — от сухой матовой текстуры до классического блеска.", "img": "images/ed_hair.jpg"}]};
-
-    function trRu(v) {
-      if (v === null || v === undefined) return '';
-      if (typeof v === 'string') return v;
-      if (typeof v === 'object') return v.ru || v.en || v.az || '';
-      return String(v);
-    }
-    function escAttr(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function ensurePagesState() {
-      if (!state.brandPage || typeof state.brandPage !== 'object') {
-        state.brandPage = JSON.parse(JSON.stringify(DEFAULT_BRAND_PAGE));
-      }
-      if (!Array.isArray(state.brandPage.items)) state.brandPage.items = [];
-      if (!state.ritualPage || typeof state.ritualPage !== 'object') {
-        state.ritualPage = JSON.parse(JSON.stringify(DEFAULT_RITUAL_PAGE));
-      }
-      if (!Array.isArray(state.ritualPage.items)) state.ritualPage.items = [];
-    }
-    function renderPageEditor(key, prefix) {
-      ensurePagesState();
-      const p = state[key];
-      document.getElementById(prefix + 'Nav').value = trRu(p.navLabel);
-      document.getElementById(prefix + 'Kicker').value = trRu(p.kicker);
-      document.getElementById(prefix + 'Title').value = trRu(p.title);
-      document.getElementById(prefix + 'Subtitle').value = trRu(p.subtitle);
-      document.getElementById(prefix + 'HeroImg').value = p.heroImg || '';
-      const list = document.getElementById(prefix + 'ItemsList');
-      document.getElementById(prefix + 'Count').textContent = p.items.length;
-      if (!p.items.length) {
-        list.innerHTML = '<div style="font-size:12px;opacity:.6;padding:8px 0;">Нет блоков. Нажмите «+ Добавить».</div>';
-        return;
-      }
-      list.innerHTML = p.items.map((it, idx) => `
-        <div style="border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:12px;background:rgba(255,255,255,0.03);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <b style="font-size:12px;opacity:.85;">#${idx + 1}</b>
-            <button type="button" class="btn danger" style="padding:4px 10px;font-size:11px;" data-del-page="${key}" data-del-idx="${idx}">Удалить</button>
-          </div>
-          <div class="grid2">
-            <div>
-              <label>Метка / год / шаг</label>
-              <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="badge" value="${escAttr(trRu(it.badge))}" />
-            </div>
-            <div>
-              <label>Фото (путь или ссылка)</label>
-              <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="img" value="${escAttr(it.img || '')}" placeholder="images/ed_brand.jpg" />
-            </div>
-          </div>
-          <div style="margin-top:8px;">
-            <label>Название блока</label>
-            <input type="text" data-pg="${key}" data-idx="${idx}" data-fld="title" value="${escAttr(trRu(it.title))}" />
-          </div>
-          <div style="margin-top:8px;">
-            <label>Описание</label>
-            <textarea rows="2" data-pg="${key}" data-idx="${idx}" data-fld="desc">${escAttr(trRu(it.desc))}</textarea>
-          </div>
-        </div>
-      `).join('');
-
-      list.querySelectorAll('[data-del-page]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.delPage;
-          const i = parseInt(btn.dataset.delIdx, 10);
-          state[k].items.splice(i, 1);
-          saveState();
-          renderPageEditor(k, k === 'brandPage' ? 'bp' : 'rp');
-          toast('Блок удалён!');
-        });
-      });
-      list.querySelectorAll('[data-pg]').forEach(inp => {
-        inp.addEventListener('input', () => {
-          const k = inp.dataset.pg;
-          const i = parseInt(inp.dataset.idx, 10);
-          const f = inp.dataset.fld;
-          if (state[k] && state[k].items[i]) state[k].items[i][f] = inp.value;
-        });
-      });
-    }
-    function savePageHeader(key, prefix) {
-      ensurePagesState();
-      state[key].navLabel = document.getElementById(prefix + 'Nav').value.trim();
-      state[key].kicker = document.getElementById(prefix + 'Kicker').value.trim();
-      state[key].title = document.getElementById(prefix + 'Title').value;
-      state[key].subtitle = document.getElementById(prefix + 'Subtitle').value;
-      state[key].heroImg = document.getElementById(prefix + 'HeroImg').value.trim();
-      saveState();
-      toast('Страница сохранена!');
-    }
-    document.getElementById('bpAddItem').addEventListener('click', () => {
-      ensurePagesState();
-      state.brandPage.items.push({ id: 'b' + Date.now(), badge: 'НОВЫЙ', title: 'Новый блок', desc: 'Описание блока', img: '' });
-      saveState(); renderPageEditor('brandPage', 'bp');
-    });
-    document.getElementById('rpAddItem').addEventListener('click', () => {
-      ensurePagesState();
-      state.ritualPage.items.push({ id: 'r' + Date.now(), badge: 'ШАГ', title: 'Новый шаг', desc: 'Описание шага', img: '' });
-      saveState(); renderPageEditor('ritualPage', 'rp');
-    });
-    document.getElementById('bpSaveBtn').addEventListener('click', () => savePageHeader('brandPage', 'bp'));
-    document.getElementById('rpSaveBtn').addEventListener('click', () => savePageHeader('ritualPage', 'rp'));
-
-    // Restore session if already logged in
     try { if (sessionStorage.getItem(SESSION_KEY) === '1') enterAdmin(); } catch (e) {}
   </script>
 </body>
