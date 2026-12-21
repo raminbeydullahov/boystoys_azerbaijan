@@ -46,6 +46,81 @@
     @keyframes bt-gyro { 0%,100%{transform:rotateY(-16deg) rotateX(4deg);} 50%{transform:rotateY(16deg) rotateX(-3deg);} }
     .link-ul { border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
     
+  
+/* ==================== 50 VIDEO PLAYER STYLES & PRODUCT PAGE ==================== */
+.bt-vp-wrap { margin: 0 auto; transition: all 0.25s ease; max-width: 100%; }
+.bt-vp-frame { position: relative; width: 100%; overflow: hidden; background: #000; }
+.bt-vp-frame video, .bt-vp-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+.bt-vp-caption { padding: 10px 14px; font-size: 12px; font-family: ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.bt-vp-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(255,255,255,0.75); font-family: ui-monospace, monospace; font-size: 12px; text-align: center; padding: 16px; background: radial-gradient(circle at center, #202020, #050505); }
+
+.vp-s01 .bt-vp-frame { border: 1px solid #d4d4d4; border-radius: 0; }
+.vp-s02 .bt-vp-frame { border: 4px solid #0f0f0f; border-radius: 0; }
+.vp-s03 .bt-vp-frame { border: 8px solid #0f0f0f; border-radius: 2px; box-shadow: 0 12px 30px rgba(0,0,0,0.22); }
+.vp-s04 .bt-vp-frame { border: 6px double #0f0f0f; padding: 4px; background: #fff; }
+.vp-s05 .bt-vp-frame { border: 4px solid #ef331d; border-radius: 4px; box-shadow: 0 12px 32px rgba(239,51,29,0.25); }
+.vp-s06 .bt-vp-frame { border: 4px solid #0b5df2; border-radius: 6px; box-shadow: 0 12px 32px rgba(11,93,242,0.28); }
+.vp-s07 .bt-vp-frame { border: 4px solid #e6f729; border-radius: 6px; box-shadow: 0 0 28px rgba(230,247,41,0.55); }
+.vp-s08 .bt-vp-frame { border: 1px solid rgba(255,255,255,0.4); border-radius: 18px; box-shadow: 0 18px 45px rgba(0,0,0,0.2); backdrop-filter: blur(18px); }
+.vp-s09 .bt-vp-frame { border: none; border-radius: 14px; box-shadow: 0 28px 65px rgba(0,0,0,0.34); }
+.vp-s10 .bt-vp-frame { border: 3px solid #0f0f0f; box-shadow: 12px 12px 0 #0f0f0f; }
+.vp-s11 { background: #fff; padding: 14px 14px 28px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); border: 1px solid #e5e5e5; }
+.vp-s12 .bt-vp-frame { border-top: 16px dashed #fff; border-bottom: 16px dashed #fff; outline: 4px solid #111; background: #111; }
+.vp-s13 { background: #0a0a0a; color: #f5f5f5; padding: 18px; border-radius: 10px; box-shadow: 0 26px 70px rgba(0,0,0,0.45); }
+.vp-s14 .bt-vp-frame { border-radius: 36px; border: 3px solid #111; }
+.vp-s15 .bt-vp-frame { border: 2px solid #000; filter: grayscale(25%) contrast(1.06); }
+.vp-s16 .bt-vp-frame { border: 4px solid #d4af37; border-radius: 8px; box-shadow: 0 14px 40px rgba(212,175,55,0.32); }
+.vp-s17 .bt-vp-frame { border: 5px solid #9ca3af; border-radius: 10px; box-shadow: inset 0 0 0 2px #f3f4f6, 0 14px 36px rgba(0,0,0,0.28); }
+.vp-s18 .bt-vp-frame { border: 4px solid #b45309; border-radius: 10px; box-shadow: 0 14px 36px rgba(180,83,9,0.28); }
+.vp-s19 .bt-vp-frame { border: 2px solid #22d3ee; border-radius: 10px; box-shadow: 0 0 22px #22d3ee, 0 0 42px rgba(168,85,247,0.5); }
+.vp-s20 .bt-vp-frame { border: 2px solid #ff2e2e; border-radius: 10px; box-shadow: 0 0 24px rgba(255,46,46,0.65); }
+.vp-s21 .bt-vp-frame { border: 2px solid #38bdf8; border-radius: 10px; box-shadow: 0 0 24px rgba(56,189,248,0.65); }
+.vp-s22 { padding: 5px; border-radius: 16px; background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6); }
+.vp-s22 .bt-vp-frame { border-radius: 12px; }
+.vp-s23 { padding: 5px; border-radius: 16px; background: linear-gradient(135deg, #06b6d4, #2563eb); }
+.vp-s23 .bt-vp-frame { border-radius: 12px; }
+.vp-s24 { padding: 5px; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #1e1b4b); box-shadow: 0 16px 40px rgba(168,85,247,0.35); }
+.vp-s24 .bt-vp-frame { border-radius: 12px; }
+.vp-s25 .bt-vp-frame { border: 3px solid #10b981; border-radius: 16px; box-shadow: 0 16px 36px rgba(16,185,129,0.28); }
+.vp-s26 { padding: 14px; background: #0b5df2; color: #fff; background-image: linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px); background-size: 20px 20px; }
+.vp-s27 { padding: 10px; background: #edeae0; border: 2px solid #222; }
+.vp-s28 { padding: 12px; background: #fff; border: 1px solid #000; box-shadow: 0 20px 44px rgba(0,0,0,0.16); }
+.vp-s29 .bt-vp-frame { border: 4px solid #333; box-shadow: 6px 6px 0 #ef331d, -4px -4px 0 #06b6d4; }
+.vp-s30 .bt-vp-frame { border: 6px solid #1f2937; border-radius: 20px; box-shadow: inset 0 0 30px rgba(0,255,140,0.2); }
+.vp-s30 .bt-vp-frame::after { content:''; position:absolute; inset:0; background: repeating-linear-gradient(0deg,rgba(0,0,0,0.16) 0,rgba(0,0,0,0.16) 1px,transparent 1px,transparent 3px); pointer-events:none; }
+.vp-s31 { background: #052e16; color: #4ade80; padding: 10px; border: 2px solid #22c55e; border-radius: 8px; font-family: monospace; }
+.vp-s32 { background: #e5e7eb; padding: 26px 8px 8px; border-radius: 12px; border: 1px solid #9ca3af; box-shadow: 0 18px 40px rgba(0,0,0,0.2); position: relative; }
+.vp-s32::before { content:'● ● ●'; position:absolute; top:6px; left:12px; font-size:10px; color:#6b7280; letter-spacing:3px; }
+.vp-s33 .bt-vp-frame { border: 2px solid #fff; outline: 4px solid #111; box-shadow: 0 0 0 6px #ef331d; }
+.vp-s34 { padding: 14px; background: #18181b; border-radius: 8px; border: 2px solid #3f3f46; box-shadow: 0 22px 50px rgba(0,0,0,0.45); color:#e4e4e7; }
+.vp-s35 .bt-vp-frame { border: 3px dashed #111; border-radius: 12px; }
+.vp-s36 .bt-vp-frame { border: 4px dotted #ef331d; }
+.vp-s37 .bt-vp-frame { clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); border: 3px solid #111; }
+.vp-s38 { position: relative; padding: 10px; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.16); }
+.vp-s39 .bt-vp-frame { border-radius: 16px; transform: translateY(-4px); box-shadow: 0 32px 68px rgba(0,0,0,0.28); }
+.vp-s40 { background: #e8e7e4; padding: 16px; border-radius: 12px; border: 1px solid #d1d0cc; }
+.vp-s41 { background: repeating-linear-gradient(45deg,#111,#111 4px,#1f1f1f 4px,#1f1f1f 8px); padding: 12px; border-radius: 12px; color: #fff; }
+.vp-s42 { background: #1c1018; padding: 14px; border-radius: 12px; border: 1px solid #522d44; color: #f8e8f0; }
+.vp-s43 { background: #fffdf7; padding: 14px; border: 2px solid #d6cbb5; }
+.vp-s44 { background: radial-gradient(circle at 50% 0%, #3a3a3a, #080808); padding: 18px; border-radius: 16px; color: #fff; }
+.vp-s45 .bt-vp-frame { border: 3px solid #e5e7eb; box-shadow: 0 0 0 1px #111, 0 18px 40px rgba(0,0,0,0.25); }
+.vp-s46 .bt-vp-frame { border: 5px solid #000; box-shadow: 10px 10px 0 #e6f729, 20px 20px 0 #ef331d; }
+.vp-s47 .bt-vp-frame { border: 4px solid #f43f5e; box-shadow: 0 0 26px rgba(244,63,94,0.6), inset 0 0 18px rgba(59,130,246,0.4); border-radius: 8px; }
+.vp-s48 { padding: 5px; border-radius: 18px; background: linear-gradient(120deg,#67e8f9,#f0abfc,#fde047,#6ee7b7); }
+.vp-s48 .bt-vp-frame { border-radius: 14px; }
+.vp-s49 { background: #ecebe6; padding: 12px; border-radius: 22px; box-shadow: 10px 10px 22px #c8c6c0, -10px -10px 22px #ffffff; }
+.vp-s49 .bt-vp-frame { border-radius: 14px; }
+.vp-s50 { background: #09090b; padding: 14px; border-radius: 10px; border: 1px solid #27272a; color: #fafafa; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+
+/* Dedicated product detail modal / page */
+.bt-pmodal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.bt-pmodal-backdrop.open { display: flex; }
+.bt-pmodal { position: relative; width: min(1040px, 100%); max-height: 92vh; overflow-y: auto; background: var(--paper, #f3f1eb); color: var(--ink, #0f0f0f); border: 3px solid var(--ink, #0f0f0f); display: grid; grid-template-columns: 1fr 1.05fr; }
+.bt-pmodal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 999px; background: var(--ink, #0f0f0f); color: var(--paper, #fff); font-size: 20px; z-index: 10; cursor: pointer; border: none; }
+.bt-pmodal-left { padding: 24px; border-right: 1px solid var(--line, #cfccc4); display: flex; flex-direction: column; gap: 16px; }
+.bt-pmodal-right { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 820px) { .bt-pmodal { grid-template-columns: 1fr; } .bt-pmodal-left { border-right: none; border-bottom: 1px solid var(--line, #cfccc4); } }
+
   </style>
 </head>
 <body>
@@ -132,6 +207,19 @@
     </section>
 
     <!-- 004 Dark Statement Band -->
+    
+    <!-- Main Page Video Player Section (controlled via admin.html) -->
+    <section id="sVideo" class="rule-b px-4 md:px-10 py-12" style="display:none; background:var(--paper);">
+      <div id="vpHeader" class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest opacity-60">VIDEO / SHOWREEL</div>
+          <h2 id="vpTitle" class="font-display text-4xl md:text-6xl uppercase mt-1"></h2>
+        </div>
+        <p id="vpSub" class="text-sm opacity-75 max-w-md"></p>
+      </div>
+      <div id="mainVideoMount"></div>
+    </section>
+
     <section id="s004" class="text-white grid grid-cols-1 lg:grid-cols-12 items-center px-5 sm:px-8 py-6 gap-4" style="background:var(--dark-band);">
       <div class="hidden lg:block lg:col-span-1 font-mono text-[10px] opacity-50">004</div>
       <div class="lg:col-span-9 flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
@@ -224,8 +312,7 @@
       `).join('');
       pGrid.querySelectorAll('.p-card').forEach(el => {
         el.addEventListener('click', () => {
-          bag++;
-          document.getElementById('bagStatus').textContent = `BAG (${bag}) ↗`;
+          openBtProductPage(Number(el.dataset.idx));
         });
       });
 
@@ -258,9 +345,152 @@
       b.addEventListener('click', () => { lang = b.dataset.slang; renderSite(); });
     });
 
+
+    // Sync live edits saved from admin.html (same browser)
+    try {
+      const savedAdmin = localStorage.getItem('bt_admin_state_v1');
+      if (savedAdmin) {
+        const parsed = JSON.parse(savedAdmin);
+        if (parsed && typeof parsed === 'object') {
+          Object.assign(DATA, parsed);
+        }
+      }
+    } catch (e) {}
+
+    function toEmbedUrl(url) {
+      if (!url) return '';
+      const u = url.trim();
+      const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
+      if (yt) return 'https://www.youtube.com/embed/' + yt[1] + '?rel=0';
+      return '';
+    }
+
+    function renderVideoMarkup(url, opts) {
+      opts = opts || {};
+      const styleId = opts.style || '01';
+      const width = opts.width || 100;
+      const aspect = opts.aspect || '16/9';
+      const align = opts.align || 'center';
+      const margin = align === 'left' ? '0 auto 0 0' : (align === 'right' ? '0 0 0 auto' : '0 auto');
+      const yt = toEmbedUrl(url);
+      const attrs = [
+        opts.controls !== false ? 'controls' : '',
+        opts.autoplay ? 'autoplay' : '',
+        opts.muted ? 'muted' : '',
+        opts.loop ? 'loop' : '',
+        'playsinline'
+      ].filter(Boolean).join(' ');
+      let inner = '';
+      if (!url) {
+        inner = `<div class="bt-vp-placeholder"><span style="font-size:28px;">▶</span><span>Добавьте видео в admin.html</span></div>`;
+      } else if (yt) {
+        inner = `<iframe src="${yt}" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        inner = `<video src="${url}" ${attrs}></video>`;
+      }
+      const cap = opts.caption ? `<div class="bt-vp-caption">${opts.caption}</div>` : '';
+      return `<div class="bt-vp-wrap vp-s${styleId}" style="width:${width}%;margin:${margin};">
+        <div class="bt-vp-frame" style="aspect-ratio:${aspect};">${inner}</div>${cap}
+      </div>`;
+    }
+
+    function renderMainVideo() {
+      const sec = document.getElementById('sVideo');
+      if (!sec) return;
+      const vc = DATA.videoPlayer || { enabled: false };
+      if (!vc.enabled) { sec.style.display = 'none'; return; }
+      sec.style.display = 'block';
+      document.getElementById('vpTitle').textContent = t(vc.title || { ru: 'Видео о продуктах', en: 'Product Video', az: 'Məhsul videosu' });
+      document.getElementById('vpSub').textContent = t(vc.sub || { ru: '', en: '', az: '' });
+      document.getElementById('mainVideoMount').innerHTML = renderVideoMarkup(vc.url || '', {
+        style: vc.style || '01',
+        width: vc.width || 100,
+        aspect: vc.aspect || '16/9',
+        align: vc.align || 'center',
+        controls: vc.controls !== false,
+        autoplay: !!vc.autoplay,
+        muted: vc.muted !== false,
+        loop: !!vc.loop,
+        caption: vc.caption || ''
+      });
+    }
+
+    function openBtProductPage(idx) {
+      const p = DATA.products[idx];
+      if (!p) return;
+      document.getElementById('btProdNum').textContent = '0' + (idx + 1);
+      document.getElementById('btProdTitle').textContent = t(p.name);
+      document.getElementById('btProdPrice').textContent = p.price || '';
+      document.getElementById('btProdSub').textContent = t(p.sub);
+      document.getElementById('btProdDesc').textContent = typeof p.desc === 'object' ? t(p.desc) : (p.desc || '');
+      document.getElementById('btProdImg').src = p.img || '';
+      const specs = [];
+      if (p.volume) specs.push('VOLUME: ' + p.volume);
+      if (p.aroma) specs.push('AROMA: ' + p.aroma);
+      document.getElementById('btProdSpecs').innerHTML = specs.map(s => `<div>${s}</div>`).join('');
+      const vm = document.getElementById('btProdVideoMount');
+      if (p.videoUrl) {
+        const vc = DATA.videoPlayer || {};
+        vm.innerHTML = `<div class="font-mono text-[10px] uppercase opacity-60 mb-2">Видео товара</div>` + renderVideoMarkup(p.videoUrl, {
+          style: p.videoStyle || vc.style || '01',
+          width: 100,
+          aspect: p.videoAspect || '16/9',
+          controls: true
+        });
+      } else {
+        vm.innerHTML = '';
+      }
+      const phone = ((DATA.footer && DATA.footer.phone) || '+994706656560').replace(/\D/g, '') || '994706656560';
+      document.getElementById('btProdWa').href = `https://wa.me/${phone}?text=${encodeURIComponent('Здравствуйте! Интересует: ' + t(p.name))}`;
+      document.getElementById('btProdModal').classList.add('open');
+      try { history.replaceState(null, '', '#product-' + idx); } catch(e) {}
+    }
+
+    function closeBtProductPage() {
+      document.getElementById('btProdModal').classList.remove('open');
+      document.getElementById('btProdVideoMount').innerHTML = '';
+    }
+    document.getElementById('btProdClose').addEventListener('click', closeBtProductPage);
+    document.getElementById('btProdBack').addEventListener('click', closeBtProductPage);
+    document.getElementById('btProdModal').addEventListener('click', e => { if (e.target.id === 'btProdModal') closeBtProductPage(); });
+    document.getElementById('btProdAddBag').addEventListener('click', () => {
+      bag++;
+      document.getElementById('bagStatus').textContent = `BAG (${bag}) ↗`;
+      closeBtProductPage();
+    });
+
     renderSite();
+    renderMainVideo();
     updateClock();
     setInterval(updateClock, 15000);
+    const hm = location.hash.match(/^#product-(\d+)$/); if (hm) openBtProductPage(Number(hm[1]));
   </script>
+
+  <!-- Dedicated Product Detail View with Video -->
+  <div class="bt-pmodal-backdrop" id="btProdModal">
+    <div class="bt-pmodal">
+      <button type="button" class="bt-pmodal-close" id="btProdClose">×</button>
+      <div class="bt-pmodal-left">
+        <div id="btProdImgBox" class="flex items-center justify-center rounded border p-4 bg-white/60" style="min-height:240px;">
+          <img id="btProdImg" src="" alt="" style="max-height:300px;object-fit:contain;" />
+        </div>
+        <div id="btProdVideoMount"></div>
+      </div>
+      <div class="bt-pmodal-right">
+        <div class="font-mono text-[11px] uppercase opacity-60" id="btProdNum"></div>
+        <h2 class="font-display text-4xl md:text-5xl uppercase" id="btProdTitle"></h2>
+        <div class="font-mono text-2xl font-bold" id="btProdPrice"></div>
+        <p class="font-mono text-xs uppercase opacity-75 whitespace-pre-line" id="btProdSub"></p>
+        <p class="text-sm leading-relaxed whitespace-pre-line mt-2" id="btProdDesc"></p>
+        <div id="btProdSpecs" class="border-t pt-3 mt-2 text-xs font-mono space-y-1 opacity-80"></div>
+        <div class="mt-auto pt-4 flex flex-wrap gap-3">
+          <button type="button" id="btProdAddBag" class="px-6 py-3 font-mono text-xs font-bold uppercase cursor-pointer" style="background:var(--ink);color:var(--paper);">+ В корзину</button>
+          <a id="btProdWa" href="https://wa.me/994706656560" target="_blank" rel="noopener noreferrer" class="px-5 py-3 font-mono text-xs font-bold uppercase border" style="border-color:var(--ink);">WhatsApp ↗</a>
+          <button type="button" id="btProdBack" class="px-4 py-3 font-mono text-xs uppercase opacity-75 cursor-pointer">← Назад к каталогу</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
