@@ -413,7 +413,7 @@ const SEED_PRODUCTS = [
       if (/\.(mp4|webm|mov|m4v|ogg|ogv)(\?|#|$)/i.test(u)) return '';
 
       // Already an embed URL for VK / Rutube / YouTube / Vimeo / Dzen / OK / Dailymotion / TikTok / Drive
-      if (/(video_ext\.php|rutube\.ru\/play\/embed|youtube\.com\/embed|player\.vimeo\.com\/video|dzen\.ru\/embed|ok\.ru\/videoembed|dailymotion\.com\/embed|tiktok\.com\/embed|drive\.google\.com\/file\/d\/[^/]+\/preview)/i.test(u)) {
+      if (/(video_ext\.php|rutube\.ru\/play\/embed|youtube\.com\/embed|player\.vimeo\.com\/video|dzen\.ru\/embed|ok\.ru\/videoembed|dailymotion\.com\/embed|tiktok\.com\/embed|drive\.google\.com\/file\/d\/[^/]+\/preview|instagram\.com\/(?:reel|p|tv)\/[^/]+\/embed)/i.test(u)) {
         return u;
       }
 
@@ -448,6 +448,13 @@ const SEED_PRODUCTS = [
       // Dailymotion
       const dm = u.match(/(?:dailymotion\.com\/video|dai\.ly)\/([a-zA-Z0-9]+)/i);
       if (dm) return 'https://www.dailymotion.com/embed/video/' + dm[1];
+
+      // Instagram (reel, reels, p, tv)
+      const ig = u.match(/instagram\.com\/(?:[a-zA-Z0-9._-]+\/)?(reel|reels|p|tv)\/([a-zA-Z0-9_-]+)/i);
+      if (ig) {
+        const kind = ig[1].toLowerCase() === 'reels' ? 'reel' : ig[1].toLowerCase();
+        return 'https://www.instagram.com/' + kind + '/' + ig[2] + '/embed/';
+      }
 
       // Google Drive
       const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
