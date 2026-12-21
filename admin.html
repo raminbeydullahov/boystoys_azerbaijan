@@ -1290,10 +1290,20 @@
 
       const fontOpts = Array.from(document.getElementById('hmHeroFont').options).map(o => `<option value="${esc(o.value)}">${esc(o.value)}</option>`).join('');
       document.getElementById('catCount').textContent = state.categoryCards.length;
-      document.getElementById('catList').innerHTML = state.categoryCards.map((c, idx) => `
+      document.getElementById('catList').innerHTML = state.categoryCards.map((c, idx) => {
+        const ov = (c.bgOverlay !== undefined && c.bgOverlay !== '' && !isNaN(Number(c.bgOverlay))) ? Number(c.bgOverlay) : 35;
+        const hasImg = !!String(c.bgImg || '').trim();
+        const pvBg = hasImg
+          ? `<div style="position:relative;overflow:hidden;border-radius:8px;padding:8px 14px;background:${esc(c.bg || '#0b5df2')};color:${esc(c.text || '#fff')};font-weight:800;display:inline-flex;align-items:center;min-width:140px;">
+               <img src="${esc(c.bgImg)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:${c.bgFit === 'contain' ? 'contain' : 'cover'};object-position:${esc(c.bgPos || 'center')};" />
+               <div style="position:absolute;inset:0;background:${esc(c.bg || '#0b5df2')};opacity:${(Math.max(0, Math.min(95, ov))/100).toFixed(2)};"></div>
+               <span style="position:relative;z-index:1;">#${idx + 1} ${esc(c.name)}</span>
+             </div>`
+          : `<span class="badge" style="background:${esc(c.bg || '#0b5df2')};color:${esc(c.text || '#fff')};font-weight:800;">#${idx + 1} ${esc(c.name)}</span>`;
+        return `
         <div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:#0d111a;margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="badge" style="background:${esc(c.bg || '#0b5df2')};color:${esc(c.text || '#fff')};font-weight:800;">#${idx + 1} ${esc(c.name)}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            ${pvBg}
             <button type="button" class="btn sm danger" data-cat-del="${idx}">Удалить</button>
           </div>
           <div class="grid2">
@@ -1302,7 +1312,7 @@
           </div>
           <div class="grid3">
             <div class="field">
-              <label>Цвет фона категории</label>
+              <label>Цвет фона / тонировки фото</label>
               <div style="display:flex;gap:6px;"><input type="color" data-cc-pick="${idx}" data-cc-pk="bg" value="${/^#[0-9a-f]{6}$/i.test(c.bg || '') ? c.bg : '#0b5df2'}" /><input type="text" data-cc-idx="${idx}" data-cc-k="bg" value="${esc(c.bg || '#0b5df2')}" /></div>
             </div>
             <div class="field">
@@ -1314,12 +1324,51 @@
               <select data-cc-sel="${idx}" data-cc-k="font">${fontOpts}</select>
             </div>
           </div>
-        </div>
-      `).join('');
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);">
+            <div class="grid2">
+              <div class="field">
+                <label>Фото на фоне категории (URL или файл)</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <input type="text" style="flex:1;min-width:140px;" placeholder="https://... или загрузите фото" data-cc-idx="${idx}" data-cc-k="bgImg" value="${esc(c.bgImg || '')}" />
+                  <label class="btn sm" style="cursor:pointer;margin:0;">Загрузить фото<input type="file" accept="image/*" data-cc-file="${idx}" style="display:none;" /></label>
+                  ${hasImg ? `<button type="button" class="btn sm danger" data-cc-clear-img="${idx}">Убрать фото</button>` : ''}
+                </div>
+              </div>
+              <div class="field">
+                <label>Тонировка цветом поверх фото: <b data-cc-ov-lbl="${idx}">${ov}%</b></label>
+                <input type="range" min="0" max="90" step="5" data-cc-ov="${idx}" value="${ov}" style="width:100%;" />
+              </div>
+            </div>
+            <div class="grid2" style="margin-top:6px;">
+              <div class="field">
+                <label>Заполнение фото</label>
+                <select data-cc-sel="${idx}" data-cc-k="bgFit">
+                  <option value="cover">На весь фон (cover)</option>
+                  <option value="contain">Целиком без обрезки (contain)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Позиция фото</label>
+                <select data-cc-sel="${idx}" data-cc-k="bgPos">
+                  <option value="center">По центру</option>
+                  <option value="top">Сверху</option>
+                  <option value="bottom">Снизу</option>
+                  <option value="left">Слева</option>
+                  <option value="right">Справа</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
 
       state.categoryCards.forEach((c, idx) => {
-        const sel = document.querySelector(`[data-cc-sel="${idx}"]`);
+        const sel = document.querySelector(`[data-cc-sel="${idx}"][data-cc-k="font"]`);
         if (sel) sel.value = c.font || 'Oswald';
+        const sFit = document.querySelector(`[data-cc-sel="${idx}"][data-cc-k="bgFit"]`);
+        if (sFit) sFit.value = c.bgFit === 'contain' ? 'contain' : 'cover';
+        const sPos = document.querySelector(`[data-cc-sel="${idx}"][data-cc-k="bgPos"]`);
+        if (sPos) sPos.value = c.bgPos || 'center';
       });
 
       document.querySelectorAll('[data-cc-idx]').forEach(inp => {
@@ -1341,6 +1390,36 @@
         sel.addEventListener('change', () => {
           const i = Number(sel.dataset.ccSel);
           if (state.categoryCards[i]) state.categoryCards[i][sel.dataset.ccK] = sel.value;
+        });
+      });
+      document.querySelectorAll('[data-cc-ov]').forEach(rg => {
+        rg.addEventListener('input', () => {
+          const i = Number(rg.dataset.ccOv);
+          if (state.categoryCards[i]) state.categoryCards[i].bgOverlay = Number(rg.value);
+          const lbl = document.querySelector(`[data-cc-ov-lbl="${i}"]`);
+          if (lbl) lbl.textContent = rg.value + '%';
+        });
+      });
+      document.querySelectorAll('[data-cc-file]').forEach(fi => {
+        fi.addEventListener('change', () => {
+          const i = Number(fi.dataset.ccFile);
+          const file = fi.files && fi.files[0];
+          if (!file || !state.categoryCards[i]) return;
+          readImageFile(file, url => {
+            state.categoryCards[i].bgImg = url;
+            saveState(); renderCatTab();
+            toast('Фото категории загружено!');
+          });
+        });
+      });
+      document.querySelectorAll('[data-cc-clear-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.ccClearImg);
+          if (state.categoryCards[i]) {
+            state.categoryCards[i].bgImg = '';
+            saveState(); renderCatTab();
+            toast('Фото категории убрано');
+          }
         });
       });
       document.querySelectorAll('[data-cat-del]').forEach(btn => {

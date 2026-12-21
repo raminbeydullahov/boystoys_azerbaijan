@@ -307,17 +307,42 @@
   
     /* Colored Category Cards */
     .bt-cat-card {
+      position: relative;
+      overflow: hidden;
       padding: 28px 22px;
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 190px;
+      min-height: 210px;
       text-decoration: none;
       transition: transform .2s ease, filter .2s ease;
     }
     .bt-cat-card:hover { filter: brightness(1.06); transform: translateY(-2px); }
+    .bt-cat-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bt-cat-card-ov {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .bt-cat-card-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      flex: 1;
+    }
 
     /* 69 Animated Non-Blocking Floating Stickers Layer */
     #btStickerLayer {
@@ -947,11 +972,22 @@
               document.head.appendChild(lk);
             }
             const _href = 'catalog.html?cat=' + encodeURIComponent(_nm);
-            return '<a href="' + _href + '" class="bt-cat-card" style="background:' + (c.bg || '#0b5df2') + ';color:' + (c.text || '#ffffff') + ';font-family:\'' + _ff + '\',Oswald,sans-serif;">' +
+            const _bgCol = c.bg || '#0b5df2';
+            const _bgImg = String(c.bgImg || '').trim();
+            const _bgFit = c.bgFit === 'contain' ? 'contain' : 'cover';
+            const _bgPos = c.bgPos || 'center';
+            const _ovNum = (c.bgOverlay !== undefined && c.bgOverlay !== '' && !isNaN(Number(c.bgOverlay))) ? Math.max(0, Math.min(95, Number(c.bgOverlay))) : 35;
+            const _imgHtml = _bgImg
+              ? '<img class="bt-cat-card-bg" src="' + _bgImg.replace(/"/g, '&quot;') + '" alt="" style="object-fit:' + _bgFit + ';object-position:' + _bgPos + ';" />' +
+                '<div class="bt-cat-card-ov" style="background:' + _bgCol + ';opacity:' + (_ovNum / 100).toFixed(2) + ';"></div>'
+              : '';
+            return '<a href="' + _href + '" class="bt-cat-card" style="background:' + _bgCol + ';color:' + (c.text || '#ffffff') + ';font-family:\'' + _ff + '\',Oswald,sans-serif;">' +
+              _imgHtml +
+              '<div class="bt-cat-card-body">' +
               '<div class="font-mono text-[10px] opacity-75">0' + (i + 1) + '</div>' +
               '<div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">' + String(_nm).replace(/</g,'&lt;') + '</h3>' +
               (c.sub ? '<p class="font-mono text-[11px] opacity-85 mt-2">' + String(c.sub).replace(/</g,'&lt;') + '</p>' : '') + '</div>' +
-              '<div class="font-mono text-xs font-bold uppercase">Смотреть →</div></a>';
+              '<div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>';
           }).join('');
         }
       } catch (e) {}
