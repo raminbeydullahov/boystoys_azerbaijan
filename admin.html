@@ -331,16 +331,56 @@
             <div class="field">
               <label>Шрифт надписи</label>
               <select id="hmBrandFont">
-                <option value="Anton">Anton (как сейчас)</option>
-                <option value="Bebas Neue">Bebas Neue (журнальный)</option>
-                <option value="Oswald">Oswald (брутальный)</option>
-                <option value="Montserrat">Montserrat (жирный)</option>
-                <option value="Playfair Display">Playfair Display (классика)</option>
-                <option value="Cinzel">Cinzel (люкс)</option>
-                <option value="Orbitron">Orbitron (неон / техно)</option>
-                <option value="Unbounded">Unbounded (широкий)</option>
-                <option value="Russo One">Russo One (мощный)</option>
-                <option value="Inter">Inter (минимализм)</option>
+                <option value="Inter">Inter — Минимализм, универсальный</option>
+                <option value="Roboto">Roboto — Чистый современный</option>
+                <option value="Montserrat">Montserrat — Жирный геометричный</option>
+                <option value="Open Sans">Open Sans — Лёгкий читаемый</option>
+                <option value="Lato">Lato — Мягкий деловой</option>
+                <option value="Oswald">Oswald — Высокий брутальный</option>
+                <option value="Raleway">Raleway — Элегантный тонкий</option>
+                <option value="Nunito">Nunito — Округлый дружелюбный</option>
+                <option value="Ubuntu">Ubuntu — Характерный техно</option>
+                <option value="Playfair Display">Playfair Display — Журнальный с засечками</option>
+                <option value="Merriweather">Merriweather — Классический книжный</option>
+                <option value="PT Sans">PT Sans — Строгий русский</option>
+                <option value="PT Serif">PT Serif — Редакционный антиква</option>
+                <option value="Rubik">Rubik — Современный мягкий</option>
+                <option value="Work Sans">Work Sans — Аккуратный гротеск</option>
+                <option value="Noto Sans">Noto Sans — Полный RU/EN/AZ</option>
+                <option value="Noto Serif">Noto Serif — Антиква RU/EN/AZ</option>
+                <option value="Manrope">Manrope — Премиальный баланс</option>
+                <option value="Mulish">Mulish — Гладкий стильный</option>
+                <option value="Fira Sans">Fira Sans — Динамичный чёткий</option>
+                <option value="Comfortaa">Comfortaa — Футуристично-округлый</option>
+                <option value="Russo One">Russo One — Мощный плакатный</option>
+                <option value="Unbounded">Unbounded — Широкий трендовый</option>
+                <option value="Jost">Jost — Геометричный Баухаус</option>
+                <option value="Vollkorn">Vollkorn — Плотный журнальный</option>
+                <option value="Cormorant Garamond">Cormorant Garamond — Высокая мода</option>
+                <option value="Cormorant Infant">Cormorant Infant — Утончённая классика</option>
+                <option value="Bitter">Bitter — Газетный уверенный</option>
+                <option value="Arimo">Arimo — Строгий без засечек</option>
+                <option value="Tinos">Tinos — Классический строгий</option>
+                <option value="IBM Plex Sans">IBM Plex Sans — Инженерный премиум</option>
+                <option value="IBM Plex Serif">IBM Plex Serif — Техно-классика</option>
+                <option value="IBM Plex Mono">IBM Plex Mono — Моноширинный стиль</option>
+                <option value="JetBrains Mono">JetBrains Mono — Код / студия</option>
+                <option value="Source Serif 4">Source Serif 4 — Книжный премиум</option>
+                <option value="Exo 2">Exo 2 — Футуризм / авто</option>
+                <option value="Cuprum">Cuprum — Узкий плакатный</option>
+                <option value="Yeseva One">Yeseva One — Выразительный заголовок</option>
+                <option value="Pacifico">Pacifico — Рукописная волна</option>
+                <option value="Lobster">Lobster — Ретро-логотип</option>
+                <option value="Caveat">Caveat — Живой маркер</option>
+                <option value="Marck Script">Marck Script — Каллиграфия</option>
+                <option value="Bad Script">Bad Script — Лёгкий почерк</option>
+                <option value="Press Start 2P">Press Start 2P — Пиксельный ретро</option>
+                <option value="Alice">Alice — Сказочная антиква</option>
+                <option value="Poiret One">Poiret One — Арт-деко тонкий</option>
+                <option value="Jura">Jura — Кибер / спорт</option>
+                <option value="Philosopher">Philosopher — Люкс с характером</option>
+                <option value="El Messiri">El Messiri — Восточный премиум</option>
+                <option value="Tenor Sans">Tenor Sans — Фэшн-журнал</option>
               </select>
             </div>
             <div class="field">
@@ -385,6 +425,112 @@
             <div class="field"><label>Подпись / мета</label><input id="hmMeta" type="text" /></div>
             <div class="field"><label>Кнопка на первом экране</label><input id="hmCta" type="text" /></div>
             <div class="field"><label>Координаты / город</label><input id="hmCoords" type="text" /></div>
+          </div>
+
+          
+          <h3>Левая зона рядом с главным фото: текст / плёночная лента / 50 шрифтов</h3>
+          <div class="grid3">
+            <div class="field">
+              <label>Что показывать слева от фото</label>
+              <select id="hmLeftMode">
+                <option value="text">Только текст</option>
+                <option value="filmstrip">Только плёночная лента (едет вправо)</option>
+                <option value="both">Текст сверху + плёночная лента снизу</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Шрифт текста (50 шрифтов RU / EN / AZ)</label>
+              <select id="hmHeroFont">
+                <option value="Inter">Inter — Минимализм, универсальный</option>
+                <option value="Roboto">Roboto — Чистый современный</option>
+                <option value="Montserrat">Montserrat — Жирный геометричный</option>
+                <option value="Open Sans">Open Sans — Лёгкий читаемый</option>
+                <option value="Lato">Lato — Мягкий деловой</option>
+                <option value="Oswald">Oswald — Высокий брутальный</option>
+                <option value="Raleway">Raleway — Элегантный тонкий</option>
+                <option value="Nunito">Nunito — Округлый дружелюбный</option>
+                <option value="Ubuntu">Ubuntu — Характерный техно</option>
+                <option value="Playfair Display">Playfair Display — Журнальный с засечками</option>
+                <option value="Merriweather">Merriweather — Классический книжный</option>
+                <option value="PT Sans">PT Sans — Строгий русский</option>
+                <option value="PT Serif">PT Serif — Редакционный антиква</option>
+                <option value="Rubik">Rubik — Современный мягкий</option>
+                <option value="Work Sans">Work Sans — Аккуратный гротеск</option>
+                <option value="Noto Sans">Noto Sans — Полный RU/EN/AZ</option>
+                <option value="Noto Serif">Noto Serif — Антиква RU/EN/AZ</option>
+                <option value="Manrope">Manrope — Премиальный баланс</option>
+                <option value="Mulish">Mulish — Гладкий стильный</option>
+                <option value="Fira Sans">Fira Sans — Динамичный чёткий</option>
+                <option value="Comfortaa">Comfortaa — Футуристично-округлый</option>
+                <option value="Russo One">Russo One — Мощный плакатный</option>
+                <option value="Unbounded">Unbounded — Широкий трендовый</option>
+                <option value="Jost">Jost — Геометричный Баухаус</option>
+                <option value="Vollkorn">Vollkorn — Плотный журнальный</option>
+                <option value="Cormorant Garamond">Cormorant Garamond — Высокая мода</option>
+                <option value="Cormorant Infant">Cormorant Infant — Утончённая классика</option>
+                <option value="Bitter">Bitter — Газетный уверенный</option>
+                <option value="Arimo">Arimo — Строгий без засечек</option>
+                <option value="Tinos">Tinos — Классический строгий</option>
+                <option value="IBM Plex Sans">IBM Plex Sans — Инженерный премиум</option>
+                <option value="IBM Plex Serif">IBM Plex Serif — Техно-классика</option>
+                <option value="IBM Plex Mono">IBM Plex Mono — Моноширинный стиль</option>
+                <option value="JetBrains Mono">JetBrains Mono — Код / студия</option>
+                <option value="Source Serif 4">Source Serif 4 — Книжный премиум</option>
+                <option value="Exo 2">Exo 2 — Футуризм / авто</option>
+                <option value="Cuprum">Cuprum — Узкий плакатный</option>
+                <option value="Yeseva One">Yeseva One — Выразительный заголовок</option>
+                <option value="Pacifico">Pacifico — Рукописная волна</option>
+                <option value="Lobster">Lobster — Ретро-логотип</option>
+                <option value="Caveat">Caveat — Живой маркер</option>
+                <option value="Marck Script">Marck Script — Каллиграфия</option>
+                <option value="Bad Script">Bad Script — Лёгкий почерк</option>
+                <option value="Press Start 2P">Press Start 2P — Пиксельный ретро</option>
+                <option value="Alice">Alice — Сказочная антиква</option>
+                <option value="Poiret One">Poiret One — Арт-деко тонкий</option>
+                <option value="Jura">Jura — Кибер / спорт</option>
+                <option value="Philosopher">Philosopher — Люкс с характером</option>
+                <option value="El Messiri">El Messiri — Восточный премиум</option>
+                <option value="Tenor Sans">Tenor Sans — Фэшн-журнал</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Цвет текста первого экрана</label>
+              <div style="display:flex;gap:6px;"><input type="color" id="hmHeroColorPick" value="#0f0f0f" /><input id="hmHeroColor" type="text" placeholder="#0f0f0f" /></div>
+            </div>
+          </div>
+          <div class="grid3">
+            <div class="field">
+              <label>Размер заголовка (макс): <b id="hmHeroSizeVal">120px</b></label>
+              <input id="hmHeroSize" type="range" min="48" max="160" value="120" style="width:100%;margin-top:8px;" />
+            </div>
+            <div class="field">
+              <label>Откуда брать кадры плёнки</label>
+              <select id="hmFilmSource">
+                <option value="products">Автоматически из товаров каталога</option>
+                <option value="custom">Свои кадры / товары (редактор ниже)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Скорость и стиль плёнки</label>
+              <div style="display:flex;gap:6px;">
+                <select id="hmFilmSpeed" style="flex:1;">
+                  <option value="36">Медленно</option>
+                  <option value="22">Средне</option>
+                  <option value="12">Быстро</option>
+                </select>
+                <select id="hmFilmTheme" style="flex:1;">
+                  <option value="dark">Тёмная плёнка</option>
+                  <option value="light">Светлая плёнка</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="filmFramesBox" style="background:#0d111a;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <b style="font-size:13px;color:var(--accent);">Кадры плёночной ленты (<span id="filmFramesCount">0</span>)</b>
+              <button type="button" class="btn sm primary" id="addFilmFrameBtn">+ Добавить кадр / товар</button>
+            </div>
+            <div id="filmFramesList" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
           <h3>Блок «О бренде» (превью на главной)</h3>
@@ -1076,6 +1222,17 @@
       document.getElementById('hmMeta').value = trRu(state.hero.meta);
       document.getElementById('hmCta').value = trRu(state.hero.cta);
       document.getElementById('hmCoords').value = state.hero.coords || '';
+      document.getElementById('hmLeftMode').value = state.hero.leftMode || 'text';
+      document.getElementById('hmHeroFont').value = state.hero.font || 'Oswald';
+      document.getElementById('hmHeroColor').value = state.hero.textColor || '';
+      if (state.hero.textColor && /^#[0-9a-f]{6}$/i.test(state.hero.textColor)) document.getElementById('hmHeroColorPick').value = state.hero.textColor;
+      document.getElementById('hmHeroSize').value = state.hero.fontSize || 120;
+      document.getElementById('hmHeroSizeVal').textContent = (state.hero.fontSize || 120) + 'px';
+      document.getElementById('hmFilmSource').value = state.hero.filmSource || 'products';
+      document.getElementById('hmFilmSpeed').value = String(state.hero.filmSpeed || 22);
+      document.getElementById('hmFilmTheme').value = state.hero.filmTheme || 'dark';
+      if (!Array.isArray(state.hero.filmFrames)) state.hero.filmFrames = [];
+      renderFilmFrames();
       document.getElementById('hmMTitle').value = trRu(state.manifesto.title);
       document.getElementById('hmMDesc').value = trRu(state.manifesto.desc);
       document.getElementById('hmBsHeading').value = trRu(state.bestsellersHeading || 'Бестселлеры');
@@ -1127,6 +1284,13 @@
       state.hero.meta = document.getElementById('hmMeta').value.trim();
       state.hero.cta = document.getElementById('hmCta').value.trim();
       state.hero.coords = document.getElementById('hmCoords').value.trim();
+      state.hero.leftMode = document.getElementById('hmLeftMode').value;
+      state.hero.font = document.getElementById('hmHeroFont').value;
+      state.hero.textColor = document.getElementById('hmHeroColor').value.trim();
+      state.hero.fontSize = Number(document.getElementById('hmHeroSize').value) || 120;
+      state.hero.filmSource = document.getElementById('hmFilmSource').value;
+      state.hero.filmSpeed = Number(document.getElementById('hmFilmSpeed').value) || 22;
+      state.hero.filmTheme = document.getElementById('hmFilmTheme').value;
       state.manifesto.title = document.getElementById('hmMTitle').value;
       state.manifesto.desc = document.getElementById('hmMDesc').value;
       state.bestsellersHeading = document.getElementById('hmBsHeading').value.trim();
@@ -1167,6 +1331,52 @@
       document.getElementById('hmLogoPrev').style.display = 'none';
       document.getElementById('hmLogoMode').value = 'text';
     });
+
+    
+    function renderFilmFrames() {
+      if (!Array.isArray(state.hero.filmFrames)) state.hero.filmFrames = [];
+      const list = state.hero.filmFrames;
+      document.getElementById('filmFramesCount').textContent = list.length;
+      document.getElementById('filmFramesList').innerHTML = list.map((fr, idx) => `
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;background:#131823;">
+          <input type="text" data-ff-idx="${idx}" data-ff-k="title" value="${esc(fr.title || '')}" placeholder="Название кадра / товара" />
+          <input type="text" data-ff-idx="${idx}" data-ff-k="img" value="${esc(fr.img || '')}" placeholder="images/p23_1.jpg или ссылка" />
+          <div style="display:flex;gap:6px;">
+            <input type="file" accept="image/*" data-ff-file="${idx}" style="width:120px;padding:4px;font-size:11px;" />
+            <button type="button" class="btn sm danger" data-ff-del="${idx}">✕</button>
+          </div>
+        </div>
+      `).join('') || '<div style="font-size:12px;color:var(--muted);">Кадры не добавлены — нажмите «+ Добавить кадр / товар» или выберите источник «Автоматически из товаров каталога».</div>';
+
+      document.querySelectorAll('[data-ff-idx]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.dataset.ffIdx);
+          if (state.hero.filmFrames[i]) state.hero.filmFrames[i][inp.dataset.ffK] = inp.value;
+        });
+      });
+      document.querySelectorAll('[data-ff-file]').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0]; if (!f) return;
+          const i = Number(inp.dataset.ffFile);
+          readImageFile(f, url => {
+            if (state.hero.filmFrames[i]) { state.hero.filmFrames[i].img = url; renderFilmFrames(); }
+          });
+        });
+      });
+      document.querySelectorAll('[data-ff-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hero.filmFrames.splice(Number(btn.dataset.ffDel), 1);
+          saveState(); renderFilmFrames();
+        });
+      });
+    }
+    document.getElementById('addFilmFrameBtn').addEventListener('click', () => {
+      if (!Array.isArray(state.hero.filmFrames)) state.hero.filmFrames = [];
+      state.hero.filmFrames.push({ title: 'Новый товар', img: 'images/ed_hair.jpg', href: 'catalog.html' });
+      saveState(); renderFilmFrames();
+    });
+    document.getElementById('hmHeroSize').addEventListener('input', e => { document.getElementById('hmHeroSizeVal').textContent = e.target.value + 'px'; });
+    document.getElementById('hmHeroColorPick').addEventListener('input', e => { document.getElementById('hmHeroColor').value = e.target.value; });
 
     document.getElementById('saveHomePhotosBtn').addEventListener('click', () => {
       state.hero.heroImg = document.getElementById('imgHero').value.trim();

@@ -119,6 +119,107 @@
 .bt-pmodal-left { padding: 24px; border-right: 1px solid var(--line, #cfccc4); display: flex; flex-direction: column; gap: 16px; }
 .bt-pmodal-right { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 820px) { .bt-pmodal { grid-template-columns: 1fr; } .bt-pmodal-left { border-right: none; border-bottom: 1px solid var(--line, #cfccc4); } }
+  
+    /* Cinema Filmstrip Auto-Scroll Right */
+    .bt-filmstrip-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 2px solid #222;
+      background: #0b0b0d;
+      padding: 0;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      position: relative;
+    }
+    .bt-filmstrip-perf {
+      height: 16px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 10px,
+        rgba(243,241,235,0.85) 10px,
+        rgba(243,241,235,0.85) 26px,
+        transparent 26px,
+        transparent 38px
+      );
+      background-size: 38px 10px;
+      background-repeat: repeat-x;
+      background-position: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .bt-filmstrip-perf.bottom {
+      border-bottom: 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .bt-filmstrip-track {
+      display: flex;
+      gap: 14px;
+      padding: 12px 14px;
+      width: max-content;
+      animation: btFilmRight var(--bt-film-speed, 22s) linear infinite;
+      will-change: transform;
+    }
+    .bt-filmstrip-wrap:hover .bt-filmstrip-track {
+      animation-play-state: paused;
+    }
+    @keyframes btFilmRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .bt-film-frame {
+      width: 158px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #17171b;
+      border: 1px solid rgba(255,255,255,0.16);
+      text-decoration: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease;
+    }
+    .bt-film-frame:hover { transform: scale(1.04); border-color: var(--acid); }
+    .bt-film-frame img {
+      width: 100%;
+      height: 156px;
+      object-fit: cover;
+      display: block;
+      background: #202026;
+    }
+    .bt-film-cap {
+      padding: 7px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.03em;
+    }
+    .bt-filmstrip-wrap.light {
+      background: #f3f1eb;
+      border-color: #111;
+    }
+    .bt-filmstrip-wrap.light .bt-filmstrip-perf {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 10px,
+        #111 10px,
+        #111 26px,
+        transparent 26px,
+        transparent 38px
+      );
+      border-color: rgba(0,0,0,0.1);
+    }
+    .bt-filmstrip-wrap.light .bt-film-frame {
+      background: #fff;
+      color: #0f0f0f;
+      border-color: #232323;
+    }
+
   </style>
 </head>
 <body>
@@ -151,7 +252,8 @@
       <div class="hidden lg:flex flex-col justify-between items-center py-4 lg:col-span-1 font-mono text-[10px] opacity-60"><span>001</span><span>—001</span></div>
       <div class="col-span-1 lg:col-span-11 px-5 sm:px-8 pt-6 pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-6 pt-2">
+          <div class="lg:col-span-6 pt-2 flex flex-col gap-5">
+            <div id="heroTextBlock">
             <h1 class="font-display text-[clamp(62px,10.5vw,148px)]">
               <span id="hw1" class="block"></span>
               <span id="hw2" class="block"></span>
@@ -160,6 +262,12 @@
             <p id="hDesc" class="mt-5 text-sm sm:text-[15px] leading-snug max-w-xs opacity-90"></p>
             <div id="hMeta" class="mt-4 font-mono text-[9.5px] uppercase tracking-wider opacity-65 whitespace-pre-line"></div>
             <a href="#s003" id="hCta" class="inline-block mt-4 text-xs font-bold link-ul"></a>
+            </div>
+            <div id="heroFilmstrip" class="bt-filmstrip-wrap" style="display:none;">
+              <div class="bt-filmstrip-perf"></div>
+              <div id="heroFilmTrack" class="bt-filmstrip-track"></div>
+              <div class="bt-filmstrip-perf bottom"></div>
+            </div>
           </div>
           <div class="lg:col-span-6 relative">
             <span class="crosshair hidden sm:inline-block absolute -top-2 -left-2 z-20"></span>
@@ -391,6 +499,64 @@
       document.getElementById('hMeta').textContent = t(DATA.hero.meta);
       document.getElementById('hCta').textContent = t(DATA.hero.cta);
       document.getElementById('hCoords').textContent = DATA.hero.coords;
+      // Hero left-zone mode (text / filmstrip / both) + 50-font Cyrillic support
+      try {
+        const _h = DATA.hero || {};
+        const _hMode = _h.leftMode || 'text';
+        const _txtBox = document.getElementById('heroTextBlock');
+        const _filmBox = document.getElementById('heroFilmstrip');
+        const _filmTrack = document.getElementById('heroFilmTrack');
+        const _h1 = _txtBox ? _txtBox.querySelector('h1') : null;
+
+        if (_h1 && _h.font) {
+          const _ff = _h.font;
+          if (!document.getElementById('btDynHeroFont_' + _ff.replace(/\s+/g, ''))) {
+            const lk = document.createElement('link');
+            lk.id = 'btDynHeroFont_' + _ff.replace(/\s+/g, '');
+            lk.rel = 'stylesheet';
+            lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(_ff) + ':wght@400;600;700;800;900&display=swap';
+            document.head.appendChild(lk);
+          }
+          _h1.style.fontFamily = "'" + _ff + "', 'Anton', Impact, sans-serif";
+        }
+        if (_h1 && _h.fontSize) {
+          _h1.style.fontSize = 'clamp(42px, ' + (Number(_h.fontSize) / 10).toFixed(1) + 'vw, ' + Number(_h.fontSize) + 'px)';
+        }
+        if (_txtBox && _h.textColor) _txtBox.style.color = _h.textColor;
+
+        if (_txtBox) _txtBox.style.display = (_hMode === 'filmstrip') ? 'none' : '';
+        if (_filmBox && _filmTrack) {
+          if (_hMode === 'filmstrip' || _hMode === 'both') {
+            _filmBox.style.display = 'block';
+            _filmBox.classList.toggle('light', _h.filmTheme === 'light');
+            _filmBox.style.setProperty('--bt-film-speed', (_h.filmSpeed || 22) + 's');
+            let _frames = [];
+            if (_h.filmSource === 'custom' && Array.isArray(_h.filmFrames) && _h.filmFrames.length) {
+              _frames = _h.filmFrames;
+            } else {
+              _frames = (DATA.products || []).slice(0, 12).map(p => ({
+                title: (typeof p.name === 'object') ? (p.name[lang] || p.name.ru || '') : (p.title || p.name || ''),
+                img: p.img || (Array.isArray(p.imgs) && p.imgs[0]) || 'images/ed_hair.jpg',
+                href: 'catalog.html'
+              }));
+            }
+            if (!_frames.length) {
+              _frames = [{ title: 'BOY’S/TOYS', img: _h.heroImg || 'images/ed_hair.jpg', href: 'catalog.html' }];
+            }
+            const _build = arr => arr.map(fr => {
+              const im = fr.img || 'images/ed_hair.jpg';
+              const tt = fr.title || '';
+              const hr = fr.href || 'catalog.html';
+              return '<a class="bt-film-frame" href="' + hr + '"><img src="' + im + '" alt="" onerror="this.src=\'images/ed_hair.jpg\'" /><div class="bt-film-cap">' + String(tt).replace(/</g,'&lt;') + '</div></a>';
+            }).join('');
+            // Duplicate frames so continuous right-scroll loop is seamless
+            _filmTrack.innerHTML = _build(_frames) + _build(_frames);
+          } else {
+            _filmBox.style.display = 'none';
+          }
+        }
+      } catch (e) {}
+
       document.getElementById('heroImg').src = DATA.hero.heroImg;
       document.getElementById('figImg').src = DATA.hero.figImg;
       document.getElementById('footPortrait').src = DATA.hero.portraitImg;
