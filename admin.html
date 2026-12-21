@@ -169,6 +169,23 @@
       display: flex; align-items: center; gap: 10px; padding: 11px 14px;
       border: 1px solid var(--line); border-radius: 10px; background: #0d111a; cursor: pointer;
     }
+  
+    /* Cartoon internal SVG animations */
+    .ct-inner-flicker { transform-origin: center bottom; animation: ctFlicker .45s ease-in-out infinite alternate; }
+    @keyframes ctFlicker { 0% { transform: scale(0.88); opacity: .85; } 100% { transform: scale(1.12); opacity: 1; } }
+    .ct-bulb { animation: ctBulb 1.1s ease-in-out infinite alternate; }
+    @keyframes ctBulb { 0% { opacity: .25; } 100% { opacity: 1; } }
+    .ct-wing-l { transform-origin: 30px 32px; animation: ctFlapL .45s ease-in-out infinite alternate; }
+    .ct-wing-r { transform-origin: 34px 32px; animation: ctFlapR .45s ease-in-out infinite alternate; }
+    @keyframes ctFlapL { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.55); } }
+    @keyframes ctFlapR { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.55); } }
+    .ct-snip { transform-origin: 32px 32px; animation: ctSnip1 .9s ease-in-out infinite alternate; }
+    .ct-snip2 { transform-origin: 32px 32px; animation: ctSnip2 .9s ease-in-out infinite alternate; }
+    @keyframes ctSnip1 { 0% { transform: rotate(-10deg); } 100% { transform: rotate(8deg); } }
+    @keyframes ctSnip2 { 0% { transform: rotate(10deg); } 100% { transform: rotate(-8deg); } }
+    .ct-barber-stripes { animation: ctBarber 1.8s linear infinite; }
+    @keyframes ctBarber { 0% { transform: translateY(-10px); } 100% { transform: translateY(10px); } }
+
   </style>
 </head>
 <body>
@@ -766,37 +783,68 @@
       </section>
 
       
-      <!-- TAB 8: 69 ANIMATED STICKERS -->
+      <!-- TAB 8: 69 CARTOON SVG ANIMATIONS + CUSTOM TEXT -->
       <section class="pane" id="pane-stickers">
         <div class="box">
-          <h2>Анимационные наклейки для праздников и скидок (69 шт.)</h2>
-          <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Наклейки плавно ходят и парят поверх главной страницы, но <b>не мешают нажимать на кнопки и листать сайт</b> (<code>pointer-events: none</code>). Можно включить сразу несколько штук!</p>
-          <div class="grid4" style="margin-bottom:16px;">
+          <h2>Мультяшные анимации (69 шт., без эмодзи) и свой текст</h2>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Все 69 штук — <b>реальные анимированные мультяшные SVG-рисунки</b> (огонь, молния, снежинка, ёлка, бабочка, барбер-столб, ножницы, сердце, салют и др.), а также можно включить <b>свой текст вместо анимации</b>. Ничему на сайте не мешают (<code>pointer-events: none</code>).</p>
+          <div class="grid4" style="margin-bottom:14px;">
             <div class="field">
-              <label>Статус наклеек</label>
+              <label>Статус</label>
               <select id="stkEnabled"><option value="0">Выключены</option><option value="1">Включены на главной</option></select>
             </div>
             <div class="field">
-              <label>Размер: <b id="stkSizeVal">34px</b></label>
-              <input id="stkSize" type="range" min="18" max="72" value="34" style="width:100%;margin-top:8px;" />
+              <label>Режим отображения</label>
+              <select id="stkMode">
+                <option value="svg">Только мультяшные анимации</option>
+                <option value="text">Только свой текст (вместо анимации)</option>
+                <option value="both">Мультики + свой текст вместе</option>
+              </select>
             </div>
             <div class="field">
-              <label>Скорость</label>
-              <select id="stkSpeed"><option value="slow">Медленно</option><option value="medium">Средне</option><option value="fast">Быстро</option></select>
+              <label>Размер: <b id="stkSizeVal">44px</b></label>
+              <input id="stkSize" type="range" min="22" max="86" value="44" style="width:100%;margin-top:8px;" />
             </div>
             <div class="field">
-              <label>Количество на экране: <b id="stkDensVal">12</b></label>
-              <input id="stkDensity" type="range" min="3" max="30" value="12" style="width:100%;margin-top:8px;" />
+              <label>Скорость и количество (<b id="stkDensVal">10</b>)</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <select id="stkSpeed" style="flex:1;"><option value="slow">Медленно</option><option value="medium">Средне</option><option value="fast">Быстро</option></select>
+                <input id="stkDensity" type="range" min="3" max="28" value="10" style="flex:1;" />
+              </div>
             </div>
           </div>
+
+          <div style="background:#0d111a;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;">
+            <b style="font-size:13px;color:var(--accent);display:block;margin-bottom:8px;">Свой текст вместо анимации (для скидок, праздников, объявлений)</b>
+            <div class="grid4">
+              <div class="field" style="grid-column:span 2;"><label>Текст на экране</label><input id="stkCustomText" type="text" placeholder="Например: СКИДКА -30% · НОВЫЙ ГОД!" /></div>
+              <div class="field">
+                <label>Движение текста</label>
+                <select id="stkTextAnim">
+                  <option value="drift">Плывёт вправо</option>
+                  <option value="fall">Падает сверху</option>
+                  <option value="float">Парит вверх</option>
+                  <option value="pulse">Пульсирует</option>
+                  <option value="bounce">Подпрыгивает</option>
+                  <option value="sway">Качается</option>
+                </select>
+              </div>
+              <div class="field"><label>Шрифт текста</label><select id="stkTextFont"></select></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Цвет фона текста</label><div style="display:flex;gap:6px;"><input type="color" id="stkTextBgPick" value="#0f0f0f" /><input id="stkTextBg" type="text" value="#0f0f0f" /></div></div>
+              <div class="field"><label>Цвет букв</label><div style="display:flex;gap:6px;"><input type="color" id="stkTextColPick" value="#e6f729" /><input id="stkTextCol" type="text" value="#e6f729" /></div></div>
+            </div>
+          </div>
+
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-            <button type="button" class="btn sm primary" id="stkSaveBtn">Сохранить наклейки</button>
+            <button type="button" class="btn sm primary" id="stkSaveBtn">Сохранить анимации / текст</button>
             <button type="button" class="btn sm" id="stkPresetSale">Пресет: Скидки</button>
             <button type="button" class="btn sm" id="stkPresetNY">Пресет: Новый год</button>
-            <button type="button" class="btn sm" id="stkPresetLove">Пресет: Праздник / Любовь</button>
+            <button type="button" class="btn sm" id="stkPresetBarber">Пресет: Барбер</button>
             <button type="button" class="btn sm danger" id="stkClearBtn">Снять все</button>
           </div>
-          <div class="style-grid" id="stkGrid" style="max-height:420px;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));"></div>
+          <div class="style-grid" id="stkGrid" style="max-height:460px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));"></div>
         </div>
       </section>
 
@@ -1751,26 +1799,126 @@
     });
 
     
-    // ---------- TAB 8: 69 ANIMATED STICKERS ----------
-    const STICKERS_69 = [["01", "🔥", "SALE", "pulse"], ["02", "⚡", "-50%", "zigzag"], ["03", "💥", "-30%", "bounce"], ["04", "🏷️", "СКИДКА", "drift"], ["05", "🎁", "ПОДАРОК", "float"], ["06", "💎", "ХИТ", "spin"], ["07", "👑", "VIP", "float"], ["08", "✨", "NEW", "twinkle"], ["09", "🚀", "АКЦИЯ", "fly"], ["10", "💯", "ТОП", "bounce"], ["11", "🛍️", "ШОППИНГ", "sway"], ["12", "💸", "КЭШБЭК", "fall"], ["13", "🎯", "СПЕЦЦЕНА", "pulse"], ["14", "⭐", "ХИТ", "twinkle"], ["15", "🛒", "КУПИ", "drift"], ["16", "❄️", "Снежинка", "fall"], ["17", "🎄", "Ёлка", "sway"], ["18", "🎅", "Дед Мороз", "drift"], ["19", "☃️", "Снеговик", "bounce"], ["20", "🎁", "Сюрприз", "fall"], ["21", "🥂", "Новый год", "float"], ["22", "🎆", "Салют", "pulse"], ["23", "🎇", "Бенгальский", "twinkle"], ["24", "🔔", "Колокольчик", "sway"], ["25", "🌟", "Звезда", "spin"], ["26", "🦌", "Олень", "drift"], ["27", "🧦", "Носок", "sway"], ["28", "✨", "Искры", "twinkle"], ["29", "❤️", "Сердце", "float"], ["30", "💖", "Любовь", "pulse"], ["31", "🌹", "Роза", "fall"], ["32", "💐", "Букет", "sway"], ["33", "🌷", "Тюльпан", "float"], ["34", "🎀", "Бант", "spin"], ["35", "💌", "Открытка", "drift"], ["36", "💍", "Кольцо", "twinkle"], ["37", "🎉", "Конфетти", "fall"], ["38", "🎊", "Хлопушка", "bounce"], ["39", "🎈", "Шарик", "float"], ["40", "🎂", "Торт", "bounce"], ["41", "🕯️", "Свеча", "pulse"], ["42", "🧁", "Кекс", "sway"], ["43", "💈", "Барбер", "spin"], ["44", "✂️", "Ножницы", "drift"], ["45", "🪒", "Бритва", "sway"], ["46", "🧔", "Борода", "float"], ["47", "💇", "Стрижка", "bounce"], ["48", "🧴", "Флакон", "float"], ["49", "🕶️", "Очки", "drift"], ["50", "🎩", "Шляпа", "sway"], ["51", "⌚", "Часы", "pulse"], ["52", "🏍️", "Байк", "fly"], ["53", "⚡", "Энергия", "zigzag"], ["54", "🦅", "Орёл", "fly"], ["55", "🦁", "Лев", "pulse"], ["56", "🖤", "Чёрный стиль", "float"], ["57", "🍁", "Осенний лист", "fall"], ["58", "🍂", "Листопад", "fall"], ["59", "🌸", "Сакура", "fall"], ["60", "🌺", "Цветок", "spin"], ["61", "☀️", "Солнце", "spin"], ["62", "🌙", "Луна", "float"], ["63", "🌟", "Сияние", "twinkle"], ["64", "🦋", "Бабочка", "zigzag"], ["65", "🍀", "Удача", "fall"], ["66", "🫧", "Пузырьки", "float"], ["67", "💫", "Комета", "fly"], ["68", "🌈", "Радуга", "sway"], ["69", "🎃", "Хэллоуин", "bounce"]];
+    // ---------- TAB 8: 69 CARTOON SVG ANIMATIONS + CUSTOM TEXT ----------
+    const STICKERS_69 = [["01", "flame", "SALE", "pulse", "#ff3d00"], ["02", "bolt", "-50%", "zigzag", "#e6f729"], ["03", "burst", "-30%", "bounce", "#ff007f"], ["04", "tag", "СКИДКА", "drift", "#ef331d"], ["05", "gift", "ПОДАРОК", "float", "#ff007f"], ["06", "gem", "ХИТ", "spin", "#00f5ff"], ["07", "crown", "VIP", "float", "#d4af37"], ["08", "star", "NEW", "twinkle", "#e6f729"], ["09", "rocket", "АКЦИЯ", "fly", "#ff5500"], ["10", "badge", "ТОП", "bounce", "#0b5df2"], ["11", "bag", "ШОППИНГ", "sway", "#ff007f"], ["12", "coin", "КЭШБЭК", "fall", "#d4af37"], ["13", "target", "СПЕЦЦЕНА", "pulse", "#ef331d"], ["14", "star", "BEST", "twinkle", "#ffd740"], ["15", "tag", "КУПИ", "drift", "#22c55e"], ["16", "snow", "Снежинка", "fall", "#7dd3fc"], ["17", "tree", "Ёлка", "sway", "#22c55e"], ["18", "bell", "Колокольчик", "sway", "#d4af37"], ["19", "snowman", "Снеговик", "bounce", "#ffffff"], ["20", "gift", "Сюрприз", "fall", "#ef331d"], ["21", "spark", "Шампанское", "float", "#ffd740"], ["22", "firework", "Салют", "pulse", "#ff00ff"], ["23", "spark", "Бенгальский", "twinkle", "#00f5ff"], ["24", "bell", "Звон", "sway", "#f59e0b"], ["25", "star", "Звезда", "spin", "#ffd740"], ["26", "snow", "Кристалл", "fall", "#a5f3fc"], ["27", "candy", "Леденец", "sway", "#ef331d"], ["28", "spark", "Искры", "twinkle", "#e6f729"], ["29", "heart", "Сердце", "float", "#ff1744"], ["30", "heart", "Любовь", "pulse", "#ff007f"], ["31", "flower", "Роза", "fall", "#e11d48"], ["32", "flower", "Букет", "sway", "#f43f5e"], ["33", "flower", "Тюльпан", "float", "#ec4899"], ["34", "ribbon", "Бант", "spin", "#ff00aa"], ["35", "heart", "Открытка", "drift", "#fb7185"], ["36", "gem", "Кольцо", "twinkle", "#38bdf8"], ["37", "confetti", "Конфетти", "fall", "#e6f729"], ["38", "firework", "Хлопушка", "bounce", "#ff6d00"], ["39", "balloon", "Шарик", "float", "#0b5df2"], ["40", "balloon", "Праздник", "float", "#ff007f"], ["41", "flame", "Свеча", "pulse", "#f59e0b"], ["42", "crown", "Королева", "sway", "#d4af37"], ["43", "barber", "Барбер", "sway", "#ef331d"], ["44", "scissors", "Ножницы", "drift", "#cbd5e1"], ["45", "razor", "Бритва", "sway", "#94a3b8"], ["46", "crown", "Борода", "float", "#d4af37"], ["47", "scissors", "Стрижка", "bounce", "#00f5ff"], ["48", "bottle", "Флакон", "float", "#0b5df2"], ["49", "glasses", "Очки", "drift", "#0f0f0f"], ["50", "crown", "Стиль", "sway", "#e6f729"], ["51", "coin", "Люкс", "pulse", "#d4af37"], ["52", "rocket", "Драйв", "fly", "#ff3d00"], ["53", "bolt", "Энергия", "zigzag", "#00f5ff"], ["54", "star", "Премиум", "fly", "#d4af37"], ["55", "flame", "Огонь", "pulse", "#ff5500"], ["56", "gem", "Чёрный стиль", "float", "#64748b"], ["57", "leaf", "Лист клёна", "fall", "#ea580c"], ["58", "leaf", "Листопад", "fall", "#d97706"], ["59", "flower", "Сакура", "fall", "#f9a8d4"], ["60", "flower", "Цветок", "spin", "#fb7185"], ["61", "sun", "Солнце", "spin", "#facc15"], ["62", "moon", "Луна", "float", "#c4b5fd"], ["63", "star", "Сияние", "twinkle", "#00f5ff"], ["64", "butterfly", "Бабочка", "zigzag", "#a855f7"], ["65", "leaf", "Удача", "fall", "#22c55e"], ["66", "bubble", "Пузырьки", "float", "#38bdf8"], ["67", "comet", "Комета", "fly", "#e6f729"], ["68", "rainbow", "Радуга", "sway", "#ff007f"], ["69", "pumpkin", "Хэллоуин", "bounce", "#f97316"]];
     function ensureStickers() {
       if (!state.stickers || typeof state.stickers !== 'object') {
-        state.stickers = { enabled: false, active: [], size: 34, speed: 'medium', density: 12 };
+        state.stickers = { enabled: false, mode: 'svg', active: [], size: 44, speed: 'medium', density: 10, customText: '', textAnim: 'drift', textFont: 'Oswald', textBg: '#0f0f0f', textColor: '#e6f729' };
       }
       if (!Array.isArray(state.stickers.active)) state.stickers.active = [];
     }
+    
+    function makeCartoonSvg(type, color, size, label) {
+      const s = size || 44;
+      const c = color || '#e6f729';
+      const svgOpen = `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.28));">`;
+      switch (type) {
+        case 'flame':
+          return svgOpen + `<path d="M32 4C32 4 50 20 50 37C50 49 42 58 32 58C22 58 14 49 14 37C14 27 20 18 24 14C23 21 27 24 27 24C27 16 32 4 32 4Z" fill="${c}" stroke="#fff" stroke-width="2"/><path class="ct-inner-flicker" d="M32 24C32 24 41 33 41 42C41 48 37 53 32 53C27 53 23 48 23 42C23 36 28 29 32 24Z" fill="#ffea00"/></svg>`;
+        case 'bolt':
+          return svgOpen + `<path d="M36 4L12 36H30L26 60L52 26H34L36 4Z" fill="${c}" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+        case 'burst':
+          return svgOpen + `<polygon points="32,4 39,18 54,12 48,27 62,34 46,40 50,56 35,48 28,62 24,46 8,50 16,35 4,24 20,22 18,6 30,17" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="32" cy="32" r="10" fill="#ffea00"/></svg>`;
+        case 'tag':
+          return svgOpen + `<path d="M8 32L32 8H54V30L30 54L8 32Z" fill="${c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="18" r="4" fill="#fff"/></svg>`;
+        case 'gift':
+          return svgOpen + `<rect x="10" y="26" width="44" height="30" rx="4" fill="${c}" stroke="#fff" stroke-width="2"/><rect x="8" y="18" width="48" height="10" rx="3" fill="${c}" stroke="#fff" stroke-width="2"/><rect x="28" y="18" width="8" height="38" fill="#ffea00"/><path d="M32 18C24 6 12 10 22 18" stroke="#ffea00" stroke-width="4" stroke-linecap="round"/><path d="M32 18C40 6 52 10 42 18" stroke="#ffea00" stroke-width="4" stroke-linecap="round"/></svg>`;
+        case 'gem':
+          return svgOpen + `<polygon points="18,12 46,12 58,28 32,58 6,28" fill="${c}" stroke="#fff" stroke-width="2.2"/><polygon points="18,12 32,28 46,12" fill="rgba(255,255,255,0.45)"/><polygon points="6,28 32,28 32,58" fill="rgba(0,0,0,0.16)"/></svg>`;
+        case 'crown':
+          return svgOpen + `<path d="M8 46L14 18L26 32L32 12L38 32L50 18L56 46H8Z" fill="${c}" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><rect x="8" y="46" width="48" height="8" rx="3" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="14" cy="16" r="3" fill="#ffea00"/><circle cx="32" cy="10" r="3.5" fill="#ffea00"/><circle cx="50" cy="16" r="3" fill="#ffea00"/></svg>`;
+        case 'star':
+          return svgOpen + `<polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+        case 'rocket':
+          return svgOpen + `<path d="M32 6C42 16 46 28 44 42H20C18 28 22 16 32 6Z" fill="#f8fafc" stroke="#111" stroke-width="2"/><path d="M20 34L10 46H20Z" fill="${c}"/><path d="M44 34L54 46H44Z" fill="${c}"/><circle cx="32" cy="26" r="6" fill="#00f5ff" stroke="#111" stroke-width="2"/><path class="ct-inner-flicker" d="M24 42L32 60L40 42Z" fill="#ff5500"/></svg>`;
+        case 'badge':
+          return svgOpen + `<circle cx="32" cy="32" r="24" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="32" cy="32" r="18" stroke="#ffea00" stroke-width="2" stroke-dasharray="4 3"/><path d="M22 33L29 40L44 25" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        case 'bag':
+          return svgOpen + `<path d="M14 22H50L54 56H10L14 22Z" fill="${c}" stroke="#fff" stroke-width="2.2"/><path d="M22 22C22 12 42 12 42 22" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+        case 'coin':
+          return svgOpen + `<circle cx="32" cy="32" r="24" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/><text x="32" y="39" text-anchor="middle" fill="#111" font-weight="900" font-size="22" font-family="Arial">₼</text></svg>`;
+        case 'target':
+          return svgOpen + `<circle cx="32" cy="32" r="24" fill="${c}" stroke="#fff" stroke-width="2.5"/><circle cx="32" cy="32" r="16" fill="#fff"/><circle cx="32" cy="32" r="9" fill="${c}"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg>`;
+        case 'snow':
+          return svgOpen + `<g stroke="${c}" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="14" y1="14" x2="50" y2="50"/><line x1="50" y1="14" x2="14" y2="50"/><path d="M26 12L32 18L38 12"/><path d="M26 52L32 46L38 52"/><path d="M12 26L18 32L12 38"/><path d="M52 26L46 32L52 38"/></g></svg>`;
+        case 'tree':
+          return svgOpen + `<rect x="27" y="48" width="10" height="10" fill="#7c4a1d"/><polygon points="32,8 14,32 50,32" fill="${c}" stroke="#fff" stroke-width="1.5"/><polygon points="32,20 10,48 54,48" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle class="ct-bulb" cx="24" cy="34" r="3" fill="#ffea00"/><circle class="ct-bulb" cx="40" cy="36" r="3" fill="#ff007f"/><circle class="ct-bulb" cx="30" cy="44" r="3" fill="#00f5ff"/><circle cx="32" cy="8" r="4" fill="#ffd740"/></svg>`;
+        case 'bell':
+          return svgOpen + `<path d="M32 8C20 8 16 20 16 32L10 46H54L48 32C48 20 44 8 32 8Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="32" cy="51" r="6" fill="#ffea00" stroke="#111" stroke-width="1.5"/></svg>`;
+        case 'snowman':
+          return svgOpen + `<circle cx="32" cy="44" r="15" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle cx="32" cy="24" r="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="22" y="10" width="20" height="6" rx="2" fill="#111"/><circle cx="28" cy="22" r="2" fill="#111"/><circle cx="36" cy="22" r="2" fill="#111"/><polygon points="32,24 42,27 32,29" fill="#ff6d00"/></svg>`;
+        case 'spark':
+          return svgOpen + `<path d="M32 4C34 22 42 30 60 32C42 34 34 42 32 60C30 42 22 34 4 32C22 30 30 22 32 4Z" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg>`;
+        case 'firework':
+          return svgOpen + `<g stroke="${c}" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="18"/><line x1="32" y1="46" x2="32" y2="58"/><line x1="6" y1="32" x2="18" y2="32"/><line x1="46" y1="32" x2="58" y2="32"/><line x1="13" y1="13" x2="22" y2="22"/><line x1="42" y1="42" x2="51" y2="51"/><line x1="51" y1="13" x2="42" y2="22"/><line x1="22" y1="42" x2="13" y2="51"/></g><circle cx="32" cy="32" r="6" fill="#ffea00"/></svg>`;
+        case 'candy':
+          return svgOpen + `<path d="M22 54V22C22 10 42 10 42 22V28" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M22 54V22C22 10 42 10 42 22V28" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 8"/></svg>`;
+        case 'heart':
+          return svgOpen + `<path d="M32 56C32 56 8 40 8 22C8 14 15 8 22 8C27 8 30 11 32 15C34 11 37 8 42 8C49 8 56 14 56 22C56 40 32 56 32 56Z" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M18 19C18 16 20 14 23 14" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/></svg>`;
+        case 'flower':
+          return svgOpen + `<g fill="${c}" stroke="#fff" stroke-width="1.2"><circle cx="32" cy="18" r="10"/><circle cx="46" cy="28" r="10"/><circle cx="40" cy="44" r="10"/><circle cx="24" cy="44" r="10"/><circle cx="18" cy="28" r="10"/></g><circle cx="32" cy="32" r="8" fill="#ffea00"/></svg>`;
+        case 'ribbon':
+          return svgOpen + `<ellipse cx="20" cy="26" rx="12" ry="8" transform="rotate(-20 20 26)" fill="${c}" stroke="#fff" stroke-width="2"/><ellipse cx="44" cy="26" rx="12" ry="8" transform="rotate(20 44 26)" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M26 30L18 54L28 48L32 34L36 48L46 54L38 30" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="28" r="6" fill="#ffea00"/></svg>`;
+        case 'confetti':
+          return svgOpen + `<rect x="10" y="12" width="12" height="6" rx="2" transform="rotate(30 16 15)" fill="#ff007f"/><rect x="38" y="8" width="14" height="6" rx="2" transform="rotate(-25 45 11)" fill="#00f5ff"/><rect x="24" y="34" width="14" height="6" rx="2" transform="rotate(40 31 37)" fill="#e6f729"/><circle cx="16" cy="44" r="5" fill="#a855f7"/><circle cx="48" cy="42" r="5" fill="#22c55e"/></svg>`;
+        case 'balloon':
+          return svgOpen + `<path d="M32 48C32 48 28 56 34 60" stroke="#fff" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="26" rx="18" ry="22" fill="${c}" stroke="#fff" stroke-width="2"/><ellipse cx="24" cy="18" rx="4" ry="8" transform="rotate(-20 24 18)" fill="rgba(255,255,255,0.4)"/></svg>`;
+        case 'barber':
+          return svgOpen + `<rect x="20" y="10" width="24" height="44" rx="12" fill="#fff" stroke="#111" stroke-width="2.5"/><clipPath id="bp${s}"><rect x="22" y="12" width="20" height="40" rx="10"/></clipPath><g clip-path="url(#bp${s})" class="ct-barber-stripes"><path d="M12 20L52 0M12 36L52 16M12 52L52 32M12 68L52 48" stroke="#ef331d" stroke-width="6"/><path d="M12 28L52 8M12 44L52 24M12 60L52 40" stroke="#0b5df2" stroke-width="6"/></g><rect x="17" y="6" width="30" height="7" rx="3.5" fill="#d4af37" stroke="#111" stroke-width="1.5"/><rect x="17" y="51" width="30" height="7" rx="3.5" fill="#d4af37" stroke="#111" stroke-width="1.5"/></svg>`;
+        case 'scissors':
+          return svgOpen + `<g class="ct-snip"><circle cx="18" cy="46" r="8" stroke="${c}" stroke-width="4" fill="none"/><line x1="24" y1="40" x2="50" y2="12" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/></g><g class="ct-snip2"><circle cx="46" cy="46" r="8" stroke="#fff" stroke-width="4" fill="none"/><line x1="40" y1="40" x2="14" y2="12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g></svg>`;
+        case 'razor':
+          return svgOpen + `<rect x="16" y="10" width="32" height="16" rx="4" fill="${c}" stroke="#111" stroke-width="2"/><line x1="20" y1="18" x2="44" y2="18" stroke="#fff" stroke-width="2"/><rect x="28" y="26" width="8" height="28" rx="4" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>`;
+        case 'bottle':
+          return svgOpen + `<rect x="24" y="8" width="16" height="8" rx="2" fill="#111" stroke="#fff" stroke-width="1.5"/><rect x="16" y="16" width="32" height="40" rx="8" fill="${c}" stroke="#fff" stroke-width="2"/><rect x="22" y="28" width="20" height="14" rx="2" fill="rgba(255,255,255,0.85)"/></svg>`;
+        case 'glasses':
+          return svgOpen + `<rect x="6" y="22" width="22" height="16" rx="6" fill="${c}" stroke="#fff" stroke-width="2.5"/><rect x="36" y="22" width="22" height="16" rx="6" fill="${c}" stroke="#fff" stroke-width="2.5"/><line x1="28" y1="28" x2="36" y2="28" stroke="#fff" stroke-width="3"/></svg>`;
+        case 'leaf':
+          return svgOpen + `<path d="M52 12C22 12 10 30 12 52C34 54 52 42 52 12Z" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M12 52L44 20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+        case 'sun':
+          return svgOpen + `<circle cx="32" cy="32" r="14" fill="${c}" stroke="#fff" stroke-width="2"/><g stroke="${c}" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="60"/><line x1="4" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="60" y2="32"/><line x1="12" y1="12" x2="18" y2="18"/><line x1="46" y1="46" x2="52" y2="52"/><line x1="52" y1="12" x2="46" y2="18"/><line x1="18" y1="46" x2="12" y2="52"/></g></svg>`;
+        case 'moon':
+          return svgOpen + `<path d="M44 10C30 10 20 20 20 34C20 44 26 52 36 56C20 56 8 44 8 28C8 14 20 4 36 6C39 6 42 8 44 10Z" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
+        case 'butterfly':
+          return svgOpen + `<g class="ct-wing-l"><ellipse cx="20" cy="24" rx="14" ry="11" fill="${c}" stroke="#fff" stroke-width="1.5"/><ellipse cx="22" cy="40" rx="10" ry="8" fill="${c}" stroke="#fff" stroke-width="1.5"/></g><g class="ct-wing-r"><ellipse cx="44" cy="24" rx="14" ry="11" fill="${c}" stroke="#fff" stroke-width="1.5"/><ellipse cx="42" cy="40" rx="10" ry="8" fill="${c}" stroke="#fff" stroke-width="1.5"/></g><rect x="30" y="16" width="4" height="32" rx="2" fill="#111"/></svg>`;
+        case 'bubble':
+          return svgOpen + `<circle cx="28" cy="34" r="18" fill="rgba(56,189,248,0.28)" stroke="${c}" stroke-width="2.5"/><circle cx="21" cy="26" r="4" fill="rgba(255,255,255,0.8)"/><circle cx="48" cy="18" r="8" fill="rgba(56,189,248,0.25)" stroke="${c}" stroke-width="2"/></svg>`;
+        case 'comet':
+          return svgOpen + `<path d="M8 50L44 18" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-opacity="0.45"/><circle cx="46" cy="18" r="11" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
+        case 'rainbow':
+          return svgOpen + `<path d="M8 46C8 24 56 24 56 46" stroke="#ef331d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M14 46C14 30 50 30 50 46" stroke="#ffea00" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 46C20 35 44 35 44 46" stroke="#00f5ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+        case 'pumpkin':
+          return svgOpen + `<rect x="29" y="10" width="6" height="10" rx="2" fill="#22c55e"/><ellipse cx="32" cy="38" rx="24" ry="18" fill="${c}" stroke="#fff" stroke-width="2"/><polygon points="22,32 27,36 20,38" fill="#111"/><polygon points="42,32 37,36 44,38" fill="#111"/><path d="M22 44Q32 52 42 44" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+        default:
+          return svgOpen + `<circle cx="32" cy="32" r="24" fill="${c}" stroke="#fff" stroke-width="2.5"/></svg>`;
+      }
+    }
+
     function renderStickersTab() {
       ensureStickers();
       const s = state.stickers;
       document.getElementById('stkEnabled').value = s.enabled ? '1' : '0';
-      document.getElementById('stkSize').value = s.size || 34;
-      document.getElementById('stkSizeVal').textContent = (s.size || 34) + 'px';
+      document.getElementById('stkMode').value = s.mode || 'svg';
+      document.getElementById('stkSize').value = s.size || 44;
+      document.getElementById('stkSizeVal').textContent = (s.size || 44) + 'px';
       document.getElementById('stkSpeed').value = s.speed || 'medium';
-      document.getElementById('stkDensity').value = s.density || 12;
-      document.getElementById('stkDensVal').textContent = s.density || 12;
-      document.getElementById('stkGrid').innerHTML = STICKERS_69.map(([id, em, lbl, anim]) => {
+      document.getElementById('stkDensity').value = s.density || 10;
+      document.getElementById('stkDensVal').textContent = s.density || 10;
+      document.getElementById('stkCustomText').value = s.customText || '';
+      document.getElementById('stkTextAnim').value = s.textAnim || 'drift';
+      const fSel = document.getElementById('stkTextFont');
+      if (fSel && !fSel.options.length) {
+        fSel.innerHTML = Array.from(document.getElementById('hmHeroFont').options).map(o => `<option value="${esc(o.value)}">${esc(o.value)}</option>`).join('');
+      }
+      if (fSel) fSel.value = s.textFont || 'Oswald';
+      document.getElementById('stkTextBg').value = s.textBg || '#0f0f0f';
+      if (/^#[0-9a-f]{6}$/i.test(s.textBg || '')) document.getElementById('stkTextBgPick').value = s.textBg;
+      document.getElementById('stkTextCol').value = s.textColor || '#e6f729';
+      if (/^#[0-9a-f]{6}$/i.test(s.textColor || '')) document.getElementById('stkTextColPick').value = s.textColor;
+
+      document.getElementById('stkGrid').innerHTML = STICKERS_69.map(([id, type, lbl, anim, col]) => {
         const on = s.active.includes(id);
-        return `<button type="button" class="style-chip ${on ? 'active' : ''}" data-stk="${id}"><span style="font-size:18px;margin-right:4px;">${em}</span> #${id} ${esc(lbl)}</button>`;
+        return `<button type="button" class="style-chip ${on ? 'active' : ''}" data-stk="${id}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;">${makeCartoonSvg(type, col, 38, lbl)}<span style="font-size:11px;">#${id} ${esc(lbl)}</span></button>`;
       }).join('');
       document.querySelectorAll('[data-stk]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1784,20 +1932,27 @@
     }
     document.getElementById('stkSize').addEventListener('input', e => { document.getElementById('stkSizeVal').textContent = e.target.value + 'px'; });
     document.getElementById('stkDensity').addEventListener('input', e => { document.getElementById('stkDensVal').textContent = e.target.value; });
+    document.getElementById('stkTextBgPick').addEventListener('input', e => { document.getElementById('stkTextBg').value = e.target.value; });
+    document.getElementById('stkTextColPick').addEventListener('input', e => { document.getElementById('stkTextCol').value = e.target.value; });
     document.getElementById('stkPresetSale').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['01','02','03','04','05','08']; renderStickersTab(); });
     document.getElementById('stkPresetNY').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['16','17','20','22','25','28']; renderStickersTab(); });
-    document.getElementById('stkPresetLove').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['29','30','31','37','39']; renderStickersTab(); });
+    document.getElementById('stkPresetBarber').addEventListener('click', () => { ensureStickers(); state.stickers.enabled = true; state.stickers.active = ['43','44','45','48','49','55']; renderStickersTab(); });
     document.getElementById('stkClearBtn').addEventListener('click', () => { ensureStickers(); state.stickers.active = []; state.stickers.enabled = false; renderStickersTab(); });
     document.getElementById('stkSaveBtn').addEventListener('click', () => {
       ensureStickers();
       state.stickers.enabled = document.getElementById('stkEnabled').value === '1';
-      state.stickers.size = Number(document.getElementById('stkSize').value) || 34;
+      state.stickers.mode = document.getElementById('stkMode').value;
+      state.stickers.size = Number(document.getElementById('stkSize').value) || 44;
       state.stickers.speed = document.getElementById('stkSpeed').value;
-      state.stickers.density = Number(document.getElementById('stkDensity').value) || 12;
+      state.stickers.density = Number(document.getElementById('stkDensity').value) || 10;
+      state.stickers.customText = document.getElementById('stkCustomText').value.trim();
+      state.stickers.textAnim = document.getElementById('stkTextAnim').value;
+      state.stickers.textFont = document.getElementById('stkTextFont').value;
+      state.stickers.textBg = document.getElementById('stkTextBg').value.trim();
+      state.stickers.textColor = document.getElementById('stkTextCol').value.trim();
       saveState();
-      toast('Наклейки сохранены!');
+      toast('Анимации и текст сохранены!');
     });
-
     // ---------- TAB 7: SECURITY & BACKUP ----------
     document.getElementById('saveSecBtn').addEventListener('click', async () => {
       const u = document.getElementById('secUser').value.trim();
