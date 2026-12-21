@@ -4,7 +4,65 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BOY’S/TOYS — Каталог</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17">
+    function applyHeaderBrand(el, brandObj, taglineEl) {
+      if (!el || !brandObj) return;
+      const mode = brandObj.logoMode || 'text';
+      const nameStr = (typeof brandObj.name === 'object') ? (brandObj.name.ru || brandObj.name.en || '') : (brandObj.name || 'BOY’S/TOYS');
+      const logoImg = brandObj.logoImg || '';
+      const logoH = Number(brandObj.logoHeight) || 34;
+      const fFamily = brandObj.font || 'Anton';
+      const fSize = Number(brandObj.fontSize) || 26;
+      const fColor = brandObj.color || '';
+      const sColor = brandObj.slashColor || 'var(--red)';
+
+      // Load chosen Google Font dynamically if needed
+      if (fFamily && !document.getElementById('btDynFont_' + fFamily.replace(/\s+/g, ''))) {
+        const lk = document.createElement('link');
+        lk.id = 'btDynFont_' + fFamily.replace(/\s+/g, '');
+        lk.rel = 'stylesheet';
+        lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fFamily) + ':wght@600;700;800;900&display=swap';
+        document.head.appendChild(lk);
+      }
+
+      const txtHtml = nameStr.includes('/')
+        ? nameStr.replace('/', '<span style="color:' + sColor + ';">/</span>')
+        : nameStr;
+      const imgHtml = logoImg
+        ? '<img src="' + logoImg + '" alt="logo" style="height:' + logoH + 'px;width:auto;max-width:220px;object-fit:contain;display:block;" />'
+        : '';
+
+      el.style.display = 'inline-flex';
+      el.style.alignItems = 'center';
+      el.style.gap = '10px';
+      el.style.fontFamily = "'" + fFamily + "', 'Anton', Impact, sans-serif";
+      el.style.fontSize = fSize + 'px';
+      if (fColor) el.style.color = fColor;
+
+      if (mode === 'none') {
+        el.innerHTML = '';
+        el.style.display = 'none';
+      } else if (mode === 'image' && logoImg) {
+        el.innerHTML = imgHtml;
+      } else if (mode === 'both' && logoImg) {
+        el.innerHTML = imgHtml + '<span>' + txtHtml + '</span>';
+      } else {
+        el.innerHTML = txtHtml;
+      }
+
+      if (taglineEl && brandObj.tagline !== undefined) {
+        const tg = (typeof brandObj.tagline === 'object') ? (brandObj.tagline[typeof lang !== 'undefined' ? lang : 'ru'] || brandObj.tagline.ru || '') : String(brandObj.tagline || '');
+        taglineEl.textContent = tg;
+        taglineEl.style.display = tg.trim() ? '' : 'none';
+      }
+    }
+
+      try {
+        const _rs = JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}');
+        if (_rs && _rs.brand) applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, null);
+      } catch (e) {}
+
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -228,7 +286,7 @@
 
   <!-- Header (NO admin button) -->
   <header class="sticky top-0 z-40 rule-b px-4 md:px-8 h-16 flex items-center justify-between gap-3" style="background:var(--paper);">
-    <a href="index.html" class="font-display text-2xl md:text-3xl tracking-tight">BOY’S<span style="color:var(--red);">/</span>TOYS</a>
+    <a href="index.html" id="hdrBrand" class="font-display text-2xl md:text-3xl tracking-tight">BOY’S<span style="color:var(--red);">/</span>TOYS</a>
     <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase font-bold">
       <a href="index.html" class="hover:opacity-60" id="navHome">← Главная</a>
       <a href="catalog.html" class="underline underline-offset-4" id="navCat">Каталог</a>

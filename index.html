@@ -297,6 +297,59 @@
 
     function t(obj) { return (obj && (obj[lang] || obj.ru || obj.en || obj.az)) || ''; }
 
+    
+    function applyHeaderBrand(el, brandObj, taglineEl) {
+      if (!el || !brandObj) return;
+      const mode = brandObj.logoMode || 'text';
+      const nameStr = (typeof brandObj.name === 'object') ? (brandObj.name.ru || brandObj.name.en || '') : (brandObj.name || 'BOY’S/TOYS');
+      const logoImg = brandObj.logoImg || '';
+      const logoH = Number(brandObj.logoHeight) || 34;
+      const fFamily = brandObj.font || 'Anton';
+      const fSize = Number(brandObj.fontSize) || 26;
+      const fColor = brandObj.color || '';
+      const sColor = brandObj.slashColor || 'var(--red)';
+
+      // Load chosen Google Font dynamically if needed
+      if (fFamily && !document.getElementById('btDynFont_' + fFamily.replace(/\s+/g, ''))) {
+        const lk = document.createElement('link');
+        lk.id = 'btDynFont_' + fFamily.replace(/\s+/g, '');
+        lk.rel = 'stylesheet';
+        lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fFamily) + ':wght@600;700;800;900&display=swap';
+        document.head.appendChild(lk);
+      }
+
+      const txtHtml = nameStr.includes('/')
+        ? nameStr.replace('/', '<span style="color:' + sColor + ';">/</span>')
+        : nameStr;
+      const imgHtml = logoImg
+        ? '<img src="' + logoImg + '" alt="logo" style="height:' + logoH + 'px;width:auto;max-width:220px;object-fit:contain;display:block;" />'
+        : '';
+
+      el.style.display = 'inline-flex';
+      el.style.alignItems = 'center';
+      el.style.gap = '10px';
+      el.style.fontFamily = "'" + fFamily + "', 'Anton', Impact, sans-serif";
+      el.style.fontSize = fSize + 'px';
+      if (fColor) el.style.color = fColor;
+
+      if (mode === 'none') {
+        el.innerHTML = '';
+        el.style.display = 'none';
+      } else if (mode === 'image' && logoImg) {
+        el.innerHTML = imgHtml;
+      } else if (mode === 'both' && logoImg) {
+        el.innerHTML = imgHtml + '<span>' + txtHtml + '</span>';
+      } else {
+        el.innerHTML = txtHtml;
+      }
+
+      if (taglineEl && brandObj.tagline !== undefined) {
+        const tg = (typeof brandObj.tagline === 'object') ? (brandObj.tagline[typeof lang !== 'undefined' ? lang : 'ru'] || brandObj.tagline.ru || '') : String(brandObj.tagline || '');
+        taglineEl.textContent = tg;
+        taglineEl.style.display = tg.trim() ? '' : 'none';
+      }
+    }
+
     function renderSite() {
       document.documentElement.lang = lang;
       // Apply saved colors from admin.html
@@ -313,9 +366,7 @@
         if (_c.footerBg) _r.setProperty('--footer-bg', _c.footerBg);
       }
 
-      const slash = DATA.brand.name.includes('/') ? DATA.brand.name.replace('/', '<span style="color:var(--red);">/</span>') : DATA.brand.name;
-      document.getElementById('hdrBrand').innerHTML = slash;
-      document.getElementById('hdrTag').textContent = t(DATA.brand.tagline);
+      applyHeaderBrand(document.getElementById('hdrBrand'), DATA.brand, document.getElementById('hdrTag'));
       document.getElementById('nav1').textContent = t(DATA.brand.nav1);
       document.getElementById('nav2').textContent = t(DATA.brand.nav2);
       document.getElementById('nav3').textContent = t(DATA.brand.nav3);

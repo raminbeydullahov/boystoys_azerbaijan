@@ -313,11 +313,65 @@
       <section class="pane" id="pane-home">
         <div class="box">
           <h2>Тексты главной страницы (index.html)</h2>
-          <h3>Шапка и бренд</h3>
+          <h3>Шапка: надпись BOY’S/TOYS, шрифт, цвет и PNG-логотип</h3>
           <div class="grid3">
-            <div class="field"><label>Название бренда</label><input id="hmBrand" type="text" placeholder="BOY’S/TOYS" /></div>
-            <div class="field"><label>Подпись в шапке</label><input id="hmTag" type="text" /></div>
-            <div class="field"><label>Кнопка в шапке</label><input id="hmCtaTop" type="text" /></div>
+            <div class="field">
+              <label>Что показывать в шапке</label>
+              <select id="hmLogoMode">
+                <option value="text">Только текст (надпись)</option>
+                <option value="image">Только PNG-логотип (вместо текста)</option>
+                <option value="both">PNG-логотип + текст рядом</option>
+                <option value="none">Удалить / скрыть полностью</option>
+              </select>
+            </div>
+            <div class="field"><label>Название бренда (пусто = без текста)</label><input id="hmBrand" type="text" placeholder="BOY’S/TOYS" /></div>
+            <div class="field"><label>Подпись справа в шапке</label><input id="hmTag" type="text" placeholder="НЕЗАВИСИМЫЙ БРЕНД УХОДА" /></div>
+          </div>
+          <div class="grid4">
+            <div class="field">
+              <label>Шрифт надписи</label>
+              <select id="hmBrandFont">
+                <option value="Anton">Anton (как сейчас)</option>
+                <option value="Bebas Neue">Bebas Neue (журнальный)</option>
+                <option value="Oswald">Oswald (брутальный)</option>
+                <option value="Montserrat">Montserrat (жирный)</option>
+                <option value="Playfair Display">Playfair Display (классика)</option>
+                <option value="Cinzel">Cinzel (люкс)</option>
+                <option value="Orbitron">Orbitron (неон / техно)</option>
+                <option value="Unbounded">Unbounded (широкий)</option>
+                <option value="Russo One">Russo One (мощный)</option>
+                <option value="Inter">Inter (минимализм)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Размер текста: <b id="hmBrandSizeVal">26px</b></label>
+              <input id="hmBrandSize" type="range" min="16" max="56" value="26" style="width:100%;margin-top:8px;" />
+            </div>
+            <div class="field">
+              <label>Цвет надписи</label>
+              <div style="display:flex;gap:6px;"><input type="color" id="hmBrandColorPick" value="#0f0f0f" /><input id="hmBrandColor" type="text" placeholder="#0f0f0f" /></div>
+            </div>
+            <div class="field">
+              <label>Цвет слэша «/»</label>
+              <div style="display:flex;gap:6px;"><input type="color" id="hmSlashColorPick" value="#ef331d" /><input id="hmSlashColor" type="text" placeholder="#ef331d" /></div>
+            </div>
+          </div>
+          <div class="grid3">
+            <div class="field" style="grid-column: span 2;">
+              <label>PNG-логотип (сохраняет прозрачность! Можно загрузить файл или указать ссылку)</label>
+              <input id="hmLogoImg" type="text" placeholder="boys_toys_logo_transparent.png или загрузите PNG ниже" />
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                <input id="hmLogoFile" type="file" accept="image/png,image/svg+xml,image/webp,image/*" style="flex:1;padding:6px;" />
+                <button type="button" class="btn sm danger" id="hmLogoClear">Удалить логотип</button>
+              </div>
+              <img id="hmLogoPrev" class="img-prev" style="display:none;max-height:80px;width:auto;background:repeating-conic-gradient(#1f2937 0% 25%, #111827 0% 50%) 50%/16px 16px;padding:8px;" alt="" />
+            </div>
+            <div class="field">
+              <label>Высота логотипа: <b id="hmLogoHVal">34px</b></label>
+              <input id="hmLogoH" type="range" min="18" max="72" value="34" style="width:100%;margin-top:8px;" />
+              <label style="margin-top:14px;">Кнопка справа в шапке</label>
+              <input id="hmCtaTop" type="text" placeholder="В каталог ↗" />
+            </div>
           </div>
 
           <h3>Первый экран (Hero)</h3>
@@ -999,9 +1053,22 @@
       if (val) { prev.src = val; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
     }
     function fillHomeTab() {
+      document.getElementById('hmLogoMode').value = state.brand.logoMode || 'text';
       document.getElementById('hmBrand').value = trRu(state.brand.name);
       document.getElementById('hmTag').value = trRu(state.brand.tagline);
       document.getElementById('hmCtaTop').value = trRu(state.brand.ctaTop);
+      document.getElementById('hmBrandFont').value = state.brand.font || 'Anton';
+      document.getElementById('hmBrandSize').value = state.brand.fontSize || 26;
+      document.getElementById('hmBrandSizeVal').textContent = (state.brand.fontSize || 26) + 'px';
+      document.getElementById('hmBrandColor').value = state.brand.color || '#0f0f0f';
+      if (state.brand.color && /^#[0-9a-f]{6}$/i.test(state.brand.color)) document.getElementById('hmBrandColorPick').value = state.brand.color;
+      document.getElementById('hmSlashColor').value = state.brand.slashColor || '#ef331d';
+      if (state.brand.slashColor && /^#[0-9a-f]{6}$/i.test(state.brand.slashColor)) document.getElementById('hmSlashColorPick').value = state.brand.slashColor;
+      document.getElementById('hmLogoImg').value = state.brand.logoImg || '';
+      document.getElementById('hmLogoH').value = state.brand.logoHeight || 34;
+      document.getElementById('hmLogoHVal').textContent = (state.brand.logoHeight || 34) + 'px';
+      const _lp = document.getElementById('hmLogoPrev');
+      if (state.brand.logoImg) { _lp.src = state.brand.logoImg; _lp.style.display = 'block'; } else { _lp.style.display = 'none'; }
       document.getElementById('hmW1').value = trRu(state.hero.w1);
       document.getElementById('hmW2').value = trRu(state.hero.w2);
       document.getElementById('hmW3').value = trRu(state.hero.w3);
@@ -1043,9 +1110,16 @@
       });
     });
     document.getElementById('saveHomeBtn').addEventListener('click', () => {
+      state.brand.logoMode = document.getElementById('hmLogoMode').value;
       state.brand.name = document.getElementById('hmBrand').value.trim();
       state.brand.tagline = document.getElementById('hmTag').value.trim();
       state.brand.ctaTop = document.getElementById('hmCtaTop').value.trim();
+      state.brand.font = document.getElementById('hmBrandFont').value;
+      state.brand.fontSize = Number(document.getElementById('hmBrandSize').value) || 26;
+      state.brand.color = document.getElementById('hmBrandColor').value.trim();
+      state.brand.slashColor = document.getElementById('hmSlashColor').value.trim();
+      state.brand.logoImg = document.getElementById('hmLogoImg').value.trim();
+      state.brand.logoHeight = Number(document.getElementById('hmLogoH').value) || 34;
       state.hero.w1 = document.getElementById('hmW1').value.trim();
       state.hero.w2 = document.getElementById('hmW2').value.trim();
       state.hero.w3 = document.getElementById('hmW3').value.trim();
@@ -1069,6 +1143,31 @@
       state.footer.socials = document.getElementById('ctSocials').value.trim();
       saveState(); toast('Все тексты и контакты сохранены!');
     });
+    
+    // Header Brand / PNG Logo live listeners
+    document.getElementById('hmBrandSize').addEventListener('input', e => { document.getElementById('hmBrandSizeVal').textContent = e.target.value + 'px'; });
+    document.getElementById('hmLogoH').addEventListener('input', e => { document.getElementById('hmLogoHVal').textContent = e.target.value + 'px'; });
+    document.getElementById('hmBrandColorPick').addEventListener('input', e => { document.getElementById('hmBrandColor').value = e.target.value; });
+    document.getElementById('hmSlashColorPick').addEventListener('input', e => { document.getElementById('hmSlashColor').value = e.target.value; });
+    document.getElementById('hmLogoFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        // Keep exact PNG/SVG transparency without JPEG compression
+        const dataUrl = ev.target.result;
+        document.getElementById('hmLogoImg').value = dataUrl;
+        const prev = document.getElementById('hmLogoPrev'); prev.src = dataUrl; prev.style.display = 'block';
+        document.getElementById('hmLogoMode').value = 'image';
+        toast('PNG-логотип загружен! Нажмите «Сохранить все тексты и контакты».');
+      };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('hmLogoClear').addEventListener('click', () => {
+      document.getElementById('hmLogoImg').value = '';
+      document.getElementById('hmLogoPrev').style.display = 'none';
+      document.getElementById('hmLogoMode').value = 'text';
+    });
+
     document.getElementById('saveHomePhotosBtn').addEventListener('click', () => {
       state.hero.heroImg = document.getElementById('imgHero').value.trim();
       state.hero.figImg = document.getElementById('imgFig').value.trim();
