@@ -167,7 +167,7 @@
       100% { transform: translateX(0%); }
     }
     .bt-film-frame {
-      width: 158px;
+      width: 192px;
       flex-shrink: 0;
       border-radius: 6px;
       overflow: hidden;
@@ -182,7 +182,7 @@
     .bt-film-frame:hover { transform: scale(1.04); border-color: var(--acid); }
     .bt-film-frame img {
       width: 100%;
-      height: 156px;
+      height: 196px;
       object-fit: cover;
       display: block;
       background: #202026;
@@ -705,8 +705,8 @@
             <h3 class="font-display text-4xl mt-0.5">${t(p.name || p.title)}</h3>
             <p class="font-mono text-[9.5px] uppercase opacity-80 mt-2 whitespace-pre-line">${t(p.sub)}</p>
           </div>
-          <div class="my-5 flex items-center justify-center h-48">
-            <img src="${p.img}" alt="${t(p.name || p.title)}" class="max-h-full max-w-full object-contain rounded" />
+          <div class="my-4 flex items-center justify-center h-80 w-full overflow-hidden rounded">
+            <img src="${p.img || (Array.isArray(p.imgs) && p.imgs[0]) || 'images/ed_hair.jpg'}" alt="${t(p.name || p.title)}" class="w-full h-full transition-transform duration-300" style="object-fit:${p.imgFit || 'cover'}; transform:scale(${(Number(p.imgScale) || 100) / 100});" />
           </div>
           <div class="flex items-center justify-between text-xs font-mono font-bold">
             <span>${t(p.name || p.title)}</span>

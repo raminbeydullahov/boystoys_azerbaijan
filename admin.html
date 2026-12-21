@@ -240,6 +240,17 @@
               <div class="field"><label>Объём</label><input id="pfVol" type="text" placeholder="100 мл / 100 g" /></div>
               <div class="field"><label>Аромат</label><input id="pfAroma" type="text" /></div>
               <div class="field"><label>Анимация карточки (60 вариантов)</label><select id="pfAnim"></select></div>
+              <div class="field">
+                <label>Заполнение картинки товара</label>
+                <select id="pfImgFit">
+                  <option value="cover">На весь блок (полное фото, без рамок)</option>
+                  <option value="contain">Целиком с отступами</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Размер (масштаб) картинки: <b id="pfImgScaleVal">100%</b></label>
+                <input id="pfImgScale" type="range" min="60" max="200" value="100" style="width:100%;margin-top:8px;" />
+              </div>
             </div>
             <div class="field">
               <label class="check-line">
@@ -1102,6 +1113,9 @@
       document.getElementById('pfVol').value = (p && p.volume) || '';
       document.getElementById('pfAroma').value = (p && p.aroma) || '';
       document.getElementById('pfAnim').value = (p && p.anim) || '01';
+      document.getElementById('pfImgFit').value = (p && p.imgFit) || 'cover';
+      document.getElementById('pfImgScale').value = (p && p.imgScale) || 100;
+      document.getElementById('pfImgScaleVal').textContent = ((p && p.imgScale) || 100) + '%';
       document.getElementById('pfBestseller').checked = Boolean(p && p.isBestseller);
       document.getElementById('pfDesc').value = (p && trRu(p.desc)) || '';
       const img = p ? (p.img || (Array.isArray(p.imgs) && p.imgs[0]) || '') : '';
@@ -1125,6 +1139,17 @@
         const prev = document.getElementById('pfImgPrev'); prev.src = dataUrl; prev.style.display = 'block';
       });
     });
+    
+    document.getElementById('pfImgScale').addEventListener('input', e => {
+      document.getElementById('pfImgScaleVal').textContent = e.target.value + '%';
+      const prev = document.getElementById('pfImgPrev');
+      if (prev) prev.style.transform = 'scale(' + (Number(e.target.value) / 100) + ')';
+    });
+    document.getElementById('pfImgFit').addEventListener('change', e => {
+      const prev = document.getElementById('pfImgPrev');
+      if (prev) prev.style.objectFit = e.target.value;
+    });
+
     document.getElementById('pfImgClear').addEventListener('click', () => {
       document.getElementById('pfImg').value = '';
       document.getElementById('pfImgPrev').style.display = 'none';
@@ -1140,6 +1165,8 @@
         volume: document.getElementById('pfVol').value.trim(),
         aroma: document.getElementById('pfAroma').value.trim(),
         anim: document.getElementById('pfAnim').value,
+        imgFit: document.getElementById('pfImgFit').value,
+        imgScale: Number(document.getElementById('pfImgScale').value) || 100,
         isBestseller: document.getElementById('pfBestseller').checked,
         desc: document.getElementById('pfDesc').value.trim(),
         img: document.getElementById('pfImg').value.trim(),
