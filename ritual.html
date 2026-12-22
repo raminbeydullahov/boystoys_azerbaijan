@@ -62,7 +62,15 @@
 
       try {
         const _rs = JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}');
-        if (_rs && _rs.brand) applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, null);
+        if (_rs && _rs.brand) {
+          applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, document.getElementById('hdrTag'));
+          const _lv = (typeof lang !== 'undefined' && lang) ? lang : 'ru';
+          const _tr = x => (x && typeof x === 'object') ? (x[_lv] || x.ru || x.en || '') : String(x || '');
+          if (_rs.brand.nav1 && document.getElementById('navCat')) document.getElementById('navCat').textContent = _tr(_rs.brand.nav1);
+          if (_rs.brand.nav2 && document.getElementById('navBrand')) document.getElementById('navBrand').textContent = _tr(_rs.brand.nav2);
+          if (_rs.brand.nav3 && document.getElementById('navRitual')) document.getElementById('navRitual').textContent = _tr(_rs.brand.nav3);
+          if (_rs.brand.nav4 && document.getElementById('navContact')) document.getElementById('navContact').textContent = _tr(_rs.brand.nav4);
+        }
       } catch (e) {}
 
   </script>
@@ -102,7 +110,10 @@
 </head>
 <body>
   <header class="sticky top-0 z-40 rule-b px-4 md:px-8 h-16 flex items-center justify-between gap-3" style="background:var(--paper);">
-    <a href="index.html" id="hdrBrand" class="font-display text-2xl md:text-3xl tracking-tight">BOY’S<span style="color:var(--red);">/</span>TOYS</a>
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="index.html" id="hdrBrand" class="font-display text-2xl md:text-3xl tracking-tight leading-none">BOY’S<span style="color:var(--red);">/</span>TOYS</a>
+      <span id="hdrTag" class="hidden sm:block text-[9px] uppercase tracking-wider opacity-70 leading-tight"></span>
+    </div>
     <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase font-bold">
       <a href="index.html" class="hover:opacity-60" id="navHome">← Главная</a>
       <a href="catalog.html" class="hover:opacity-60" id="navCat">Каталог</a>
