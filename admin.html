@@ -223,6 +223,8 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn sm" id="publishJsBtnTop" style="background:#16a34a;border-color:#16a34a;color:#fff;font-weight:800;">Опубликовать (site-data.js)</button>
+        <span id="memBadge" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#cbd5e1;white-space:nowrap;" title="Использовано памяти браузера (лимит ~5 МБ)">Память: 0%</span>
+        <button type="button" class="btn sm" id="syncFromPubBtn" title="Подтянуть данные из загруженного на GitHub site-data.js">Синхр. с сайтом</button>
         <button type="button" class="btn sm" id="exportBtnTop">Экспорт JSON</button>
         <button type="button" class="btn sm danger" id="logoutBtn">Выйти</button>
       </div>
@@ -237,6 +239,7 @@
         <button type="button" class="tab" data-tab="pages">5. О бренде &amp; Ритуал</button>
         <button type="button" class="tab" data-tab="video">6. Видео на главной (50 стилей)</button>
         <button type="button" class="tab" data-tab="stickers">8. Наклейки &amp; Праздники (69)</button>
+        <button type="button" class="tab" data-tab="fine">9. Тонкая настройка (ВСЁ)</button>
         <button type="button" class="tab" data-tab="security">7. Защита &amp; Пароль</button>
       </div>
 
@@ -874,6 +877,65 @@
         </div>
       </section>
 
+            <!-- TAB 9: FINE CONTROL (EVERYTHING) -->
+      <section class="pane" id="pane-fine">
+        <div class="box">
+          <h2>9. Полный контроль до мелочей (все страницы)</h2>
+          <p class="hint">Здесь можно менять любые мелкие подписи, включать/выключать отдельные блоки главной, настраивать верхнюю полосу объявлений, 4 шага манифеста, отступы/скругления и добавлять свой CSS.</p>
+
+          <h3 style="margin:14px 0 8px;font-size:14px;color:var(--accent);">1. Верхняя полоса объявлений (на всех страницах)</h3>
+          <div class="grid2">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;"><input type="checkbox" id="fnAnnOn" /> Показывать полосу объявлений вверху</label>
+            <div class="field"><label>Ссылка при клике (необязательно)</label><input type="text" id="fnAnnLink" placeholder="catalog.html или https://..." /></div>
+          </div>
+          <div class="grid3">
+            <div class="field" style="grid-column:span 1;"><label>Текст объявления</label><input type="text" id="fnAnnText" placeholder="Бесплатная доставка по Баку от 50 AZN" /></div>
+            <div class="field"><label>Фон полосы</label><div style="display:flex;gap:6px;"><input type="color" id="fnAnnBgPick" value="#ef331d" /><input type="text" id="fnAnnBg" value="#ef331d" /></div></div>
+            <div class="field"><label>Цвет текста</label><div style="display:flex;gap:6px;"><input type="color" id="fnAnnFgPick" value="#ffffff" /><input type="text" id="fnAnnFg" value="#ffffff" /></div></div>
+          </div>
+
+          <h3 style="margin:18px 0 8px;font-size:14px;color:var(--accent);">2. Показывать / скрывать блоки на главной</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecS001" checked /> Главный экран (Hero)</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecS002" checked /> Манифест (002)</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecS003" checked /> Бестселлеры (003)</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecSCats" checked /> Категории</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecSVideo" checked /> Видео</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecS004" checked /> Баннер (004)</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="fnSecS005" checked /> Футер (005)</label>
+          </div>
+
+          <h3 style="margin:18px 0 8px;font-size:14px;color:var(--accent);">3. Мелкие подписи и кнопки на главной</h3>
+          <div class="grid3">
+            <div class="field"><label>Заголовок блока категорий</label><input type="text" id="fnCatsHeading" placeholder="КАТЕГОРИИ" /></div>
+            <div class="field"><label>Подпись на карточке категории</label><input type="text" id="fnCatCardCta" placeholder="Смотреть →" /></div>
+            <div class="field"><label>Кнопка «Открыть каталог»</label><input type="text" id="fnCatsBtn" placeholder="Открыть каталог →" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>Ссылка под манифестом</label><input type="text" id="fnMMore" placeholder="О бренде →" /></div>
+            <div class="field"><label>Ссылка под баннером</label><input type="text" id="fnBMore" placeholder="Ритуал →" /></div>
+          </div>
+
+          <h3 style="margin:18px 0 8px;font-size:14px;color:var(--accent);">4. Карточки 4 шагов манифеста</h3>
+          <div id="fnStepsList" style="display:grid;gap:8px;"></div>
+
+          <h3 style="margin:18px 0 8px;font-size:14px;color:var(--accent);">5. Размер шрифта, скругления и линии</h3>
+          <div class="grid3">
+            <div class="field"><label>Базовый размер текста: <span id="fnFontSizeVal">16</span>px</label><input type="range" id="fnFontSize" min="13" max="20" value="16" /></div>
+            <div class="field"><label>Скругление карточек/кнопок: <span id="fnRadiusVal">0</span>px</label><input type="range" id="fnRadius" min="0" max="24" value="0" /></div>
+            <div class="field"><label>Цвет линий и рамок (--line)</label><div style="display:flex;gap:6px;"><input type="color" id="fnLinePick" value="#1a1a1a" /><input type="text" id="fnLine" placeholder="#1a1a1a" /></div></div>
+          </div>
+
+          <h3 style="margin:18px 0 8px;font-size:14px;color:var(--accent);">6. Свой CSS (для любых тонких правок)</h3>
+          <div class="field">
+            <label>Дополнительный CSS-код (применяется на всех 4 страницах)</label>
+            <textarea id="fnCustomCss" rows="5" style="font-family:monospace;font-size:12px;" placeholder="/* Например: #catsGrid h3 { letter-spacing: 0.04em; } */"></textarea>
+          </div>
+
+          <button type="button" class="btn primary" id="saveFineBtn" style="margin-top:10px;">Сохранить тонкие настройки</button>
+        </div>
+      </section>
+
       <!-- TAB 7: SECURITY -->
       <section class="pane" id="pane-security">
         <div class="box" style="max-width:600px;">
@@ -1044,7 +1106,12 @@
     function loadState() {
       const def = defaultState();
       try {
-        const raw = localStorage.getItem(STATE_KEY) || (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object' ? JSON.stringify(window.BT_SITE_DATA) : null);
+        const _pubObj = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : null;
+        const _locStr = localStorage.getItem(STATE_KEY);
+        const _locObj = _locStr ? JSON.parse(_locStr) : null;
+        const _pubTs = (_pubObj && Number(_pubObj._publishedAt || _pubObj._updatedAt)) || 0;
+        const _locTs = (_locObj && Number(_locObj._updatedAt || _locObj._publishedAt)) || 0;
+        const raw = (_pubObj && (!_locObj || _pubTs > _locTs)) ? JSON.stringify(_pubObj) : (_locStr || (_pubObj ? JSON.stringify(_pubObj) : null));
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -1071,26 +1138,42 @@
       } catch (e) {}
       state = def;
     }
+    function updateMemBadge() {
+      try {
+        const el = document.getElementById('memBadge');
+        if (!el) return;
+        const raw = localStorage.getItem(STATE_KEY) || '';
+        const mb = (raw.length * 2) / (1024 * 1024);
+        const pct = Math.min(100, Math.round((mb / 4.8) * 100));
+        el.textContent = 'Память: ' + mb.toFixed(2) + ' МБ (' + pct + '%)';
+        el.style.color = pct > 80 ? '#fca5a5' : (pct > 55 ? '#fde68a' : '#86efac');
+      } catch (e) {}
+    }
     function saveState() {
       try {
         if (state && typeof state === 'object') state._updatedAt = Date.now();
         localStorage.setItem(STATE_KEY, JSON.stringify(state));
+        updateMemBadge();
+        return true;
       } catch (e) {
-        alert('Память браузера переполнена (слишком большие фото). Удалите лишние фото или используйте ссылки.');
+        updateMemBadge();
+        alert('Память браузера переполнена (слишком большие фото)! Удалите лишние фото, загрузите фото меньшего размера или вставьте URL-ссылку.');
+        return false;
       }
     }
-    function readImageFile(file, cb) {
+    function readImageFile(file, cb, maxWOpt, qualOpt) {
       if (!file) return;
       const r = new FileReader();
       r.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 900;
+          const maxW = maxWOpt || 760;
+          const qual = qualOpt || 0.74;
           let w = img.width, h = img.height;
           if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
           const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
           cv.getContext('2d').drawImage(img, 0, 0, w, h);
-          cb(cv.toDataURL('image/jpeg', 0.8));
+          cb(cv.toDataURL('image/jpeg', qual));
         };
         img.src = ev.target.result;
       };
@@ -1149,6 +1232,8 @@
       renderPageEditor('ritualPage', 'rp');
       fillVideoTab();
       if (typeof renderStickersTab === 'function') renderStickersTab();
+      if (typeof fillFineTab === 'function') fillFineTab();
+      updateMemBadge();
       document.getElementById('secUser').value = getAuth().user;
     }
 
@@ -1410,14 +1495,22 @@
       document.querySelectorAll('[data-cc-idx]').forEach(inp => {
         inp.addEventListener('input', () => {
           const i = Number(inp.dataset.ccIdx);
-          if (state.categoryCards[i]) state.categoryCards[i][inp.dataset.ccK] = inp.value;
+          if (state.categoryCards[i]) {
+            state.categoryCards[i][inp.dataset.ccK] = inp.value;
+            if (inp.dataset.ccK === 'name') state.categories = state.categoryCards.map(c => c.name).filter(Boolean);
+            saveState();
+          }
+        });
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.ccIdx);
+          if (state.categoryCards[i] && inp.dataset.ccK === 'bgImg') { saveState(); renderCatTab(); toast('Ссылка на фото сохранена!'); }
         });
       });
       document.querySelectorAll('[data-cc-pick]').forEach(pk => {
         pk.addEventListener('input', () => {
           const i = Number(pk.dataset.ccPick);
           const k = pk.dataset.ccPk;
-          if (state.categoryCards[i]) state.categoryCards[i][k] = pk.value;
+          if (state.categoryCards[i]) { state.categoryCards[i][k] = pk.value; saveState(); }
           const tx = document.querySelector(`[data-cc-idx="${i}"][data-cc-k="${k}"]`);
           if (tx) tx.value = pk.value;
         });
@@ -1425,13 +1518,13 @@
       document.querySelectorAll('[data-cc-sel]').forEach(sel => {
         sel.addEventListener('change', () => {
           const i = Number(sel.dataset.ccSel);
-          if (state.categoryCards[i]) state.categoryCards[i][sel.dataset.ccK] = sel.value;
+          if (state.categoryCards[i]) { state.categoryCards[i][sel.dataset.ccK] = sel.value; saveState(); renderCatTab(); }
         });
       });
       document.querySelectorAll('[data-cc-ov]').forEach(rg => {
         rg.addEventListener('input', () => {
           const i = Number(rg.dataset.ccOv);
-          if (state.categoryCards[i]) state.categoryCards[i].bgOverlay = Number(rg.value);
+          if (state.categoryCards[i]) { state.categoryCards[i].bgOverlay = Number(rg.value); saveState(); }
           const lbl = document.querySelector(`[data-cc-ov-lbl="${i}"]`);
           if (lbl) lbl.textContent = rg.value + '%';
         });
@@ -1443,9 +1536,10 @@
           if (!file || !state.categoryCards[i]) return;
           readImageFile(file, url => {
             state.categoryCards[i].bgImg = url;
-            saveState(); renderCatTab();
-            toast('Фото категории загружено!');
-          });
+            const ok = saveState();
+            renderCatTab();
+            toast(ok ? 'Фото категории загружено и сохранено! Не забудьте «Опубликовать (site-data.js)».' : 'Не хватило памяти браузера!');
+          }, 640, 0.70);
         });
       });
       document.querySelectorAll('[data-cc-clear-img]').forEach(btn => {
@@ -2123,6 +2217,138 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       toast('site-data.js скачан! Загрузите его в корень GitHub.');
     }
+    
+    // ---------- TAB 9: FINE CONTROL ----------
+    const DEFAULT_STEPS = [
+      { n: '01', t: 'Лабораторная точность', d: 'Сбалансированные формулы для волос, бороды и кожи.' },
+      { n: '02', t: 'Без лишнего шума', d: 'Только рабочие компоненты и чистая эстетика.' },
+      { n: '03', t: 'Характер на каждый день', d: 'Ароматы и текстуры для уверенного мужского образа.' },
+      { n: '04', t: 'Сделано с уважением', d: 'Поддержка клиентов и быстрая доставка по Азербайджану.' }
+    ];
+    function ensureFineDefaults() {
+      if (!state.announcement || typeof state.announcement !== 'object') {
+        state.announcement = { enabled: false, text: '', bg: '#ef331d', fg: '#ffffff', link: '' };
+      }
+      if (!state.sections || typeof state.sections !== 'object') {
+        state.sections = { s001: true, s002: true, s003: true, sCats: true, sVideo: true, s004: true, s005: true };
+      }
+      if (!state.fineLabels || typeof state.fineLabels !== 'object') {
+        state.fineLabels = { catsHeading: 'КАТЕГОРИИ', catCardCta: 'Смотреть →', catsBtn: 'Открыть каталог →', mMore: 'О бренде →', bMore: 'Ритуал →' };
+      }
+      if (!state.design || typeof state.design !== 'object') {
+        state.design = { fontSize: 16, radius: 0, lineColor: '' };
+      }
+      if (!state.manifesto || typeof state.manifesto !== 'object') state.manifesto = {};
+      if (!Array.isArray(state.manifesto.steps) || !state.manifesto.steps.length) {
+        state.manifesto.steps = JSON.parse(JSON.stringify(DEFAULT_STEPS));
+      }
+    }
+    function bindColorPair(pickId, txtId) {
+      const pk = document.getElementById(pickId), tx = document.getElementById(txtId);
+      if (!pk || !tx) return;
+      pk.addEventListener('input', () => { tx.value = pk.value; });
+      tx.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(tx.value.trim())) pk.value = tx.value.trim(); });
+    }
+    function fillFineTab() {
+      ensureFineDefaults();
+      const a = state.announcement, s = state.sections, fl = state.fineLabels, d = state.design;
+      document.getElementById('fnAnnOn').checked = !!a.enabled;
+      document.getElementById('fnAnnText').value = a.text || '';
+      document.getElementById('fnAnnLink').value = a.link || '';
+      document.getElementById('fnAnnBg').value = a.bg || '#ef331d';
+      if (/^#[0-9a-f]{6}$/i.test(a.bg || '')) document.getElementById('fnAnnBgPick').value = a.bg;
+      document.getElementById('fnAnnFg').value = a.fg || '#ffffff';
+      if (/^#[0-9a-f]{6}$/i.test(a.fg || '')) document.getElementById('fnAnnFgPick').value = a.fg;
+
+      document.getElementById('fnSecS001').checked = s.s001 !== false;
+      document.getElementById('fnSecS002').checked = s.s002 !== false;
+      document.getElementById('fnSecS003').checked = s.s003 !== false && state.showBestsellers !== false;
+      document.getElementById('fnSecSCats').checked = s.sCats !== false;
+      document.getElementById('fnSecSVideo').checked = s.sVideo !== false;
+      document.getElementById('fnSecS004').checked = s.s004 !== false;
+      document.getElementById('fnSecS005').checked = s.s005 !== false;
+
+      document.getElementById('fnCatsHeading').value = fl.catsHeading || '';
+      document.getElementById('fnCatCardCta').value = fl.catCardCta || '';
+      document.getElementById('fnCatsBtn').value = fl.catsBtn || '';
+      document.getElementById('fnMMore').value = fl.mMore || '';
+      document.getElementById('fnBMore').value = fl.bMore || '';
+
+      document.getElementById('fnFontSize').value = d.fontSize || 16;
+      document.getElementById('fnFontSizeVal').textContent = d.fontSize || 16;
+      document.getElementById('fnRadius').value = d.radius || 0;
+      document.getElementById('fnRadiusVal').textContent = d.radius || 0;
+      document.getElementById('fnLine').value = d.lineColor || '';
+      if (/^#[0-9a-f]{6}$/i.test(d.lineColor || '')) document.getElementById('fnLinePick').value = d.lineColor;
+
+      document.getElementById('fnCustomCss').value = state.customCss || '';
+
+      const box = document.getElementById('fnStepsList');
+      box.innerHTML = state.manifesto.steps.map((st, idx) => `
+        <div style="display:grid;grid-template-columns:70px 1fr 2fr;gap:8px;align-items:center;">
+          <input type="text" data-st-idx="${idx}" data-st-k="n" value="${esc(st.n || ('0'+(idx+1)))}" placeholder="01" />
+          <input type="text" data-st-idx="${idx}" data-st-k="t" value="${esc(st.t || '')}" placeholder="Заголовок шага" />
+          <input type="text" data-st-idx="${idx}" data-st-k="d" value="${esc(st.d || '')}" placeholder="Описание шага" />
+        </div>`).join('');
+      box.querySelectorAll('[data-st-idx]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.dataset.stIdx);
+          if (state.manifesto.steps[i]) state.manifesto.steps[i][inp.dataset.stK] = inp.value;
+        });
+      });
+    }
+    bindColorPair('fnAnnBgPick', 'fnAnnBg');
+    bindColorPair('fnAnnFgPick', 'fnAnnFg');
+    bindColorPair('fnLinePick', 'fnLine');
+    document.getElementById('fnFontSize').addEventListener('input', e => { document.getElementById('fnFontSizeVal').textContent = e.target.value; });
+    document.getElementById('fnRadius').addEventListener('input', e => { document.getElementById('fnRadiusVal').textContent = e.target.value; });
+    document.getElementById('saveFineBtn').addEventListener('click', () => {
+      ensureFineDefaults();
+      state.announcement = {
+        enabled: document.getElementById('fnAnnOn').checked,
+        text: document.getElementById('fnAnnText').value.trim(),
+        link: document.getElementById('fnAnnLink').value.trim(),
+        bg: document.getElementById('fnAnnBg').value.trim() || '#ef331d',
+        fg: document.getElementById('fnAnnFg').value.trim() || '#ffffff'
+      };
+      state.sections = {
+        s001: document.getElementById('fnSecS001').checked,
+        s002: document.getElementById('fnSecS002').checked,
+        s003: document.getElementById('fnSecS003').checked,
+        sCats: document.getElementById('fnSecSCats').checked,
+        sVideo: document.getElementById('fnSecSVideo').checked,
+        s004: document.getElementById('fnSecS004').checked,
+        s005: document.getElementById('fnSecS005').checked
+      };
+      state.showBestsellers = state.sections.s003;
+      if (document.getElementById('hmShowBs')) document.getElementById('hmShowBs').checked = state.showBestsellers;
+      state.fineLabels = {
+        catsHeading: document.getElementById('fnCatsHeading').value.trim(),
+        catCardCta: document.getElementById('fnCatCardCta').value.trim(),
+        catsBtn: document.getElementById('fnCatsBtn').value.trim(),
+        mMore: document.getElementById('fnMMore').value.trim(),
+        bMore: document.getElementById('fnBMore').value.trim()
+      };
+      state.design = {
+        fontSize: Number(document.getElementById('fnFontSize').value) || 16,
+        radius: Number(document.getElementById('fnRadius').value) || 0,
+        lineColor: document.getElementById('fnLine').value.trim()
+      };
+      state.customCss = document.getElementById('fnCustomCss').value;
+      saveState();
+      toast('Все тонкие настройки сохранены!');
+    });
+    document.getElementById('syncFromPubBtn').addEventListener('click', () => {
+      if (!window.BT_SITE_DATA || typeof window.BT_SITE_DATA !== 'object') {
+        toast('Файл site-data.js пока пуст.');
+        return;
+      }
+      if (!confirm('Загрузить текущую опубликованную версию с сайта (site-data.js) и заменить черновик в этом браузере?')) return;
+      localStorage.setItem(STATE_KEY, JSON.stringify(window.BT_SITE_DATA));
+      loadState(); fillAllUI();
+      toast('Данные синхронизированы с site-data.js!');
+    });
+
     document.getElementById('publishJsBtnTop').addEventListener('click', doPublishJs);
     document.getElementById('exportBtnTop').addEventListener('click', doExport);
     document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());

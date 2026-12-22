@@ -991,7 +991,7 @@
             const _bgPos = c.bgPos || 'center';
             const _ovNum = (c.bgOverlay !== undefined && c.bgOverlay !== '' && !isNaN(Number(c.bgOverlay))) ? Math.max(0, Math.min(95, Number(c.bgOverlay))) : 35;
             const _imgHtml = _bgImg
-              ? '<img class="bt-cat-card-bg" src="' + _bgImg.replace(/"/g, '&quot;') + '" alt="" style="object-fit:' + _bgFit + ';object-position:' + _bgPos + ';" />' +
+              ? '<img class="bt-cat-card-bg" loading="eager" decoding="async" src="' + _bgImg.replace(/"/g, '&quot;') + '" alt="" style="object-fit:' + _bgFit + ';object-position:' + _bgPos + ';" />' +
                 '<div class="bt-cat-card-ov" style="background:' + _bgCol + ';opacity:' + (_ovNum / 100).toFixed(2) + ';"></div>'
               : '';
             return '<a href="' + _href + '" class="bt-cat-card" style="background:' + _bgCol + ';color:' + (c.text || '#ffffff') + ';font-family:\'' + _ff + '\',Oswald,sans-serif;">' +
@@ -1277,7 +1277,73 @@
     updateClock();
     setInterval(updateClock, 15000);
     const hm = location.hash.match(/^#product-(\d+)$/); if (hm) openBtProductPage(Number(hm[1]));
-  </script></div>
+  
+      /* v9 fine-control applier */
+      (function applyFineControls(){
+        try {
+          if (DATA.customCss && String(DATA.customCss).trim()) {
+            let st = document.getElementById('btCustomCss');
+            if (!st) { st = document.createElement('style'); st.id = 'btCustomCss'; document.head.appendChild(st); }
+            st.textContent = String(DATA.customCss);
+          }
+          if (DATA.design && typeof DATA.design === 'object') {
+            if (DATA.design.fontSize) document.documentElement.style.fontSize = Number(DATA.design.fontSize) + 'px';
+            if (DATA.design.lineColor) document.documentElement.style.setProperty('--line', DATA.design.lineColor);
+            if (typeof DATA.design.radius === 'number' && DATA.design.radius > 0) {
+              let rs = document.getElementById('btRadiusCss');
+              if (!rs) { rs = document.createElement('style'); rs.id = 'btRadiusCss'; document.head.appendChild(rs); }
+              const r = DATA.design.radius + 'px';
+              rs.textContent = '.bt-cat-card, button, .btn, a.inline-flex, .border, img { border-radius:' + r + '; }';
+            }
+          }
+          if (DATA.announcement && DATA.announcement.enabled && DATA.announcement.text) {
+            let bar = document.getElementById('btAnnBar');
+            if (!bar) {
+              bar = document.createElement('div');
+              bar.id = 'btAnnBar';
+              bar.style.cssText = 'width:100%;text-align:center;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.03em;z-index:9999;position:relative;';
+              document.body.insertBefore(bar, document.body.firstChild);
+            }
+            bar.style.background = DATA.announcement.bg || '#ef331d';
+            bar.style.color = DATA.announcement.fg || '#ffffff';
+            if (DATA.announcement.link) {
+              bar.innerHTML = '<a href="' + String(DATA.announcement.link).replace(/"/g,'&quot;') + '" style="color:inherit;text-decoration:underline;">' + String(DATA.announcement.text).replace(/</g,'&lt;') + '</a>';
+            } else {
+              bar.textContent = String(DATA.announcement.text);
+            }
+          }
+          if (DATA.sections && typeof DATA.sections === 'object') {
+            Object.keys(DATA.sections).forEach(function(id){
+              const el = document.getElementById(id);
+              if (!el) return;
+              if (DATA.sections[id] === false) el.style.setProperty('display', 'none', 'important');
+              else if (id !== 's003' || DATA.showBestsellers !== false) el.style.removeProperty('display');
+            });
+          }
+          if (DATA.fineLabels && typeof DATA.fineLabels === 'object') {
+            const fl = DATA.fineLabels;
+            if (fl.catsHeading) { const el = document.getElementById('catsHeading'); if (el) el.textContent = fl.catsHeading; }
+            if (fl.catsBtn) { const el = document.querySelector('#sCats a[href="catalog.html"]'); if (el) el.textContent = fl.catsBtn; }
+            if (fl.mMore) { const el = document.getElementById('mMoreLink'); if (el) el.textContent = fl.mMore; }
+            if (fl.bMore) { const el = document.getElementById('bMoreLink'); if (el) el.textContent = fl.bMore; }
+            if (fl.catCardCta) {
+              document.querySelectorAll('#catsGrid .bt-cat-card-body > div:last-child').forEach(function(el){
+                el.textContent = fl.catCardCta;
+              });
+            }
+          }
+          if (DATA.manifesto && Array.isArray(DATA.manifesto.steps) && DATA.manifesto.steps.length) {
+            const ms = document.getElementById('mSteps');
+            if (ms) {
+              ms.innerHTML = DATA.manifesto.steps.map(function(st){
+                return '<div class="border-t border-[var(--line)] pt-4"><div class="font-mono text-[10px] opacity-60">' + String(st.n || '').replace(/</g,'&lt;') + '</div><div class="font-bold mt-1">' + String(st.t || '').replace(/</g,'&lt;') + '</div><div class="text-xs opacity-75 mt-1">' + String(st.d || '').replace(/</g,'&lt;') + '</div></div>';
+              }).join('');
+            }
+          }
+        } catch(e) {}
+      })();
+
+</script></div>
 
 </body>
 </html>

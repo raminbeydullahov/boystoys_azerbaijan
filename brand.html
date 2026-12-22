@@ -320,5 +320,36 @@
     });
     render();
   </script>
+
+  <script>
+  (function(){
+    try {
+      var pub = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : null;
+      var raw = localStorage.getItem('bt_admin_state_v1');
+      var loc = raw ? JSON.parse(raw) : null;
+      var pubTs = (pub && Number(pub._publishedAt || pub._updatedAt)) || 0;
+      var locTs = (loc && Number(loc._updatedAt || loc._publishedAt)) || 0;
+      var d = (pub && (!loc || pubTs >= locTs)) ? pub : (loc || pub || {});
+      if (d.customCss && String(d.customCss).trim()) {
+        var st = document.createElement('style'); st.id = 'btCustomCss'; st.textContent = String(d.customCss); document.head.appendChild(st);
+      }
+      if (d.design && d.design.fontSize) document.documentElement.style.fontSize = Number(d.design.fontSize) + 'px';
+      if (d.design && d.design.lineColor) document.documentElement.style.setProperty('--line', d.design.lineColor);
+      if (d.announcement && d.announcement.enabled && d.announcement.text) {
+        var bar = document.createElement('div');
+        bar.id = 'btAnnBar';
+        bar.style.cssText = 'width:100%;text-align:center;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.03em;z-index:9999;position:relative;';
+        bar.style.background = d.announcement.bg || '#ef331d';
+        bar.style.color = d.announcement.fg || '#ffffff';
+        if (d.announcement.link) {
+          bar.innerHTML = '<a href="' + String(d.announcement.link).replace(/"/g,'&quot;') + '" style="color:inherit;text-decoration:underline;">' + String(d.announcement.text).replace(/</g,'&lt;') + '</a>';
+        } else {
+          bar.textContent = String(d.announcement.text);
+        }
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+    } catch(e){}
+  })();
+  </script>
 </body>
 </html>
