@@ -912,13 +912,15 @@
       ).join('');
 
       const pGrid = document.getElementById('prodGrid');
+      const _bsSec = document.getElementById('s003');
+      if (_bsSec) _bsSec.style.display = (DATA.showBestsellers === false) ? 'none' : '';
       const bsHeading = document.getElementById('bestsellersHeading');
       if (bsHeading) bsHeading.textContent = (DATA.bestsellersHeading && t(DATA.bestsellersHeading)) || (lang === 'az' ? 'Bestsellerlər' : (lang === 'en' ? 'Bestsellers' : 'Бестселлеры'));
       const allBtn = document.getElementById('allCatalogBtn');
       if (allBtn) allBtn.textContent = (DATA.allCatalogBtn && t(DATA.allCatalogBtn)) || (lang === 'az' ? 'Bütün kataloq →' : (lang === 'en' ? 'Full Catalog →' : 'Весь каталог →'));
       const _allProds = Array.isArray(DATA.products) ? DATA.products : [];
       const _bsExplicit = _allProds.filter(p => p && p.isBestseller === true);
-      const _bsList = (_bsExplicit.length ? _bsExplicit : _allProds.filter(p => !p.createdAt).slice(0, 4)).slice(0, 4);
+      const _bsList = _bsExplicit.length ? _bsExplicit : _allProds.filter(p => !p.createdAt).slice(0, 4);
       window.__btShownBestsellers = _bsList;
       pGrid.innerHTML = _bsList.map((p, idx) => `
         <article data-idx="${idx}" class="p-card cursor-pointer p-5 flex flex-col justify-between min-h-[340px] rule-r rule-b" style="background:${p.bg || 'var(--paper)'}; color:${p.text || 'var(--ink)'};">

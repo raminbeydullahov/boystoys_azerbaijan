@@ -605,6 +605,12 @@
           <h3>Блок «Бестселлеры» на главной</h3>
           <div class="grid2">
             <div class="field"><label>Заголовок блока</label><input id="hmBsHeading" type="text" placeholder="Бестселлеры" /></div>
+            <div class="field" style="display:flex;align-items:center;padding-top:18px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;text-transform:none;font-size:13px;color:var(--text);">
+                <input type="checkbox" id="hmShowBs" checked style="width:18px;height:18px;accent-color:#e6f729;" />
+                <span>Показывать блок «Бестселлеры» на главной</span>
+              </label>
+            </div>
             <div class="field"><label>Текст кнопки перехода в каталог</label><input id="hmAllCatBtn" type="text" placeholder="Весь каталог →" /></div>
           </div>
 
@@ -1165,6 +1171,7 @@
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="btn sm" data-bs-idx="${realIdx}" style="${p.isBestseller ? 'background:#e6f729;color:#0f0f0f;border-color:#e6f729;font-weight:800;' : ''}">${p.isBestseller ? '★ В бестселлерах' : '☆ В бестселлеры'}</button>
               <button type="button" class="btn sm" data-edit-idx="${realIdx}">Изменить</button>
               <button type="button" class="btn sm danger" data-del-idx="${realIdx}">Удалить</button>
             </div>
@@ -1172,6 +1179,14 @@
         `;
       }).join('') || '<p style="color:var(--muted);">Товаров не найдено.</p>';
 
+      document.querySelectorAll('[data-bs-idx]').forEach(b => b.addEventListener('click', () => {
+        const idx = Number(b.dataset.bsIdx);
+        if (state.products[idx]) {
+          state.products[idx].isBestseller = !state.products[idx].isBestseller;
+          saveState(); renderProdList();
+          toast(state.products[idx].isBestseller ? 'Добавлено в Бестселлеры!' : 'Убрано из Бестселлеров');
+        }
+      }));
       document.querySelectorAll('[data-edit-idx]').forEach(b => b.addEventListener('click', () => {
         const idx = Number(b.dataset.editIdx);
         const p = state.products[idx];
@@ -1519,6 +1534,7 @@
       document.getElementById('hmMTitle').value = trRu(state.manifesto.title);
       document.getElementById('hmMDesc').value = trRu(state.manifesto.desc);
       document.getElementById('hmBsHeading').value = trRu(state.bestsellersHeading || 'Бестселлеры');
+      if (document.getElementById('hmShowBs')) document.getElementById('hmShowBs').checked = (state.showBestsellers !== false);
       document.getElementById('hmAllCatBtn').value = trRu(state.allCatalogBtn || 'Весь каталог →');
       document.getElementById('hmBw1').value = trRu(state.band.w1);
       document.getElementById('hmBw2').value = trRu(state.band.w2);
@@ -1583,6 +1599,7 @@
       state.manifesto.title = document.getElementById('hmMTitle').value;
       state.manifesto.desc = document.getElementById('hmMDesc').value;
       state.bestsellersHeading = document.getElementById('hmBsHeading').value.trim();
+      state.showBestsellers = document.getElementById('hmShowBs').checked;
       state.allCatalogBtn = document.getElementById('hmAllCatBtn').value.trim();
       state.band.w1 = document.getElementById('hmBw1').value.trim();
       state.band.w2 = document.getElementById('hmBw2').value.trim();
