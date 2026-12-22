@@ -433,10 +433,10 @@
         <span id="hdrTag" class="hidden sm:block text-[9px] uppercase tracking-wider opacity-70 leading-tight"></span>
       </div>
       <nav class="hidden lg:flex lg:col-span-4 items-center justify-center gap-6 px-4 font-semibold lg:rule-r">
-        <a href="catalog.html" id="nav1" class="hover:opacity-60"></a>
-        <a href="brand.html" id="nav2" class="hover:opacity-60"></a>
-        <a href="ritual.html" id="nav3" class="hover:opacity-60"></a>
-        <a href="#s005" id="nav4" class="hover:opacity-60"></a>
+        <a href="catalog.html" id="nav1" class="hover:opacity-60">Каталог</a>
+        <a href="brand.html" id="nav2" class="hover:opacity-60">О бренде</a>
+        <a href="ritual.html" id="nav3" class="hover:opacity-60">Ритуал</a>
+        <a href="#s005" id="nav4" class="hover:opacity-60">Контакты</a>
       </nav>
       <div class="hidden lg:flex lg:col-span-2 items-center justify-center px-2 text-[10px] font-mono uppercase lg:rule-r" id="liveClock"></div>
       <div class="col-span-1 lg:col-span-2 flex items-center justify-end lg:justify-center gap-2 px-4 py-3">
@@ -536,7 +536,14 @@
           </div>
           <a href="catalog.html" class="px-4 py-2 font-mono text-xs font-bold uppercase border hover:opacity-75" style="border-color:var(--ink);">Открыть каталог →</a>
         </div>
-        <div id="catsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="catsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="catalog.html?cat=Sa%C3%A7%20d%C3%BCz%C3%BCm%C3%BC" class="bt-cat-card" style="background:#0b5df2;color:#ffffff;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">01</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">SAÇ DÜZÜMÜ</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+          <a href="catalog.html?cat=Sa%C3%A7%20bax%C4%B1m%C4%B1" class="bt-cat-card" style="background:#ef331d;color:#ffffff;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">02</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">SAÇ BAXIMI</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+          <a href="catalog.html?cat=Saqqal%20bax%C4%B1m%C4%B1" class="bt-cat-card" style="background:#0f0f0f;color:#e6f729;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">03</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">SAQQAL BAXIMI</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+          <a href="catalog.html?cat=T%C9%99ra%C5%9Fdan%20%C9%99vv%C9%99l%20v%C9%99%20sonra" class="bt-cat-card" style="background:#e6f729;color:#0f0f0f;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">04</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">TƏRAŞDAN ƏVVƏL VƏ SONRA</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+          <a href="catalog.html?cat=B%C9%99d%C9%99n%20bax%C4%B1m%C4%B1" class="bt-cat-card" style="background:#6b21a8;color:#ffffff;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">05</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">BƏDƏN BAXIMI</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+          <a href="catalog.html?cat=H%C9%99diyy%C9%99%20d%C9%99sti" class="bt-cat-card" style="background:#d4af37;color:#0f0f0f;font-family:'Oswald',sans-serif;"><div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">06</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">HƏDİYYƏ DƏSTİ</h3></div><div class="font-mono text-xs font-bold uppercase">Смотреть →</div></div></a>
+        </div>
       </div>
     </section>
     <div id="btStickerLayer" aria-hidden="true"></div>
@@ -781,10 +788,10 @@
       }
 
       applyHeaderBrand(document.getElementById('hdrBrand'), DATA.brand, document.getElementById('hdrTag'));
-      document.getElementById('nav1').textContent = t(DATA.brand.nav1);
-      document.getElementById('nav2').textContent = t(DATA.brand.nav2);
-      document.getElementById('nav3').textContent = t(DATA.brand.nav3);
-      document.getElementById('nav4').textContent = t(DATA.brand.nav4);
+      document.getElementById('nav1').textContent = (DATA.brand && t(DATA.brand.nav1)) || (lang === 'en' ? 'Catalog' : (lang === 'az' ? 'Kataloq' : 'Каталог'));
+      document.getElementById('nav2').textContent = (DATA.brand && t(DATA.brand.nav2)) || (lang === 'en' ? 'About' : (lang === 'az' ? 'Haqqımızda' : 'О бренде'));
+      document.getElementById('nav3').textContent = (DATA.brand && t(DATA.brand.nav3)) || (lang === 'en' ? 'Ritual' : (lang === 'az' ? 'Ritual' : 'Ритуал'));
+      document.getElementById('nav4').textContent = (DATA.brand && t(DATA.brand.nav4)) || (lang === 'en' ? 'Contact' : (lang === 'az' ? 'Əlaqə' : 'Контакты'));
       try {
         if (DATA.brandPage && DATA.brandPage.navLabel) {
           const n2 = document.getElementById('nav2'); if (n2) n2.textContent = t(DATA.brandPage.navLabel);
