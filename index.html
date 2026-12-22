@@ -908,7 +908,7 @@
       document.getElementById('heroImg').src = DATA.hero.heroImg;
       document.getElementById('figImg').src = DATA.hero.figImg;
       document.getElementById('footPortrait').src = DATA.hero.portraitImg;
-      document.getElementById('crestImg').src = DATA.brand.crestImg;
+      document.getElementById('crestImg').src = (DATA.footer && DATA.footer.crestImg) || (DATA.brand && DATA.brand.crestImg) || '';
       document.getElementById('crestSlot').style.display = DATA.showCrestLogo ? 'inline-block' : 'none';
 
       document.getElementById('mTitle').textContent = t(DATA.manifesto.title);
@@ -920,7 +920,10 @@
 
       const pGrid = document.getElementById('prodGrid');
       const _bsSec = document.getElementById('s003');
-      if (_bsSec) _bsSec.style.display = (DATA.showBestsellers === false) ? 'none' : '';
+      if (_bsSec) {
+        if (DATA.showBestsellers === false) { _bsSec.style.setProperty('display', 'none', 'important'); }
+        else { _bsSec.style.removeProperty('display'); }
+      }
       const bsHeading = document.getElementById('bestsellersHeading');
       if (bsHeading) bsHeading.textContent = (DATA.bestsellersHeading && t(DATA.bestsellersHeading)) || (lang === 'az' ? 'Bestsellerlər' : (lang === 'en' ? 'Bestsellers' : 'Бестселлеры'));
       const allBtn = document.getElementById('allCatalogBtn');

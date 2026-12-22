@@ -667,6 +667,15 @@
               <img id="imgPortraitPrev" class="img-prev" style="display:none;" alt="" />
             </div>
           </div>
+          <div class="field" style="max-width:540px;margin-bottom:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d111a;">
+            <label>Логотип внизу страницы (рядом с фото)</label>
+            <input id="imgCrest" type="text" placeholder="URL или загрузите PNG/JPG ниже" />
+            <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center;">
+              <input id="imgCrestFile" type="file" accept="image/png,image/svg+xml,image/webp,image/*" style="flex:1;padding:6px;" />
+              <button type="button" class="btn sm danger" data-clear-img="imgCrest">Удалить</button>
+            </div>
+            <img id="imgCrestPrev" class="img-prev" style="display:none;max-height:90px;width:auto;margin-top:8px;background:repeating-conic-gradient(#1f2937 0% 25%, #111827 0% 50%) 50%/16px 16px;padding:6px;" alt="" />
+          </div>
           <label class="check-line" style="max-width:340px;margin-bottom:14px;">
             <input type="checkbox" id="showCrestLogo" />
             <span>Показывать герб / логотип на главной</span>
@@ -1533,6 +1542,14 @@
       if (typeof renderStripStyles === 'function') renderStripStyles();
       document.getElementById('hmMTitle').value = trRu(state.manifesto.title);
       document.getElementById('hmMDesc').value = trRu(state.manifesto.desc);
+      if (document.getElementById('hmShowBs') && !document.getElementById('hmShowBs').dataset.wired) {
+        document.getElementById('hmShowBs').dataset.wired = '1';
+        document.getElementById('hmShowBs').addEventListener('change', e => {
+          state.showBestsellers = e.target.checked;
+          saveState();
+          toast(e.target.checked ? 'Блок «Бестселлеры» показан!' : 'Блок «Бестселлеры» полностью скрыт!');
+        });
+      }
       document.getElementById('hmBsHeading').value = trRu(state.bestsellersHeading || 'Бестселлеры');
       if (document.getElementById('hmShowBs')) document.getElementById('hmShowBs').checked = (state.showBestsellers !== false);
       document.getElementById('hmAllCatBtn').value = trRu(state.allCatalogBtn || 'Весь каталог →');
@@ -1550,8 +1567,11 @@
       document.getElementById('imgHero').value = state.hero.heroImg || ''; setImgPrev('imgHero', state.hero.heroImg);
       document.getElementById('imgFig').value = state.hero.figImg || ''; setImgPrev('imgFig', state.hero.figImg);
       document.getElementById('imgPortrait').value = state.hero.portraitImg || ''; setImgPrev('imgPortrait', state.hero.portraitImg);
+      const _crestVal = (state.footer && state.footer.crestImg) || (state.brand && state.brand.crestImg) || '';
+      if (document.getElementById('imgCrest')) { document.getElementById('imgCrest').value = _crestVal; setImgPrev('imgCrest', _crestVal); }
       document.getElementById('showCrestLogo').checked = Boolean(state.showCrestLogo);
     }
+    if (document.getElementById('imgCrestFile')) { document.getElementById('imgCrestFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { const maxW = 480; let w = img.width, h = img.height; if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; } const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); const u = c.toDataURL('image/png'); document.getElementById('imgCrest').value = u; setImgPrev('imgCrest', u); }; img.src = ev.target.result; }; r.readAsDataURL(f); }); }
     ['imgHero', 'imgFig', 'imgPortrait'].forEach(id => {
       document.getElementById(id + 'File').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1728,6 +1748,13 @@
       state.hero.figImg = document.getElementById('imgFig').value.trim();
       state.hero.portraitImg = document.getElementById('imgPortrait').value.trim();
       state.showCrestLogo = document.getElementById('showCrestLogo').checked;
+      if (!state.footer) state.footer = {};
+      if (!state.brand) state.brand = {};
+      if (document.getElementById('imgCrest')) {
+        const _cv = document.getElementById('imgCrest').value.trim();
+        state.footer.crestImg = _cv;
+        state.brand.crestImg = _cv;
+      }
       saveState(); toast('Фотографии главной сохранены!');
     });
 
