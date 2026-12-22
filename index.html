@@ -423,6 +423,7 @@
 
   </style>
   <script src="site-data.js"></script>
+  <script src="bt-store.js"></script>
 </head>
 <body>
   <div class="max-w-[1440px] mx-auto min-h-screen" style="background:var(--paper);">
@@ -546,7 +547,7 @@
         </div>
       </div>
     </section>
-    <div id="btStickerLayer" aria-hidden="true"></div>
+    
 
     <!-- 004 Dark Statement Band -->
     
@@ -1007,7 +1008,7 @@
 
       // Render 69 real cartoon SVG animations OR custom floating text (non-blocking pointer-events:none)
       try {
-        const _layer = document.getElementById('btStickerLayer');
+        const _layer = null; /* stickers removed */
         const _sc = DATA.stickers || {};
         const _STK_META = [["01", "flame", "SALE", "pulse", "#ff3d00"], ["02", "bolt", "-50%", "zigzag", "#e6f729"], ["03", "burst", "-30%", "bounce", "#ff007f"], ["04", "tag", "СКИДКА", "drift", "#ef331d"], ["05", "gift", "ПОДАРОК", "float", "#ff007f"], ["06", "gem", "ХИТ", "spin", "#00f5ff"], ["07", "crown", "VIP", "float", "#d4af37"], ["08", "star", "NEW", "twinkle", "#e6f729"], ["09", "rocket", "АКЦИЯ", "fly", "#ff5500"], ["10", "badge", "ТОП", "bounce", "#0b5df2"], ["11", "bag", "ШОППИНГ", "sway", "#ff007f"], ["12", "coin", "КЭШБЭК", "fall", "#d4af37"], ["13", "target", "СПЕЦЦЕНА", "pulse", "#ef331d"], ["14", "star", "BEST", "twinkle", "#ffd740"], ["15", "tag", "КУПИ", "drift", "#22c55e"], ["16", "snow", "Снежинка", "fall", "#7dd3fc"], ["17", "tree", "Ёлка", "sway", "#22c55e"], ["18", "bell", "Колокольчик", "sway", "#d4af37"], ["19", "snowman", "Снеговик", "bounce", "#ffffff"], ["20", "gift", "Сюрприз", "fall", "#ef331d"], ["21", "spark", "Шампанское", "float", "#ffd740"], ["22", "firework", "Салют", "pulse", "#ff00ff"], ["23", "spark", "Бенгальский", "twinkle", "#00f5ff"], ["24", "bell", "Звон", "sway", "#f59e0b"], ["25", "star", "Звезда", "spin", "#ffd740"], ["26", "snow", "Кристалл", "fall", "#a5f3fc"], ["27", "candy", "Леденец", "sway", "#ef331d"], ["28", "spark", "Искры", "twinkle", "#e6f729"], ["29", "heart", "Сердце", "float", "#ff1744"], ["30", "heart", "Любовь", "pulse", "#ff007f"], ["31", "flower", "Роза", "fall", "#e11d48"], ["32", "flower", "Букет", "sway", "#f43f5e"], ["33", "flower", "Тюльпан", "float", "#ec4899"], ["34", "ribbon", "Бант", "spin", "#ff00aa"], ["35", "heart", "Открытка", "drift", "#fb7185"], ["36", "gem", "Кольцо", "twinkle", "#38bdf8"], ["37", "confetti", "Конфетти", "fall", "#e6f729"], ["38", "firework", "Хлопушка", "bounce", "#ff6d00"], ["39", "balloon", "Шарик", "float", "#0b5df2"], ["40", "balloon", "Праздник", "float", "#ff007f"], ["41", "flame", "Свеча", "pulse", "#f59e0b"], ["42", "crown", "Королева", "sway", "#d4af37"], ["43", "barber", "Барбер", "sway", "#ef331d"], ["44", "scissors", "Ножницы", "drift", "#cbd5e1"], ["45", "razor", "Бритва", "sway", "#94a3b8"], ["46", "crown", "Борода", "float", "#d4af37"], ["47", "scissors", "Стрижка", "bounce", "#00f5ff"], ["48", "bottle", "Флакон", "float", "#0b5df2"], ["49", "glasses", "Очки", "drift", "#0f0f0f"], ["50", "crown", "Стиль", "sway", "#e6f729"], ["51", "coin", "Люкс", "pulse", "#d4af37"], ["52", "rocket", "Драйв", "fly", "#ff3d00"], ["53", "bolt", "Энергия", "zigzag", "#00f5ff"], ["54", "star", "Премиум", "fly", "#d4af37"], ["55", "flame", "Огонь", "pulse", "#ff5500"], ["56", "gem", "Чёрный стиль", "float", "#64748b"], ["57", "leaf", "Лист клёна", "fall", "#ea580c"], ["58", "leaf", "Листопад", "fall", "#d97706"], ["59", "flower", "Сакура", "fall", "#f9a8d4"], ["60", "flower", "Цветок", "spin", "#fb7185"], ["61", "sun", "Солнце", "spin", "#facc15"], ["62", "moon", "Луна", "float", "#c4b5fd"], ["63", "star", "Сияние", "twinkle", "#00f5ff"], ["64", "butterfly", "Бабочка", "zigzag", "#a855f7"], ["65", "leaf", "Удача", "fall", "#22c55e"], ["66", "bubble", "Пузырьки", "float", "#38bdf8"], ["67", "comet", "Комета", "fly", "#e6f729"], ["68", "rainbow", "Радуга", "sway", "#ff007f"], ["69", "pumpkin", "Хэллоуин", "bounce", "#f97316"]];
         if (_layer) {
@@ -1342,6 +1343,44 @@
           }
         } catch(e) {}
       })();
+
+
+      /* v10 IndexedDB 50MB live sync for category photos & large assets */
+      if (window.BTStore) {
+        window.BTStore.loadBestState(window.BT_SITE_DATA).then(function(res){
+          if (!res || res.source !== 'idb' || !res.data || typeof res.data !== 'object') return;
+          const idbData = res.data;
+          if (Array.isArray(idbData.categoryCards) && idbData.categoryCards.length) {
+            const g = document.getElementById('catsGrid');
+            if (g) {
+              g.innerHTML = idbData.categoryCards.map(function(c, i){
+                const nm = c.name || '';
+                const ff = c.font || 'Oswald';
+                const href = 'catalog.html?cat=' + encodeURIComponent(nm);
+                const bgCol = c.bg || '#0b5df2';
+                const bgImg = String(c.bgImg || '').trim();
+                const bgFit = c.bgFit === 'contain' ? 'contain' : 'cover';
+                const bgPos = c.bgPos || 'center';
+                const ov = (c.bgOverlay !== undefined && c.bgOverlay !== '' && !isNaN(Number(c.bgOverlay))) ? Math.max(0, Math.min(95, Number(c.bgOverlay))) : 35;
+                const cta = (idbData.fineLabels && idbData.fineLabels.catCardCta) || 'Смотреть →';
+                const imgHtml = bgImg
+                  ? '<img class="bt-cat-card-bg" loading="eager" decoding="async" src="' + bgImg.replace(/"/g,'&quot;') + '" alt="" style="object-fit:' + bgFit + ';object-position:' + bgPos + ';" />' +
+                    '<div class="bt-cat-card-ov" style="background:' + bgCol + ';opacity:' + (ov/100).toFixed(2) + ';"></div>'
+                  : '';
+                return '<a href="' + href + '" class="bt-cat-card" style="background:' + bgCol + ';color:' + (c.text || '#ffffff') + ';font-family:\'' + ff + '\',Oswald,sans-serif;">' +
+                  imgHtml + '<div class="bt-cat-card-body"><div class="font-mono text-[10px] opacity-75">0' + (i+1) + '</div><div class="my-3"><h3 class="text-3xl md:text-4xl font-extrabold uppercase leading-tight">' + String(nm).replace(/</g,'&lt;') + '</h3></div><div class="font-mono text-xs font-bold uppercase">' + String(cta).replace(/</g,'&lt;') + '</div></div></a>';
+              }).join('');
+            }
+          }
+          if (idbData.showBestsellers === false || (idbData.sections && idbData.sections.s003 === false)) {
+            const bs = document.getElementById('s003');
+            if (bs) bs.style.setProperty('display', 'none', 'important');
+          }
+          const crest = (idbData.footer && idbData.footer.crestImg) || (idbData.brand && idbData.brand.crestImg) || '';
+          const ci = document.getElementById('crestImg');
+          if (ci && crest) { ci.src = crest; ci.style.display = ''; }
+        }).catch(function(){});
+      }
 
 </script></div>
 
