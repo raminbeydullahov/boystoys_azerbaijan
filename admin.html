@@ -444,6 +444,15 @@
               <input id="hmCtaTop" type="text" placeholder="В каталог ↗" />
             </div>
           </div>
+          <div style="margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d111a;">
+            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:8px;">Названия пунктов меню (обновляются на ВСЕХ 4 страницах сразу)</div>
+            <div class="grid4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+              <div class="field"><label>Пункт 1 (catalog.html)</label><input id="hmNav1" type="text" placeholder="Каталог" /></div>
+              <div class="field"><label>Пункт 2 (brand.html)</label><input id="hmNav2" type="text" placeholder="О бренде" /></div>
+              <div class="field"><label>Пункт 3 (ritual.html)</label><input id="hmNav3" type="text" placeholder="Ритуал" /></div>
+              <div class="field"><label>Пункт 4 (контакты)</label><input id="hmNav4" type="text" placeholder="Контакты" /></div>
+            </div>
+          </div>
 
           <h3>Первый экран (Hero)</h3>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
@@ -1465,6 +1474,10 @@
     }
     function fillHomeTab() {
       document.getElementById('hmLogoMode').value = state.brand.logoMode || 'text';
+      if (document.getElementById('hmNav1')) document.getElementById('hmNav1').value = trRu(state.brand.nav1 || 'Каталог');
+      if (document.getElementById('hmNav2')) document.getElementById('hmNav2').value = trRu(state.brand.nav2 || 'О бренде');
+      if (document.getElementById('hmNav3')) document.getElementById('hmNav3').value = trRu(state.brand.nav3 || 'Ритуал');
+      if (document.getElementById('hmNav4')) document.getElementById('hmNav4').value = trRu(state.brand.nav4 || 'Контакты');
       document.getElementById('hmBrand').value = trRu(state.brand.name);
       document.getElementById('hmTag').value = trRu(state.brand.tagline);
       document.getElementById('hmCtaTop').value = trRu(state.brand.ctaTop);
@@ -1541,6 +1554,10 @@
       state.brand.name = document.getElementById('hmBrand').value.trim();
       state.brand.tagline = document.getElementById('hmTag').value.trim();
       state.brand.ctaTop = document.getElementById('hmCtaTop').value.trim();
+      state.brand.nav1 = document.getElementById('hmNav1').value.trim() || 'Каталог';
+      state.brand.nav2 = document.getElementById('hmNav2').value.trim() || 'О бренде';
+      state.brand.nav3 = document.getElementById('hmNav3').value.trim() || 'Ритуал';
+      state.brand.nav4 = document.getElementById('hmNav4').value.trim() || 'Контакты';
       state.brand.font = document.getElementById('hmBrandFont').value;
       state.brand.fontSize = Number(document.getElementById('hmBrandSize').value) || 26;
       state.brand.color = document.getElementById('hmBrandColor').value.trim();
