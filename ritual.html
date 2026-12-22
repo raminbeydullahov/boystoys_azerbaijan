@@ -61,7 +61,7 @@
     }
 
       try {
-        const _rs = JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}');
+        const _rs = Object.assign({}, (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : {}, JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}'));
         if (_rs && _rs.brand) {
           applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, document.getElementById('hdrTag'));
           const _lv = (typeof lang !== 'undefined' && lang) ? lang : 'ru';
@@ -107,6 +107,7 @@
       box-shadow: 0 14px 32px rgba(0,0,0,0.08);
     }
   </style>
+  <script src="site-data.js"></script>
 </head>
 <body>
   <header class="sticky top-0 z-40 rule-b px-4 md:px-8 h-16 flex items-center justify-between gap-3" style="background:var(--paper);">
@@ -185,8 +186,10 @@
     let lang = 'ru';
     let savedState = {};
     try {
+      const _base = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : {};
       const raw = localStorage.getItem('bt_admin_state_v1');
-      if (raw) savedState = JSON.parse(raw) || {};
+      const _loc = raw ? (JSON.parse(raw) || {}) : {};
+      savedState = Object.assign({}, _base, _loc);
     } catch (e) {}
 
     // Apply saved colors

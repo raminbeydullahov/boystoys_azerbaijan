@@ -58,7 +58,7 @@
     }
 
       try {
-        const _rs = JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}');
+        const _rs = Object.assign({}, (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : {}, JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}'));
         if (_rs && _rs.brand) {
           applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, document.getElementById('hdrTag'));
           const _lv = (typeof lang !== 'undefined' && lang) ? lang : 'ru';
@@ -289,6 +289,7 @@
 .fx-60:hover { box-shadow: 0 0 0 2px #0f0f0f, 0 0 36px rgba(230,247,41,0.7) !important; }
 
   </style>
+  <script src="site-data.js"></script>
 </head>
 <body>
 
@@ -434,9 +435,12 @@ const SEED_PRODUCTS = [
 
     // Load optional admin edits from bt_admin_state_v1 (live sync for videos/descriptions/style)
     try {
+      const _baseData = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : null;
       const saved = localStorage.getItem('bt_admin_state_v1');
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const _localData = saved ? JSON.parse(saved) : null;
+      const _merged = (_baseData || _localData) ? Object.assign({}, _baseData || {}, _localData || {}) : null;
+      if (_merged) {
+        const parsed = _merged;
         if (parsed && parsed.videoPlayer && parsed.videoPlayer.style) videoStyle = parsed.videoPlayer.style;
         if (parsed && Array.isArray(parsed.categoryCards) && parsed.categoryCards.length) { CATEGORIES = parsed.categoryCards.map(c => c.name).filter(Boolean); } else if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) {
           CATEGORIES = parsed.categories;

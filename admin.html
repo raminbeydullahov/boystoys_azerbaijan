@@ -187,6 +187,7 @@
     @keyframes ctBarber { 0% { transform: translateY(-10px); } 100% { transform: translateY(10px); } }
 
   </style>
+  <script src="site-data.js"></script>
 </head>
 <body>
   <!-- LOGIN GATE -->
@@ -221,6 +222,7 @@
         <a href="ritual.html" target="_blank" class="btn sm">Ритуал ↗</a>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn sm" id="publishJsBtnTop" style="background:#16a34a;border-color:#16a34a;color:#fff;font-weight:800;">Опубликовать (site-data.js)</button>
         <button type="button" class="btn sm" id="exportBtnTop">Экспорт JSON</button>
         <button type="button" class="btn sm danger" id="logoutBtn">Выйти</button>
       </div>
@@ -1018,7 +1020,7 @@
     function loadState() {
       const def = defaultState();
       try {
-        const raw = localStorage.getItem(STATE_KEY);
+        const raw = localStorage.getItem(STATE_KEY) || (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object' ? JSON.stringify(window.BT_SITE_DATA) : null);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
@@ -2049,6 +2051,15 @@
       URL.revokeObjectURL(url); toast('boystoys_backup.json скачан');
     }
     document.getElementById('exportBtn').addEventListener('click', doExport);
+    function doPublishJs() {
+      const payload = '/* BoysToys published site data */\nwindow.BT_SITE_DATA = ' + JSON.stringify(state) + ';\n';
+      const blob = new Blob([payload], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'site-data.js'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('site-data.js скачан! Загрузите его в корень GitHub.');
+    }
+    document.getElementById('publishJsBtnTop').addEventListener('click', doPublishJs);
     document.getElementById('exportBtnTop').addEventListener('click', doExport);
     document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
     document.getElementById('importFile').addEventListener('change', e => {

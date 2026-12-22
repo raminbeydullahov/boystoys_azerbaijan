@@ -422,6 +422,7 @@
     @keyframes ctBarber { 0% { transform: translateY(-10px); } 100% { transform: translateY(10px); } }
 
   </style>
+  <script src="site-data.js"></script>
 </head>
 <body>
   <div class="max-w-[1440px] mx-auto min-h-screen" style="background:var(--paper);">
@@ -1090,6 +1091,9 @@
 
     // Sync live edits saved from admin.html (same browser)
     try {
+      if (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') {
+        Object.assign(DATA, window.BT_SITE_DATA);
+      }
       const savedAdmin = localStorage.getItem('bt_admin_state_v1');
       if (savedAdmin) {
         const parsed = JSON.parse(savedAdmin);
