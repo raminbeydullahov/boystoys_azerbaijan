@@ -1091,15 +1091,16 @@
 
     // Sync live edits saved from admin.html (same browser)
     try {
-      if (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') {
-        Object.assign(DATA, window.BT_SITE_DATA);
-      }
-      const savedAdmin = localStorage.getItem('bt_admin_state_v1');
-      if (savedAdmin) {
-        const parsed = JSON.parse(savedAdmin);
-        if (parsed && typeof parsed === 'object') {
-          Object.assign(DATA, parsed);
-        }
+      const _pub = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : null;
+      const _rawAdm = localStorage.getItem('bt_admin_state_v1');
+      const _loc = _rawAdm ? JSON.parse(_rawAdm) : null;
+      const _pubTs = (_pub && Number(_pub._publishedAt || _pub._updatedAt)) || 0;
+      const _locTs = (_loc && Number(_loc._updatedAt || _loc._publishedAt)) || 0;
+      if (_pub && (!_loc || _pubTs >= _locTs)) {
+        Object.assign(DATA, _pub);
+      } else if (_loc && typeof _loc === 'object') {
+        if (_pub) Object.assign(DATA, _pub);
+        Object.assign(DATA, _loc);
       }
     } catch (e) {}
 

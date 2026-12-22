@@ -61,7 +61,11 @@
     }
 
       try {
-        const _rs = Object.assign({}, (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : {}, JSON.parse(localStorage.getItem('bt_admin_state_v1') || '{}'));
+        const _pH = (window.BT_SITE_DATA && typeof window.BT_SITE_DATA === 'object') ? window.BT_SITE_DATA : null;
+        const _lH = JSON.parse(localStorage.getItem('bt_admin_state_v1') || 'null');
+        const _pHT = (_pH && Number(_pH._publishedAt || _pH._updatedAt)) || 0;
+        const _lHT = (_lH && Number(_lH._updatedAt || _lH._publishedAt)) || 0;
+        const _rs = (_pH && (!_lH || _pHT >= _lHT)) ? _pH : Object.assign({}, _pH || {}, _lH || {});
         if (_rs && _rs.brand) {
           applyHeaderBrand(document.getElementById('hdrBrand'), _rs.brand, document.getElementById('hdrTag'));
           const _lv = (typeof lang !== 'undefined' && lang) ? lang : 'ru';

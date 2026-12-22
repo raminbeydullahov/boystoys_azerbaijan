@@ -1049,6 +1049,7 @@
     }
     function saveState() {
       try {
+        if (state && typeof state === 'object') state._updatedAt = Date.now();
         localStorage.setItem(STATE_KEY, JSON.stringify(state));
       } catch (e) {
         alert('Память браузера переполнена (слишком большие фото). Удалите лишние фото или используйте ссылки.');
@@ -2052,6 +2053,8 @@
     }
     document.getElementById('exportBtn').addEventListener('click', doExport);
     function doPublishJs() {
+      if (state && typeof state === 'object') { state._publishedAt = Date.now(); state._updatedAt = state._publishedAt; }
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
       const payload = '/* BoysToys published site data */\nwindow.BT_SITE_DATA = ' + JSON.stringify(state) + ';\n';
       const blob = new Blob([payload], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
